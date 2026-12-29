@@ -110,8 +110,9 @@ local function createMon(species, level)
   b[#b + 1] = 0x02
   runScript(b); F.idle(30)
 end
+-- 40 presses do not reach the end of the longest talks.
 local function free(n)
-  for _ = 1, n or 40 do
+  for _ = 1, n or 80 do
     if hasControl() then return true end
     F.press("B", 2); F.idle(12)
   end

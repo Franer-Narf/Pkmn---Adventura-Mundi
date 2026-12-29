@@ -6,11 +6,14 @@ Companion_Text_May_Name::
 
 Companion_Text_May_GreetRoute104::
 	.string "MAY: {PLAYER}! I come to this beach to\n"
-	.string "count WINGULL. I always lose count.$"
+	.string "count WINGULL.\p"
+	.string "I always lose count around thirty.\n"
+	.string "I think that's why I come.$"
 
 Companion_Text_May_GreetVerdanturf::
-	.string "MAY: {PLAYER}! Isn't the air nice here?\n"
-	.string "It's thanks to the wind.$"
+	.string "MAY: {PLAYER}! People come here to get\n"
+	.string "well. I came to take notes, and I've\l"
+	.string "put the notebook away.$"
 
 Companion_Text_May_GreetDewford::
 	.string "MAY: {PLAYER}! I've got sand even in my\n"
@@ -49,8 +52,9 @@ Companion_Text_May_GreetAzalea::
 	.string "hand in this town. By hand!$"
 
 Companion_Text_May_GreetRoute39::
-	.string "MAY: {PLAYER}! There are MILTANK at\n"
-	.string "the farm. They let me pet one!$"
+	.string "MAY: {PLAYER}! I spent the morning with\n"
+	.string "a MILTANK. She decided when we were\l"
+	.string "done. I respect that.$"
 
 Companion_Text_May_GreetIsland1::
 	.string "MAY: {PLAYER}! I came to draw the sea.\n"
@@ -61,16 +65,18 @@ Companion_Text_May_GreetIsland2::
 	.string "spot in the shade.$"
 
 Companion_Text_May_GreetIsland3::
-	.string "MAY: It's so nice here. All you can hear\n"
-	.string "are the waves… and me.$"
+	.string "MAY: It's nice here.\n"
+	.string "You can hear the waves… and me.\l"
+	.string "I'm working on the second part.$"
 
 Companion_Text_May_GreetHome1::
 	.string "MAY: I baked cookies! Yours are the\n"
 	.string "ones that aren't burnt.$"
 
 Companion_Text_May_GreetHome2::
-	.string "MAY: Come sit by the fireplace! I\n"
-	.string "saved you the best spot.$"
+	.string "MAY: Come, sit by the fire.\n"
+	.string "I saved you the best spot.\l"
+	.string "I tried them all, to be rigorous.$"
 
 Companion_Text_May_GreetHome3::
 	.string "MAY: I was looking at your books. You\n"
@@ -86,11 +92,12 @@ Companion_Text_May_Friend1::
 
 Companion_Text_May_Friend2::
 	.string "MAY: I'm writing down where each\n"
-	.string "POKéMON sleeps.\p"
-	.string "Yesterday I found a ZIGZAGOON curled\n"
-	.string "up in a ball. I watched it for a while\l"
-	.string "without a sound.\p"
-	.string "You would have loved it.$"
+	.string "POKéMON sleeps. Yesterday I found a\l"
+	.string "ZIGZAGOON curled up in a ball.\p"
+	.string "I put the pencil away and just watched\n"
+	.string "for a while.\p"
+	.string "If you write everything down, you end\n"
+	.string "up seeing only what fits on the page.$"
 
 Companion_Text_May_Friend3::
 	.string "MAY: You know, during our journey,\n"
@@ -101,11 +108,12 @@ Companion_Text_May_Friend3::
 	.string "It was like reading your adventure.$"
 
 Companion_Text_May_Friend4::
-	.string "MAY: I've seen so many POKéMON that\n"
-	.string "we don't have back home.\p"
-	.string "I draw them in a notebook to show you.\p"
-	.string "Don't laugh, okay? My PSYDUCK came\n"
-	.string "out a bit funny.$"
+	.string "MAY: I draw the POKéMON that don't live\n"
+	.string "back home, so I can show you.\p"
+	.string "The PSYDUCK came out badly.\n"
+	.string "It looks worried.\p"
+	.string "Then I looked at the real one.\n"
+	.string "It turns out it was a good portrait.$"
 
 Companion_Text_May_Special1::
 	.string "MAY: PROF. OAK asked why I smile so\n"
@@ -122,18 +130,19 @@ Companion_Text_May_Special2::
 	.string "I like it better when the light's on.$"
 
 Companion_Text_May_Special3::
-	.string "MAY: Seven… eight… Oh, hi! I was\n"
-	.string "counting the days since I last saw\l"
-	.string "you.\p"
-	.string "I mean… POKéMON! I was counting\n"
-	.string "POKéMON!$"
+	.string "MAY: Seven… eight… Oh, hi.\n"
+	.string "I was counting the days since we last\l"
+	.string "saw each other.\p"
+	.string "I could tell you I was counting POKéMON.\p"
+	.string "You'd know. You've seen my face.$"
 
 Companion_Text_May_Special4::
-	.string "MAY: The other day I found a lovely\n"
-	.string "place and thought of showing it to\l"
-	.string "you.\p"
-	.string "Now I've got twelve of them on my list.\p"
-	.string "We're going to need a lot of days!$"
+	.string "MAY: The other day I saw a beautiful\n"
+	.string "place, and my first thought was that\l"
+	.string "you weren't there.\p"
+	.string "I wrote it down so we could go.\n"
+	.string "I already have twelve like that.\p"
+	.string "It isn't a list of places anymore, is it?$"
 
 Companion_Text_May_Special5::
 	.string "MAY: Dad says a good researcher knows\n"
@@ -142,18 +151,21 @@ Companion_Text_May_Special5::
 	.string "I'm not as good at waiting for you.$"
 
 Companion_Text_May_Together1::
-	.string "MAY: Finally! I've been saving\n"
-	.string "something to tell you all day.\p"
+	.string "MAY: At last. I've been saving something\n"
+	.string "to tell you all day.\p"
 	.string "… … …\p"
-	.string "I saw you and forgot it! Oh, well. You\n"
-	.string "go first.$"
+	.string "It went right out of my head when I\n"
+	.string "saw you. It'll come back. You go first.\l"
+	.string "I like how you tell things.$"
 
 Companion_Text_May_Together2::
-	.string "MAY: Dad knows about us. He says he\n"
-	.string "knew from the day you moved in.\p"
-	.string "And he never told me!\p"
-	.string "That's not research. That's just being\n"
-	.string "nosy.$"
+	.string "MAY: My father knows. He says he's\n"
+	.string "known since the day you moved in.\p"
+	.string "I asked him why he hadn't told me.\n"
+	.string "“You don't interrupt an observation,”\l"
+	.string "he said.\p"
+	.string "I'm furious. It's exactly what I would\n"
+	.string "have done.$"
 
 Companion_Text_May_Together3::
 	.string "MAY: I showed Dad my notebook. There\n"
@@ -175,21 +187,25 @@ Companion_Text_May_Together5::
 	.string "you help me fill it?$"
 
 Companion_Text_May_Congratulations::
-	.string "MAY: {STR_VAR_1} has a bracelet just\n"
-	.string "like yours! I'm so happy for you! Tell\l"
-	.string "me everything!$"
+	.string "MAY: {STR_VAR_1} is wearing a bracelet\n"
+	.string "just like yours.\p"
+	.string "I noticed, of course. I'm really happy\n"
+	.string "for you. Tell me everything.$"
 
 Companion_Text_May_Bracelet::
-	.string "MAY: For me? It's lovely… And you're\n"
-	.string "wearing the other one?\p"
+	.string "MAY: For me? It's beautiful…\n"
+	.string "And you're wearing the other one?\p"
 	.string "… … …\p"
-	.string "Wait. Is this what I think it is?\p"
-	.string "Oh! Hold on, I'm turning red! Don't\n"
-	.string "look!\p"
-	.string "PROF. OAK once asked me what you're\n"
-	.string "like. I talked about you for half an\l"
-	.string "hour.\p"
-	.string "Now you know why.\p"
+	.string "Wait. I need to be sure of the evidence\n"
+	.string "before I draw a conclusion.\p"
+	.string "Two alike. You kept one. You came all\n"
+	.string "this way.\p"
+	.string "… Don't look at me for a moment.\n"
+	.string "I'm blushing.\p"
+	.string "PROF. OAK once asked me what you were\n"
+	.string "like. I talked for half an hour.\p"
+	.string "He told me I'd answered another\n"
+	.string "question. Now I understand which.\p"
 	.string "I'm never taking it off, {PLAYER}.$"
 
 Companion_Text_May_AskBattle::
@@ -207,8 +223,9 @@ Companion_Text_May_Defeat::
 	.string "You make such a great team!$"
 
 Companion_Text_May_AfterBattle::
-	.string "MAY: Thanks, {PLAYER}. That was so\n"
-	.string "much fun!$"
+	.string "MAY: Thank you, {PLAYER}.\n"
+	.string "You can tell your POKéMON trust you.\l"
+	.string "That can't be trained in a week.$"
 
 Companion_Text_May_Gift::
 	.string "MAY: I found this during my research,\n"
@@ -219,8 +236,9 @@ Companion_Text_May_BagFull::
 	.string "Make some room and come back.$"
 
 Companion_Text_May_Again::
-	.string "MAY: I'll stay a little longer. It's so\n"
-	.string "nice here!$"
+	.string "MAY: I'll stay a little longer.\n"
+	.string "The best things show up when you're\l"
+	.string "about to leave. It's proven.$"
 
 Companion_Text_May_GoodbyeFriend::
 	.string "MAY: See you next time, {PLAYER}!$"
@@ -236,11 +254,13 @@ Companion_Text_May_GoodbyeInvite::
 Companion_Text_May_GoodbyeTogether1::
 	.string "MAY: I love you, {PLAYER}.\p"
 	.string "… … …\p"
-	.string "You love me, too? Hee-hee… I never\n"
-	.string "get tired of hearing it.$"
+	.string "You love me too? I knew. But some data\n"
+	.string "are worth hearing twice.$"
 
 Companion_Text_May_GoodbyeTogether2::
-	.string "MAY: I love you, too! Come back soon!$"
+	.string "MAY: I love you too. Come back soon, and\n"
+	.string "with stories. The small ones. Those are\l"
+	.string "the ones nobody else will tell me.$"
 
 Companion_Text_May_GoodbyeTogether3::
 	.string "MAY: Take good care of yourself, okay?\n"
@@ -273,24 +293,23 @@ Companion_Text_May_SunsetNo::
 
 Companion_Text_May_SunsetYes::
 	.string "MAY: When I was little, I dreamed of\n"
-	.string "being friends with every POKéMON in\l"
+	.string "making friends with every POKéMON in\l"
 	.string "the world.\p"
 	.string "I still do. But now, when I find a new\n"
-	.string "one, my first thought is, “I have to\l"
-	.string "tell {PLAYER}!”\p"
+	.string "one, the first thing I think is, “I\l"
+	.string "have to tell {PLAYER}.”\p"
 	.string "… … …\p"
-	.string "Okay, I'll say it. If I don't say it now,\n"
-	.string "I never will.\p"
+	.string "It took me a long time to understand\n"
+	.string "that. I'm good at watching others.\l"
+	.string "Myself, not so much.\p"
 	.string "I like you, {PLAYER}.\p"
-	.string "Oh, I said it! Don't look at me, I'm\n"
-	.string "turning red!\p"
+	.string "There. I said it before I could write it\n"
+	.string "down first.\p"
 	.string "… … …\p"
-	.string "You like me, too?\p"
-	.string "Eheheh… Then I'm not embarrassed\n"
-	.string "anymore. Well, just a little.\p"
+	.string "You like me too?\p"
+	.string "Then it was worth being this scared.\p"
 	.string "Nothing has to change. You'll keep\n"
-	.string "traveling, and I'll keep doing my\l"
-	.string "research.\p"
+	.string "traveling, and I'll keep researching.\p"
 	.string "But promise me that, wherever you go,\n"
 	.string "you'll always come back and tell me\l"
 	.string "about it.$"
@@ -544,55 +563,67 @@ Companion_Text_Lyra_Name::
 	.string "LYRA$"
 
 Companion_Text_Lyra_GreetRoute30::
-	.string "LYRA: {PLAYER}! Pretty place number\n"
-	.string "nine! With you here, it goes up to\l"
-	.string "eight!$"
+	.string "LYRA: {PLAYER}! This was number nine on\n"
+	.string "my list of lovely places.\p"
+	.string "With you here I'm going to have to redo\n"
+	.string "the numbering.$"
 
 Companion_Text_Lyra_GreetNationalPark::
-	.string "LYRA: {PLAYER}! Have you seen how many\n"
-	.string "POKéMON there are? I made friends\l"
-	.string "with three today!$"
+	.string "LYRA: {PLAYER}! I've made three friends\n"
+	.string "today, and only one of them was a\l"
+	.string "POKéMON. I'm branching out.$"
 
 Companion_Text_Lyra_GreetAzalea::
 	.string "LYRA: {PLAYER}! Even the well has a\n"
-	.string "story in this town. Want to hear it?\l"
-	.string "It's a long one!$"
+	.string "story in this town.\p"
+	.string "I have a long version and a very long\n"
+	.string "one. Which would you like?$"
 
 Companion_Text_Lyra_GreetRoute39::
-	.string "LYRA: {PLAYER}! I sing to the MILTANK\n"
-	.string "to keep them happy. I think it's\l"
-	.string "working!$"
+	.string "LYRA: {PLAYER}! I sing to the MILTANK.\p"
+	.string "The farmer says they give the same\n"
+	.string "milk as before. But they look at\l"
+	.string "me differently.$"
 
 Companion_Text_Lyra_GreetIsland1::
-	.string "LYRA: {PLAYER}! I built a sandcastle!\n"
-	.string "Well, it was one. The tide came in.$"
+	.string "LYRA: I built a sandcastle knowing the\n"
+	.string "tide was coming in.\p"
+	.string "It lasted twenty minutes.\n"
+	.string "They were twenty very good minutes.$"
 
 Companion_Text_Lyra_GreetIsland2::
-	.string "LYRA: This is number one on my list of\n"
-	.string "pretty places! And it's a long list!$"
+	.string "LYRA: This is number one on my list, and\n"
+	.string "I've walked a lot to be able to say so.$"
 
 Companion_Text_Lyra_GreetIsland3::
 	.string "LYRA: MARILL won't come out of the\n"
-	.string "water! Good. That means we can stay\l"
-	.string "longer.$"
+	.string "water. I've told him it's late.\p"
+	.string "I haven't insisted, because I don't\n"
+	.string "want to go either.$"
 
 Companion_Text_Lyra_GreetHome1::
-	.string "LYRA: I cooked! It's delicious! I\n"
-	.string "think. You try it first!$"
+	.string "LYRA: I cooked. It's edible, and I\n"
+	.string "say so as an impartial witness.\l"
+	.string "Taste it and lie to me just a little.$"
 
 Companion_Text_Lyra_GreetHome2::
-	.string "LYRA: The fireplace, the fireplace! Sit\n"
-	.string "down! Today we're telling stories!$"
+	.string "LYRA: The fire's lit. By the law of this\n"
+	.string "house, whoever sits down has to tell a\l"
+	.string "story. It's a very recent law.$"
 
 Companion_Text_Lyra_GreetHome3::
-	.string "LYRA: Shh! I'm reading. Just kidding! I\n"
-	.string "was waiting for you!$"
+	.string "LYRA: Shh, I'm reading. … I've been\n"
+	.string "on the same page for an hour.\l"
+	.string "I was listening for the door.$"
 
 Companion_Text_Lyra_Friend1::
 	.string "LYRA: Did you know MARILL floats\n"
 	.string "thanks to its tail? I found out when\l"
-	.string "mine jumped in the lake!\p"
-	.string "Well, MARILL found out. I screamed.$"
+	.string "mine jumped into the lake.\p"
+	.string "Well, MARILL found out. I made a scene\n"
+	.string "on the shore.\p"
+	.string "He still looks at me with pity when we go\n"
+	.string "near water.$"
 
 Companion_Text_Lyra_Friend2::
 	.string "LYRA: PROF. ELM works so hard he\n"
@@ -602,195 +633,247 @@ Companion_Text_Lyra_Friend2::
 
 Companion_Text_Lyra_Friend3::
 	.string "LYRA: I know your LEAGUE battles by\n"
-	.string "heart! I tell them in town and do all\l"
+	.string "heart. I tell them in town, and I do\l"
 	.string "the voices.\p"
-	.string "I make yours sound very brave.$"
+	.string "I make you sound very brave.\p"
+	.string "Then I remember your face just before\n"
+	.string "going in. That's the part I like best.\l"
+	.string "I don't tell anyone that one.$"
 
 Companion_Text_Lyra_Friend4::
-	.string "LYRA: I'm practicing a song to call\n"
-	.string "POKéMON.\p"
-	.string "So far, only the neighbors come. To\n"
-	.string "complain.$"
+	.string "LYRA: I'm practicing a song to\n"
+	.string "call POKéMON. So far, only the\l"
+	.string "neighbors come.\p"
+	.string "One came to complain, and he stayed\n"
+	.string "to listen.\p"
+	.string "He says that in the second part I'm out\n"
+	.string "of tune, but that it made him think of\l"
+	.string "his sister.$"
 
 Companion_Text_Lyra_Special1::
-	.string "LYRA: I updated my list of pretty\n"
-	.string "places! Now there's a column that says\l"
-	.string "“with {PLAYER}.”\p"
-	.string "I checked every single one!$"
+	.string "LYRA: I've updated the list of\n"
+	.string "lovely places. It has a new column,\l"
+	.string "“With {PLAYER}.”\p"
+	.string "I was going to mark the ones where\n"
+	.string "you'd been.\p"
+	.string "I've noticed they're the same\n"
+	.string "ones I'd marked as my favorites.\l"
+	.string "It's a coincidence I'm investigating.$"
 
 Companion_Text_Lyra_Special2::
-	.string "LYRA: I wrote you a song, but I'm too\n"
-	.string "shy to sing it.\p"
+	.string "LYRA: I've written you a song, and\n"
+	.string "I'm embarrassed to sing it. Me.\l"
+	.string "I've sung to a queue at the POKé MART.\p"
 	.string "… … …\p"
-	.string "Okay, fine! La, la, laaa!\p"
-	.string "That's it. That was the chorus.$"
+	.string "I'll give you the chorus. “La, la, la.”\n"
+	.string "It still has no words.\p"
+	.string "I have too many, and I have to choose.\n"
+	.string "That's new for me.$"
 
 Companion_Text_Lyra_Special3::
-	.string "LYRA: PROF. ELM says I talk about you\n"
-	.string "every four minutes. He timed it!\p"
-	.string "I told him that doesn't sound like\n"
-	.string "enough.$"
+	.string "LYRA: PROF. ELM says I mention you\n"
+	.string "every four minutes. He timed it.\p"
+	.string "I told him that a scientist should have\n"
+	.string "better things to do.\p"
+	.string "He told me it was the most reliable data\n"
+	.string "he'd gathered all month.$"
 
 Companion_Text_Lyra_Special4::
-	.string "LYRA: When you're far away, I touch my\n"
-	.string "bracelet and think, “{PLAYER} has the\l"
-	.string "other one.”\p"
-	.string "Then I don't miss you so much. Well,\n"
-	.string "almost.$"
+	.string "LYRA: When you're far away, I touch\n"
+	.string "the bracelet and think, “{PLAYER} is\l"
+	.string "wearing the other one.”\p"
+	.string "It doesn't make me miss you less.\n"
+	.string "I used to say it did.\p"
+	.string "But it's a different way of missing\n"
+	.string "someone. Quieter.$"
 
 Companion_Text_Lyra_Special5::
-	.string "LYRA: Yesterday I saw a double\n"
-	.string "rainbow and turned around to show\l"
-	.string "you.\p"
-	.string "And you weren't there.\p"
-	.string "It was beautiful, but something was\n"
-	.string "missing. Next time, let's see it\l"
-	.string "together!$"
+	.string "LYRA: Yesterday I saw a double rainbow\n"
+	.string "and turned around to show it to you.\p"
+	.string "You weren't there. I ended up explaining\n"
+	.string "it to a man who was also looking at it.\p"
+	.string "He let me finish. He must have noticed\n"
+	.string "it wasn't really meant for him.$"
 
 Companion_Text_Lyra_Together1::
-	.string "LYRA: I told everyone in NEW BARK\n"
-	.string "TOWN! In secret, one at a time.\p"
-	.string "By the fifth person, the whole town\n"
-	.string "knew.$"
+	.string "LYRA: I've told all of NEW BARK TOWN\n"
+	.string "about us. In secret, one by one.\p"
+	.string "By the fifth, they already knew.\n"
+	.string "One had known since before I did.\p"
+	.string "I asked how. “You stopped talking when\n"
+	.string "he came in,” he told me.$"
 
 Companion_Text_Lyra_Together2::
-	.string "LYRA: MARILL is jealous. When I say\n"
-	.string "your name, it puffs up its cheeks.\p"
-	.string "So now I whisper it. {PLAYER}, {PLAYER},\n"
-	.string "{PLAYER}…$"
+	.string "LYRA: MARILL is jealous. When I say your\n"
+	.string "name, he puffs out his cheeks.\p"
+	.string "I've explained to him that affection\n"
+	.string "isn't divided, it's multiplied.\p"
+	.string "He listened to me very seriously.\n"
+	.string "Then he sat on your side.$"
 
 Companion_Text_Lyra_Together3::
-	.string "LYRA: You know what? With you, I don't\n"
-	.string "need to fill the silences.\p"
+	.string "LYRA: You know something? With you I\n"
+	.string "don't need to fill the silences.\p"
 	.string "… … …\p"
-	.string "That was lovely! How long did I last?$"
+	.string "I always thought that if I stopped\n"
+	.string "talking, people would leave.\p"
+	.string "You're still here. I'm going to try it\n"
+	.string "more often. In moderation.$"
 
 Companion_Text_Lyra_Together4::
-	.string "LYRA: I used to write down pretty\n"
-	.string "places so I wouldn't forget them.\p"
-	.string "Now I remember them all without\n"
-	.string "checking the list. It's because you\l"
-	.string "were there.$"
+	.string "LYRA: I used to write down lovely places\n"
+	.string "so I wouldn't forget them.\p"
+	.string "The other day I lost the list, and I\n"
+	.string "wasn't upset.\p"
+	.string "I could have written it again from\n"
+	.string "memory. I only had to think of what\l"
+	.string "you were telling me in each one.$"
 
 Companion_Text_Lyra_Together5::
-	.string "LYRA: When something goes wrong, I\n"
-	.string "look at the bracelet and take a deep\l"
-	.string "breath.\p"
-	.string "I think of everything you did without\n"
-	.string "giving up. And I try again!$"
+	.string "LYRA: When something goes wrong\n"
+	.string "for me, I make jokes about it.\l"
+	.string "You'll have noticed.\p"
+	.string "You laugh, and then you ask me how I\n"
+	.string "really am.\p"
+	.string "Nobody asks the second part. Don't\n"
+	.string "stop, even if I change the subject.$"
 
 Companion_Text_Lyra_Congratulations::
 	.string "LYRA: I heard about you and\n"
-	.string "{STR_VAR_1}! And the bracelets! I'm\l"
-	.string "so, so happy for you!$"
+	.string "{STR_VAR_1}, and about\l"
+	.string "the bracelets.\p"
+	.string "I'm so happy for you. And I've said\n"
+	.string "nothing to anyone. Well, almost.$"
 
 Companion_Text_Lyra_Bracelet::
-	.string "LYRA: A bracelet! I love it! And you\n"
-	.string "have one just like it, what a coinci…!\p"
+	.string "LYRA: A bracelet! I love it.\n"
+	.string "And you're wearing one just like it,\l"
+	.string "what a coinci…\p"
 	.string "… … …\p"
 	.string "Oh.\p"
-	.string "Oh!\p"
 	.string "… … …\p"
-	.string "This is the first time I've had nothing\n"
-	.string "to say. Write it down somewhere.\p"
-	.string "Okay, I'm back. This is the best day of\n"
-	.string "my life!$"
+	.string "Right. It isn't a coincidence.\p"
+	.string "I always have something to say,\n"
+	.string "{PLAYER}. Always. Ask anyone.\p"
+	.string "I've got nothing now, and I'm not in any\n"
+	.string "hurry to find it.\p"
+	.string "Stay a while. I'll put it on.\n"
+	.string "Listen to how quiet I am.$"
 
 Companion_Text_Lyra_AskBattle::
-	.string "LYRA: Hey! How about a battle? Please,\n"
-	.string "please, please!$"
+	.string "LYRA: Shall we battle? MARILL has been\n"
+	.string "boasting for days, and somebody has\l"
+	.string "to put him in his place.$"
 
 Companion_Text_Lyra_AcceptBattle::
-	.string "LYRA: Yay! Here I come!$"
+	.string "LYRA: Perfect. I'll be commenting on it\n"
+	.string "as we go. I can't help it.$"
 
 Companion_Text_Lyra_DeclineBattle::
-	.string "LYRA: Aww! But you won't get out of\n"
-	.string "the next one!$"
+	.string "LYRA: Another day, then. You've just\n"
+	.string "deprived the town of a very good story.$"
 
 Companion_Text_Lyra_Defeat::
-	.string "Whoa! That was amazing!$"
+	.string "Worth losing, just to tell it!$"
 
 Companion_Text_Lyra_AfterBattle::
-	.string "LYRA: Best battle of the week! And\n"
-	.string "I've had several!$"
+	.string "LYRA: When I tell this one, I'll\n"
+	.string "lose by less. It's what's called\l"
+	.string "artistic license.$"
 
 Companion_Text_Lyra_Gift::
-	.string "LYRA: Here! I saw it and thought, “This\n"
-	.string "is for {PLAYER}!”$"
+	.string "LYRA: For you. I saw it and I thought of\n"
+	.string "you. Then I thought of an excuse to\l"
+	.string "give it to you, and I didn't find one.$"
 
 Companion_Text_Lyra_BagFull::
-	.string "LYRA: It won't fit! What's in there, a\n"
-	.string "SNORLAX? I'll keep it for you.$"
+	.string "LYRA: It won't fit. What are you\n"
+	.string "carrying in there, a SNORLAX?\p"
+	.string "I'll look after it. That way you have to\n"
+	.string "come back.$"
 
 Companion_Text_Lyra_Again::
-	.string "LYRA: Oh, you're still here! Great! So\n"
-	.string "am I!$"
+	.string "LYRA: You're still here. Good.\n"
+	.string "I'd left something half told. I don't\l"
+	.string "remember what, but it'll come out.$"
 
 Companion_Text_Lyra_GoodbyeFriend::
-	.string "LYRA: Bye! Take care! Bye!$"
+	.string "LYRA: Goodbye, {PLAYER}. Have something\n"
+	.string "happen to you. Something good, and\l"
+	.string "tell me about it in order.$"
 
 Companion_Text_Lyra_GoodbyeSpecial::
-	.string "LYRA: Come back soon! I already miss\n"
-	.string "you, and you're still here!$"
+	.string "LYRA: Come back soon. I'm going to\n"
+	.string "miss you, and I'm not good at doing\l"
+	.string "it quietly.$"
 
 Companion_Text_Lyra_GoodbyeInvite::
-	.string "LYRA: I've got a surprise, but you have\n"
-	.string "to see it in LITTLEROOT! I'll be there!\l"
-	.string "Don't be long!$"
+	.string "LYRA: There's something I want to tell\n"
+	.string "you, and for once I don't want to do it\l"
+	.string "in passing.\p"
+	.string "I'll wait for you in LITTLEROOT TOWN.$"
 
 Companion_Text_Lyra_GoodbyeTogether1::
-	.string "LYRA: I love you! I love you! The\n"
-	.string "second one's in case you didn't hear\l"
-	.string "me.$"
+	.string "LYRA: I love you. I say so many things\n"
+	.string "that I'm afraid that one will get lost\l"
+	.string "among the rest. Keep it separate.$"
 
 Companion_Text_Lyra_GoodbyeTogether2::
-	.string "LYRA: I love you, too! And I said it\n"
-	.string "louder!$"
+	.string "LYRA: I love you too. And look how short\n"
+	.string "it was. I'm improving.$"
 
 Companion_Text_Lyra_GoodbyeTogether3::
-	.string "LYRA: I love you, {PLAYER}. See? I can\n"
-	.string "say it quietly, too.$"
+	.string "LYRA: I love you, {PLAYER}. …\n"
+	.string "I've said it quietly on purpose.\l"
+	.string "That's how you know I'm not joking.$"
 
 Companion_Text_Lyra_SunsetAsk::
-	.string "LYRA: {PLAYER}! Three LEAGUES! I\n"
-	.string "shouted so much I almost lost my\l"
-	.string "voice!\p"
-	.string "Look at the sky, the sun's setting!\n"
-	.string "Will you stay with me? Say yes!$"
+	.string "LYRA: {PLAYER}. Three LEAGUES.\n"
+	.string "I've told the story so many times that\l"
+	.string "I'm hoarse.\p"
+	.string "There's one part I haven't told\n"
+	.string "anyone, though.\p"
+	.string "Will you stay and watch the sunset?\n"
+	.string "I'll need a little silence for this, and\l"
+	.string "I don't have much practice.$"
 
 Companion_Text_Lyra_SunsetNo::
-	.string "LYRA: Aww! Okay, I'll wait. But don't\n"
-	.string "take too long!$"
+	.string "LYRA: Of course. I'll be around. I've\n"
+	.string "waited this long without telling you.\l"
+	.string "That, for me, is a record.$"
 
 Companion_Text_Lyra_SunsetYes::
-	.string "LYRA: Remember my list? Forty-two\n"
-	.string "pretty places.\p"
-	.string "Well, today I'm adding number\n"
-	.string "forty-three. It's this one. Right now.\p"
+	.string "LYRA: Do you remember my list?\n"
+	.string "Forty-two lovely places.\p"
+	.string "Today I'm adding number forty-three.\n"
+	.string "It's this one. Right now.\p"
 	.string "… … …\p"
-	.string "I talk a lot, don't I? It's so nobody\n"
-	.string "notices when something really matters\l"
-	.string "to me.\p"
-	.string "So this time, I'll be brief.\p"
+	.string "I talk a lot, don't I? People think it's\n"
+	.string "because I have a lot to say.\p"
+	.string "Sometimes it's the opposite.\n"
+	.string "I talk so nobody will notice what I'm\l"
+	.string "keeping quiet about.\p"
+	.string "So this time I'll be brief.\p"
 	.string "I like you, {PLAYER}.\p"
 	.string "… … …\p"
-	.string "You like me, too?\p"
-	.string "Really? I knew it! I didn't know it! But\n"
-	.string "I was hoping so much!\p"
-	.string "You go wherever you want, and I'll\n"
-	.string "keep filling the list.\p"
-	.string "And when you come back, you can help\n"
-	.string "me check places off.$"
+	.string "You like me too?\p"
+	.string "… Forgive me. I had an answer ready\n"
+	.string "in case you said no. A funny one.\l"
+	.string "I don't need it.\p"
+	.string "You go wherever you like, and I'll keep\n"
+	.string "filling in the list.\p"
+	.string "And when you come back, we'll go and see\n"
+	.string "if I was telling the truth.$"
 
 Companion_Text_Lyra_SunsetEnd::
-	.string "Shh… Listen.\p"
 	.string "… … …\p"
-	.string "See? I can be quiet, too. For a little\n"
-	.string "while.$"
+	.string "Listen. … Nothing's happening.\n"
+	.string "I'd never noticed how nice it is.$"
 
 Companion_Text_Lyra_GreetAbroad::
-	.string "LYRA: {PLAYER}! I'm on a trip! A real\n"
-	.string "trip, with a map and everything!$"
+	.string "LYRA: {PLAYER}! I'm traveling.\n"
+	.string "I have a map, a phrase book and no\l"
+	.string "idea where I am. It's going very well.$"
 
 Companion_Text_Brendan_Name::
 	.string "BRENDAN$"
@@ -814,8 +897,9 @@ Companion_Text_Brendan_GreetMossdeep::
 	.string "WINGULL.$"
 
 Companion_Text_Brendan_GreetRoute1::
-	.string "BRENDAN: {PLAYER}! A PIDGEY stole my\n"
-	.string "sandwich. It's not funny.$"
+	.string "BRENDAN: {PLAYER}. A PIDGEY stole my\n"
+	.string "sandwich. I've studied the species for\l"
+	.string "years. It didn't help.$"
 
 Companion_Text_Brendan_GreetRoute25::
 	.string "BRENDAN: {PLAYER}! They say lots of\n"
@@ -823,8 +907,10 @@ Companion_Text_Brendan_GreetRoute25::
 	.string "the POKéMON!$"
 
 Companion_Text_Brendan_GreetCinnabar::
-	.string "BRENDAN: {PLAYER}! They study fossils\n"
-	.string "on this island. Fossils, {PLAYER}!$"
+	.string "BRENDAN: {PLAYER}. They study\n"
+	.string "fossils here.\p"
+	.string "They've spent ten years on one tooth.\n"
+	.string "And I was complaining about my reports.$"
 
 Companion_Text_Brendan_GreetTreasureBeach::
 	.string "BRENDAN: {PLAYER}! It's called\n"
@@ -842,9 +928,10 @@ Companion_Text_Brendan_GreetNationalPark::
 	.string "one thousand.$"
 
 Companion_Text_Brendan_GreetAzalea::
-	.string "BRENDAN: {PLAYER}! A man here makes\n"
-	.string "POKé BALLS by hand. I asked for a\l"
-	.string "hundred, and he threw me out.$"
+	.string "BRENDAN: {PLAYER}. There's a man here\n"
+	.string "who makes POKé BALLS by hand.\p"
+	.string "I asked him for a hundred. He taught me\n"
+	.string "to make one. I've understood.$"
 
 Companion_Text_Brendan_GreetRoute39::
 	.string "BRENDAN: {PLAYER}! A MILTANK followed\n"
@@ -1551,28 +1638,28 @@ Companion_Text_Ethan_GreetAbroad::
 
 Companion_Text_Kanto_May::
 	.string "MAY: {PLAYER}! Over here!\p"
-	.string "Surprise! Dad sent me to bring some\n"
-	.string "data to PROF. OAK.\p"
-	.string "I could have mailed it, but I wanted to\n"
-	.string "welcome you.\p"
-	.string "Come on, there's someone you should\n"
-	.string "meet!\p"
-	.string "LEAF: Hi. I'm LEAF. I help PROF. OAK\n"
-	.string "with the KANTO POKéDEX.\p"
+	.string "My father sent me to bring some data to\n"
+	.string "PROF. OAK. He could have mailed it.\p"
+	.string "I offered to come. I wanted to be here\n"
+	.string "when you arrived.\p"
+	.string "Come on, there's someone I'd like you\n"
+	.string "to meet.\p"
+	.string "LEAF: Hi. I'm LEAF. I help PROF.\n"
+	.string "OAK with the KANTO POKéDEX.\p"
 	.string "So you're the one who won the HOENN\n"
 	.string "LEAGUE. Congratulations.\p"
-	.string "MAY told me a lot about you. A whole\n"
-	.string "lot. All through dinner yesterday.\p"
-	.string "MAY: LEAF! You didn't have to tell him\n"
-	.string "that!\p"
+	.string "MAY has told me about you.\n"
+	.string "Yesterday, for instance.\l"
+	.string "From the soup to the dessert.\p"
+	.string "MAY: LEAF. I told you that\n"
+	.string "in confidence.\p"
 	.string "LEAF: KANTO won't go easy on you, and\n"
 	.string "neither will I. When we meet, bring your\l"
 	.string "POKéMON well rested.\p"
-	.string "MAY: I'll be doing research around\n"
-	.string "here, too. I'm sure we'll see each\l"
-	.string "other!\p"
-	.string "Here, this is for you. They say\n"
-	.string "POKéMON that travel in it grow fond of\l"
+	.string "MAY: I'll be doing research around here,\n"
+	.string "too. I'm sure we'll see each other.\p"
+	.string "Here, this is for you. They say POKéMON\n"
+	.string "that travel in it grow fond of\l"
 	.string "you faster.$"
 
 Companion_Text_Kanto_Brendan::
@@ -1597,19 +1684,23 @@ Companion_Text_Kanto_Brendan::
 	.string "I just had a spare.$"
 
 Companion_Text_Johto_Lyra::
-	.string "LYRA: Hi, hi, hi! You're {PLAYER}! I could\n"
-	.string "tell by the way you walk!\p"
+	.string "LYRA: Hello! You're {PLAYER}.\n"
+	.string "I could tell by the way you walk.\p"
+	.string "You look at everything as if you were\n"
+	.string "going to be asked about it later.\p"
 	.string "I'm LYRA. I help PROF. ELM, I look after\n"
-	.string "the LAB's POKéMON, and I'm a terrible\l"
-	.string "singer.\p"
-	.string "Congratulations on the KANTO LEAGUE!\n"
-	.string "And the HOENN one! Two LEAGUES! Do\l"
-	.string "you ever sleep?\p"
-	.string "I've got a list of all the pretty\n"
-	.string "places in JOHTO. There are forty-two.\l"
-	.string "I'll tell you one whenever we meet.\p"
-	.string "And let's battle sometime, okay? I\n"
-	.string "want to see your team up close!\p"
+	.string "the LAB's POKéMON, and I sing terribly.\p"
+	.string "I'm telling you now so you won't\n"
+	.string "be surprised.\p"
+	.string "Congratulations on the KANTO LEAGUE.\n"
+	.string "And on the HOENN one. Two.\l"
+	.string "When do you sleep?\p"
+	.string "I have a list of the lovely places in\n"
+	.string "JOHTO. There are forty-two. Whenever\l"
+	.string "we meet, I'll tell you about one.\p"
+	.string "And let's battle some day.\n"
+	.string "You learn more about a person that\l"
+	.string "way than by asking. And I ask a lot.\p"
 	.string "Here, a welcome present.$"
 
 Companion_Text_Johto_Ethan::

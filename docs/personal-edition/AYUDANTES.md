@@ -54,6 +54,8 @@ Puntos A06, A07, A08, A09 y A17 de la 2.5. Franer aprobó la propuesta entera el
 - **Sin repeticiones.** Las conversaciones de amistad y las de casados salen sin repetirse hasta haberlas oído todas.
 - **Noche, lluvia y vuelta.** De noche, la mitad de los días hay una frase de buenas noches. La de lluvia sale los días en que llueve en Regio, con el [clima](CLIMA.md) que ya tenía la isla. La de bienvenida, tras cuatro días o más sin hablar en casa.
 - **Voces.** Cada ayudante conserva la suya. «censurada» deja de usar las frases de Aura: escribe y dibuja, es más alegre y tiene sus propios saludos.
+- **Conversaciones más maduras.** Franer lo pidió el 29 de diciembre de 2026: personajes inteligentes, que hagan pensar, sin perder el humor ni alguna tontería, pero no infantiles. Se han reescrito 643 textos en los dos idiomas: casi todos los de Maya, León, Aura y Lira, 28 de Bruno, 23 de «censurada» y dos presentaciones. Rojo, Hoja, Eco y «censurado» no cambian, ni las frases que escribió Franer. Maduro no significa más adulto: sigue siendo para todos los públicos.
+- **Maya y León, igual aquí que en la historia de Sinnoh.** Maya es decidida y práctica, y le cuesta pedir ayuda. León calcula y mide antes de moverse, y ese es su humor. Con el tiempo él gana valor y ella aprende a pedir.
 - **Tono.** Todo es cariño. Los besos y las frases de deseo solo aparecen después de la boda, que sucede «años después, ya mayores».
 
 - **Doce sitios en Regio, en vez de seis.** Con la [casa nueva](ISLA_PRIVADA.md#versión-25-desniveles-casa-de-siete-estancias-y-barco) se añaden la playa y el comedor, para cualquier pareja, y la cima, el huerto, el sofá y el dormitorio principal, solo para casados. La propuesta reservaba a los casados solo el dormitorio. Los otros tres se suman porque sus saludos hablan de la petición o de vivir juntos.
@@ -87,6 +89,7 @@ Cómo está hecho:
 | Con la casa nueva de Regio: `wedding`, que ahora pasa por los doce sitios, y `bracelet`, que comprueba que los cuatro de casados no salen antes | 300/300 y 138/138 con chico y con chica | 300/300 con chico y con chica, y 138/138 con chica |
 | También con Regio: los demás escenarios | `places`, `rounds`, `variant`, `gate`, `actions`, `nobody`, `egg`, `pallet`, `newbark` y `oldsave`, pasan | `places`, `rounds` y `variant`, pasan |
 | `Companions.lua` completa sobre `sinnoh-2.5` ya unida (`a1eee550`), escenario por escenario | 1.536/1.536 entre chico y chica | No repetida |
+| Con los 643 diálogos más maduros: `wedding` por casos, `rounds`, `bracelet`, `variant`, `places`, `pallet`, `newbark`, `sinnoh` y `actions`. La prueba pulsa ahora hasta 80 veces para cerrar una charla, porque hay conversaciones más largas | Pasan todos con chico y con chica | Pasan `wedding` (casos 1, 3, 5 y 6), `rounds`, `bracelet`, `variant` y `sinnoh`, con chico y con chica |
 | Prueba suelta: la pareja en el huerto con seis Pokémon paseando | Sin choques ni fallos de color | No repetida |
 | Casa, huerto y barco: `PrivateIslandHome`, con una partida guardada en el huerto antes de este cambio, y los otros diez recorridos | 151/151, y pasan todos | No repetidos |
 | `VerifyPrivateIsland.py`, `VerifyPrivateGarden.py`, `check.py`, `widths.py`, `ValidateTextWidth.py` y exclusión de Arceus | PASS | PASS |

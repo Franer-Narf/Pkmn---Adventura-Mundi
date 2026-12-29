@@ -1,3 +1,7 @@
+## 2.5 · Diálogos de romance más maduros
+
+Se han reescrito 643 diálogos de amistad, noviazgo y matrimonio, en español y en inglés, para que los personajes hablen con más inteligencia y menos gritos, sin perder el humor. Cambian sobre todo Maya, León, Aura y Lira. No cambian las condiciones, los encuentros ni el guardado. [Informe](AYUDANTES.md#más-encuentros-y-diálogos-en-la-25)
+
 ## 2.5 · Colores de los árboles de bayas
 
 Los árboles de bayas de Hoenn, Kanto y Johto vuelven a tener sus colores. Desde que entraron los mapas de Sinnoh, 123 árboles salían pintados con los colores de personajes de allí, porque el juego elegía la paleta por su posición en la tabla. Ahora la busca por su etiqueta, en `SetBerryTreeGraphicsById`. No afectaba a la v2.4 ni al huerto de Regio. No cambia el guardado.
