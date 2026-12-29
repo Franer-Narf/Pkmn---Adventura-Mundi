@@ -921,6 +921,10 @@ static void Bike_TryAdvanceCyclingRoadCollisions(void)
 
 static bool8 CanBikeFaceDirOnMetatile(enum Direction direction, u8 tile)
 {
+    const struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
+
+    if (IsPlayerBelowBikeRail(player->currentCoords.x, player->currentCoords.y))
+        return TRUE;
     if (direction == DIR_EAST || direction == DIR_WEST)
     {
         // Bike cannot face east or west on a vertical rail

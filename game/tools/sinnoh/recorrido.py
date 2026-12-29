@@ -8,6 +8,7 @@ emulador casilla a casilla. Hay que repetirlo al traer una zona.
 """
 import collections
 import functools
+import heapq
 import json
 import sys
 from pathlib import Path
@@ -31,6 +32,7 @@ OPEN = ("FLAG_SINNOH_TEMPLE_OPEN", "FLAG_SINNOH_KEY_GALACTIC_KEY", "FLAG_SINNOH_
 # Casillas que devuelven atrás a quien va a pie, sin la villa, sin pagar o sin el Pokémon que piden.
 PUSH_BACK = ("_SNBikeOnly", "_SNAmityCheck", "_SNCounter", "_SNVillaDoor")
 FLAG_BASE = 0x6780  # FLAG_SINNOH_BASE
+DETOUR = 25  # Lo que cuesta, en pasos, pisar el paseo de alguien
 
 
 def main():
@@ -51,6 +53,17 @@ def main():
     reach.walls |= {(d["id"], c["x"], c["y"]) for d in data.values() for c in d["coord_events"]
                     if c.get("script", "").endswith(PUSH_BACK)}
 
+    # Quien va y viene por una fila no deja pasar a quien viene de frente: su paseo solo se pisa si no hay
+    # otro camino cerca.
+    patrol = set()
+    for d in data.values():
+        for o in d["object_events"]:
+            kind = o["movement_type"].removeprefix("MOVEMENT_TYPE_WALK_")
+            if kind in ("LEFT_AND_RIGHT", "RIGHT_AND_LEFT"):
+                patrol |= {(d["id"], o["x"] + i, o["y"]) for i in range(-o["movement_range_x"], o["movement_range_x"] + 1)}
+            elif kind in ("UP_AND_DOWN", "DOWN_AND_UP"):
+                patrol |= {(d["id"], o["x"], o["y"] + i) for i in range(-o["movement_range_y"], o["movement_range_y"] + 1)}
+
     ground = behaviour_values(str(GAME))
     # Las cuestas de barro son para la bici.
     for mid in ident:
@@ -58,6 +71,7 @@ def main():
         reach.walls |= {(mid, i % width, i // width) for i, cell in enumerate(cells) if cell[2] == ground["MB_MUDDY_SLOPE"]}
     arrow = {ground[f"MB_{n}_ARROW_WARP"]: KEY[n[0]] for n in ("NORTH", "SOUTH", "EAST", "WEST")}
 
+    rails = {ground["MB_" + n] for n in ("ISOLATED_VERTICAL_RAIL", "ISOLATED_HORIZONTAL_RAIL", "VERTICAL_RAIL", "HORIZONTAL_RAIL")}
     doors = {ground["MB_ANIMATED_DOOR"], ground["MB_NON_ANIMATED_DOOR"]}
     # IsWarpMetatileBehavior, src/field_control_avatar.c, sin las puertas que se abren
     portals = {ground["MB_" + n] for n in ("NON_ANIMATED_DOOR", "LADDER", "UP_ESCALATOR", "DOWN_ESCALATOR", "LAVARIDGE_GYM_B1F_WARP",
@@ -143,6 +157,9 @@ def main():
                 if place:
                     beside[place] = KEY[d]
         for nxt in reach.moves(state):
+            cell = reach.cells.base(*nxt[:3])
+            if cell[2] in rails and not (cell[1] == 15 and elev <= 3):
+                continue  # el puente estrecho es para la bici acrobática; a pie se pasa por debajo
             if nxt[:3] in beside and nxt[:3] not in changed:
                 key = beside[nxt[:3]]
                 yield walk(slide(nxt, next(d for d in DIRS if KEY[d] == key)), key)
@@ -185,17 +202,22 @@ def main():
 
     jumps, homes = [], [first]
     while left:
-        parent, queue, goal = {here: None}, collections.deque([here]), None
-        while queue and goal is None:
-            state = queue.popleft()
+        parent, cost, goal = {here: None}, {here: 0}, None
+        queue, order = [(0, 0, here)], 0
+        while queue:
+            so_far, _, state = heapq.heappop(queue)
+            if so_far > cost[state]:
+                continue
+            if state[0] in left:
+                goal = state
+                break
             for nxt, key in steps(state):
-                if nxt in parent or nxt[4] != FOOT:
+                price = so_far + (DETOUR if nxt[:3] in patrol else 1)
+                if nxt[4] != FOOT or price >= cost.get(nxt, price + 1):
                     continue
-                parent[nxt] = (state, key)
-                if nxt[0] in left:
-                    goal = nxt
-                    break
-                queue.append(nxt)
+                parent[nxt], cost[nxt] = (state, key), price
+                order += 1
+                heapq.heappush(queue, (price, order, nxt))
         if goal is None:
             # Aquí se acaba lo que se anda: hace falta Surf, la bici, un barco o una escena.
             here, count = jump()

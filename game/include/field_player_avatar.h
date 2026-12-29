@@ -30,6 +30,7 @@ void PlayerAcroSideJump(enum Direction direction);
 void PlayerAcroTurnJump(enum Direction direction);
 void PlayerSetAnimId(u8 movementActionId, enum CopyMovement copyableMovement);
 bool8 IsPlayerCollidingWithFarawayIslandMew(enum Direction direction);
+bool32 IsPlayerBelowBikeRail(s16 x, s16 y);
 void PlayerOnBikeCollideWithFarawayIslandMew(enum Direction direction);
 enum Collision CheckForObjectEventCollision(struct ObjectEvent *objectEvent, s16 x, s16 y, enum Direction direction, u8 metatileBehavior);
 u8 PlayerGetElevation(void);

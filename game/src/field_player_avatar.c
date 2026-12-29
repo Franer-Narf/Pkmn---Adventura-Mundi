@@ -1080,9 +1080,20 @@ static bool8 TryPushBoulder(s16 x, s16 y, enum Direction direction)
     return FALSE;
 }
 
+// Sinnoh's narrow bike bridges cross over paths and water. The player who comes from the ground passes
+// below them, on foot, by bike or surfing. The rails of the other regions are never multi-level.
+bool32 IsPlayerBelowBikeRail(s16 x, s16 y)
+{
+    return MapGridGetElevationAt(x, y) == ELEVATION_MULTI_LEVEL
+        && gObjectEvents[gPlayerAvatar.objectEventId].currentElevation <= ELEVATION_DEFAULT;
+}
+
 static void CheckAcroBikeCollision(s16 x, s16 y, u8 metatileBehavior, enum Collision *collision)
 {
     u8 i;
+
+    if (IsPlayerBelowBikeRail(x, y))
+        return;
 
     for (i = 0; i < NUM_ACRO_BIKE_COLLISIONS; i++)
     {

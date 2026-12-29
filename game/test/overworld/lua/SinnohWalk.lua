@@ -1,6 +1,7 @@
 -- Anda por todos los mapas de Sinnoh que ya han llegado, casilla a casilla, por el camino que calcula
 -- tools/sinnoh/recorrido.py. Entra y sale por cada puerta y cada borde. Después entra por las demás
 -- puertas con un salto de guion, y termina con un entrenador de la Ruta 202 que ve al jugador.
+-- Con las siete zonas: --timeout 1400 --env PW_MAX_FRAMES=1500000
 local here = (debug.getinfo(1, "S").source:sub(2)):match("^(.*[/\\])") or ""
 package.path = here .. "?.lua;" .. package.path
 local S = require("symbols")
