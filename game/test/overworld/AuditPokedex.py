@@ -594,6 +594,15 @@ def main():
     for arceus in [493, *range(1073, 1090)]:
         assert not nat[arceus] and arceus not in enabled
     if args.require_complete:
+        # Count actual routes, not just the final total. A misplaced starter or
+        # an accidental wild Phione could otherwise mask a broken script.
+        for sp, place in ((387, "LakeVerity"), (390, "LakeValor"), (393, "LakeAcuity")):
+            assert any(m == place and method == "land" for _, m, method in encounters[sp]), (sp, place)
+        static = {485: "StarkMountain_Room3", 486: "SnowpointTemple_B5F", 488: "FullmoonIsland_Forest",
+                  490: "Route223", 491: "NewmoonIsland_Forest", 492: "Route224"}
+        for sp, place in static.items():
+            assert grants[sp] == {place + " [setwildbattle]"} and not encounters[sp], (sp, grants[sp])
+        assert available[489] == {"breeding <- 490 + Ditto"} and not encounters[489]
         assert len(required) == 475 and len(owned_nat) == len({nat[sp] for sp in enabled}) == 486
         assert set(result["optional"]) == {151, 251, 385, 386, 485, 486, 488, 489, 490, 491, 492}
         assert not result["cyclic_missing_dependencies"] and not result["hoenn_missing"]

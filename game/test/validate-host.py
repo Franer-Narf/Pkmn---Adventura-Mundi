@@ -37,6 +37,7 @@ CHECKS = (
     ("ValidateGreedyGifts.py",),
     ("AuditDupKeyGifts.py",),
     ("AuditLegends.py", "--check"),
+    ("VerifySinnohEncounters.py",),
     ("AuditHideFlags.py",),
     ("TestChampionshipPrizes.py",),
     ("special-pokemon/sources.py",),

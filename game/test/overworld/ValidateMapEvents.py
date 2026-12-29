@@ -757,8 +757,8 @@ def check_duplicate_trainer(maps, bodies, owner, trainers):
     return errs
 
 
-def load_mapsec_regions():
-    """MAPSEC name -> HOENN/KANTO/JOHTO, the same ranges as GetRegionForSectionId.
+def load_mapsec_regions(*, include_sinnoh=False):
+    """MAPSEC name -> HOENN/KANTO/JOHTO/SINNOH, the same ranges as GetRegionForSectionId.
 
     Read from the JSON the MAPSEC enum is generated from (in the same order), because the
     generated header does not exist before a build and this script runs without one.
@@ -768,11 +768,14 @@ def load_mapsec_regions():
         secs = [entry["id"] for entry in json.load(fh)["map_sections"]]
     idx = {sec: i for i, sec in enumerate(secs)}
     for need in ("MAPSEC_PALLET_TOWN", "MAPSEC_SPECIAL_AREA", "MAPSEC_NEW_BARK_TOWN",
-                 "MAPSEC_JOHTO_INDIGO_PLATEAU"):
+                 "MAPSEC_JOHTO_INDIGO_PLATEAU", "MAPSEC_TWINLEAF_TOWN", "MAPSEC_SINNOH_POKEMON_MANSION"):
         if need not in idx:
             die(f"{path}: {need} missing from the map sections")
     k0, k1 = idx["MAPSEC_PALLET_TOWN"], idx["MAPSEC_SPECIAL_AREA"]
     j0, j1 = idx["MAPSEC_NEW_BARK_TOWN"], idx["MAPSEC_JOHTO_INDIGO_PLATEAU"]
+
+    # Cross-region script ownership needs review separately (shared lottery, etc.).
+    s0, s1 = idx["MAPSEC_TWINLEAF_TOWN"], idx["MAPSEC_SINNOH_POKEMON_MANSION"]
 
     def region(sec):
         i = idx.get(sec, -1)
@@ -780,6 +783,8 @@ def load_mapsec_regions():
             return "KANTO"
         if j0 <= i <= j1:
             return "JOHTO"
+        if include_sinnoh and s0 <= i <= s1:
+            return "SINNOH"
         return "HOENN"
     return region
 

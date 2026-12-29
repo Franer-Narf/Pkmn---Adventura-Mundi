@@ -48,7 +48,7 @@ SKIP_FLAGS = re.compile(r"^FLAG_(TEMP_|SYS_CTRL_OBJ_DELETE|SYS_NO_CATCHING|HIDE_
 
 
 def map_dir_regions(maps):
-    region_of_sec = vme.load_mapsec_regions()
+    region_of_sec = vme.load_mapsec_regions(include_sinnoh=True)
     out = {}
     for d in maps.values():
         m = re.match(r"data/maps/([^/]+)/map\.json$", d["_path"])
@@ -257,6 +257,45 @@ def encounter_level(lines):
     return None
 
 
+# Only a capture retires these encounters. A transient removeobject after a
+# knockout is harmless provided that the entry script restores the object.
+SINNOH_OPTIONALS = {
+    "HEATRAN": ("StarkMountain_Room3", 50),
+    "REGIGIGAS": ("SnowpointTemple_B5F", 1),
+    "CRESSELIA": ("FullmoonIsland_Forest", 50),
+    "MANAPHY": ("Route223", 50),
+    "DARKRAI": ("NewmoonIsland_Forest", 50),
+    "SHAYMIN": ("Route224", 30),
+}
+
+
+def check_sinnoh(records, selected):
+    for species, (place, level) in SINNOH_OPTIONALS.items():
+        if selected and selected != place:
+            continue
+        hits = [r for r in records if "SPECIES_" + species in r["species"]]
+        if len(hits) != 1:
+            yield f"{place} [SINNOH] {species}: EXPECTED-ONE found {len(hits)}"
+            continue
+        r = hits[0]
+        hide = "FLAG_SINNOH_HIDE_" + species
+        done = "FLAG_SINNOH_DONE_" + species
+        guards = {"FLAG_SINNOH_CHAMPION", done}
+        if species == "HEATRAN":
+            guards.add("FLAG_SINNOH_STARK_FAREWELL")
+        if (r["region"] != "SINNOH" or r["mapdir"] != place or r["level"] != level
+                or not any(k == "obj" and e.get("flag") == hide for k, e in r["events"])
+                or not guards <= r["entry_reads"] or hide not in r["restored"]
+                or ("setflag", hide) not in r["entry_writes"]):
+            yield f"{place} [SINNOH] {species}: INVALID-ENTRY expected guarded L{level} object"
+        writes = {("setflag", done), ("setflag", hide)}
+        if not writes <= set(r["outcomes"]["B_OUTCOME_CAUGHT"]):
+            yield f"{place} [SINNOH] {species}: INCOMPLETE-CAPTURE missing {done} or {hide}"
+        if ("setflag", done) in r["pre"] or any(
+                ("setflag", done) in r["outcomes"][o] for o in (*UNRESOLVED, "B_OUTCOME_WON")):
+            yield f"{place} [SINNOH] {species}: PREMATURE-DONE before capture"
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--map")
@@ -322,7 +361,7 @@ def main():
                             branches=branches, entry_writes=entry_writes, entry_reads=entry_reads,
                             restored=restored, escape=escape))
 
-    leads, notes = [], []
+    leads, notes = list(check_sinnoh(records, args.map)), []
 
     def lead(r, text):
         leads.append(f"{r['mapdir']} [{r['region']}] {'/'.join(s[8:] for s in r['species']) or '?'}: {text}")
