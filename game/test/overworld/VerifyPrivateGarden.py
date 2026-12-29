@@ -136,7 +136,7 @@ def check_art(layout, cells, fields):
 
 
 def check_oratory(new, cells):
-    """The image has its own palette, a copy of Rustboro's otherwise, and its candles stay lit at night."""
+    """The image has its own palette, a copy of Rustboro's otherwise, and its figures and candles stay lit at night."""
     for cell in ORATORY | ORATORY_TOP:
         assert cells[cell] & 0xC00 == 0xC00, cell
         below, above = new(cells[cell] & 1023)
@@ -149,7 +149,7 @@ def check_oratory(new, cells):
     for file in shared.iterdir():
         if file.stem != f"{IMAGE_PALETTE:02}":
             assert (own / file.name).read_text().split() == file.read_text().split(), file.name
-    assert (own / f"{IMAGE_PALETTE:02}.pla").read_text().split() == ["7", "9", "10"]
+    assert (own / f"{IMAGE_PALETTE:02}.pla").read_text().split() == [str(i) for i in range(5, 12)]
     assert len(list(own.glob("*.pal"))) == 16
 
 
