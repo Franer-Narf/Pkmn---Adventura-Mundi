@@ -1,3 +1,13 @@
+## 2.5 · Ola 3B de Sinnoh
+
+| Compilación | ROM EN (B) | ROM ES (B) | EWRAM (B) | IWRAM (B) |
+| --- | ---: | ---: | ---: | ---: |
+| CX-15 con las marcas de visita | 25.452.384 | 25.500.664 | 242.076 | 28.228 |
+| CX-16 con la Copa | 25.452.396 | 25.500.700 | 242.076 | 28.228 |
+| CX-17B tras integrar los personajes y los equipos de revancha | 25.480.548 | 25.528.860 | 242.076 | 28.228 |
+
+El aumento entre las dos últimas filas incluye cambios de la rama de integración. Las pruebas y documentos de CX-17B no se enlazan en la ROM jugable. Quedan 20.068 B de EWRAM y 4.540 B de IWRAM según el enlazador. El formato v17 mantiene los 131.072 B de memoria de guardado y los 24 B de `CompetitionSave`.
+
 ## 2.5 · Oratorio en la parcela
 
 Con él, la ROM inglesa ocupa 25.254.880 B y la española 25.325.204 B. EWRAM 242.064 B e IWRAM 28.220 B, sin memoria RAM nueva. [Informe](ISLA_PRIVADA.md#oratorio)

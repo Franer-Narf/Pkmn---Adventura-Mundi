@@ -1,3 +1,11 @@
+## 2.5 · Dos ranuras de v16 a v17
+
+La ola 3B mantiene v17 y 131.072 B de memoria de guardado. `CompetitionSave` ocupa 24 B en `SaveBlock2 + 0xF3C`. La Mundial conserva el índice 3. Sinnoh usa el 4 y el bit `0x10` de cada máscara de intentos y premios. Los 149 equipos alternativos comparten la marca de su entrenador original.
+
+`VerifySinnohMigration.py` trabaja con una copia de `own-v16-items-mail-id.raw.sav` y prepara entradas de Pokédex y una MT para evitar comparaciones vacías. La ROM histórica `ecb5a409` carga y guarda primero, pues ya incluía la actualización de amistad para obediencia. A partir de esa referencia se comparan los seis miembros del equipo, el almacenamiento, los objetos y cantidades descifrados, las MT, el dinero, las medallas de las tres regiones y las entradas vistas y capturadas.
+
+La ROM v17 guarda y reinicia dos veces. Se verifican ambas ranuras, los sectores y la suma regional. El progreso nuevo comienza a cero. La palabra de compensación y el bolsillo de MT migrado se comprueban aparte. La ROM v16 desactiva Continuar por versión posterior (motivo 2) y conserva la memoria completa, excluido el reloj del emulador. La prueba de progreso posterior es `SinnohPersistence.lua`. [Procedimiento](BUILD.md#ola-3b-de-sinnoh).
+
 ## 2.5 · Oratorio en la parcela
 
 El guardado v17 no cambia. Una partida guardada en las casillas que ahora ocupa el oratorio continúa delante de la puerta de la casa. Probado con tres partidas creadas en una versión anterior. Sin comprobar con una partida real. [Informe y pruebas](ISLA_PRIVADA.md#oratorio)

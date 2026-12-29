@@ -1,3 +1,9 @@
+## 2.5 · Pruebas de la ola 3B
+
+[El apartado 9 de Sinnoh](SINNOH.md#9-pruebas) distingue las pruebas ejecutadas de las que pertenecen a otros bloques. Se verificaron los 18 destinos y la denegación antes de la visita, los 66 centros de las cuatro regiones y las cinco copas. El verificador de catálogos ahora lee los nombres desde el byte 32 de `struct Trainer`. Antes confundía a Aaron y Byron al saltarse las primeras dos letras.
+
+En copias en memoria, los controles rechazaron retirar Pueblo Hojaverde del mapa, cambiar la llegada de la Liga al norte, bloquear el mostrador con el informante y colocar un combatiente dentro de un Centro. El comparador de guardados detectó por separado ocho alteraciones en memoria del equipo, las cajas, la bolsa, el dinero, las medallas, la Pokédex, el progreso de Sinnoh y las MT. La accesibilidad estática deja 107 objetivos en mapas con cambios durante el juego. La prueba de los 700 días verifica el resultado y la ausencia de premios al no participar. Las victorias aceleradas de la Copa comprueban las transiciones y el pago, sin medir la dificultad.
+
 ## El juego termina en la 4.ª generación
 
 El censo de la ROM acredita 550 IDs habilitados y 479 entradas nacionales, todas obtenibles, con 475 obligatorias. Desde la v2.3 están todas las familias de la 4.ª generación sin legendarios ni singulares. Los iniciales de Sinnoh, Gible y Rotom solo salen en la [Isla Privada](ISLA_PRIVADA.md#pokémon-salvajes). La Pokédex de Hoenn no cambia: 211 entradas. `AuditGenerationCap.py` no encuentra nada posterior a la 4.ª generación en Pokémon, rivales, tiendas, premios ni encuentros, salvo los objetos que se conservan a propósito. [Informe](CUARTA_GENERACION.md)
