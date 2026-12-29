@@ -12,7 +12,6 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
 GENERAL = ROOT / "data/tilesets/primary/general"
-RUSTBORO = ROOT / "data/tilesets/secondary/rustboro"
 ISLAND = ROOT / "data/tilesets/secondary/private_island"
 GARDEN = ROOT / "data/tilesets/secondary/private_garden"
 # Rooms of the house: layout and secondary tileset.
@@ -82,9 +81,9 @@ def render(output, built=False, room=None, garden=False):
                                     (480, "land_water_edge", 3), (496, "waterfall", 0), (508, "flower", 0)):
             for i, tile in enumerate(tiles(GENERAL / "anim" / name / f"{frame}.png")):
                 graphics[offset + i] = tile
-    palettes = []  # The garden uses the palettes of Rustboro.
+    palettes = []
     for i in range(13):
-        path = (primary if i < 6 else RUSTBORO if garden else secondary) / "palettes" / f"{i:02}.pal"
+        path = (primary if i < 6 else secondary) / "palettes" / f"{i:02}.pal"
         palettes.append([tuple(map(int, row.split())) for row in path.read_text().splitlines()[3:]])
 
     @cache

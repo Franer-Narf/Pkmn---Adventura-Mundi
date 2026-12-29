@@ -1,3 +1,7 @@
+## 2.5 · Oratorio en la parcela
+
+El guardado v17 no cambia. Una partida guardada en las casillas que ahora ocupa el oratorio continúa delante de la puerta de la casa. Probado con tres partidas creadas en una versión anterior. Sin comprobar con una partida real. [Informe y pruebas](ISLA_PRIVADA.md#oratorio)
+
 ## 2.5 · Obediencia desde la primera charla con el padre
 
 El guardado v17 no cambia. Se lee `VAR_PETALBURG_GYM_STATE`, que ya guardaban las partidas anteriores. [Informe y pruebas](OBEDIENCIA.md)

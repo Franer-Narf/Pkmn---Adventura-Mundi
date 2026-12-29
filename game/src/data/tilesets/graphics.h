@@ -4534,6 +4534,26 @@ const u16 gTilesetPalettes_PrivateIsland[][16] =
 
 const u32 gTilesetTiles_PrivateGarden[] = INCGFX_U32("data/tilesets/secondary/private_garden/tiles.png", ".4bpp.fastSmol");
 
+const u16 gTilesetPalettes_PrivateGarden[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/private_garden/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/private_garden/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/private_garden/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/private_garden/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/private_garden/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/private_garden/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/private_garden/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/private_garden/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/private_garden/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/private_garden/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/private_garden/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/private_garden/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/private_garden/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/private_garden/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/private_garden/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/private_garden/palettes/15.pal", ".gbapal"),
+};
+
 const u32 gTilesetTiles_WeddingChurch[] = INCGFX_U32("data/tilesets/primary/wedding_church/tiles.png", ".4bpp.fastSmol");
 const u16 gTilesetPalettes_WeddingChurch[][16] =
 {

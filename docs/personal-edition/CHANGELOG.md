@@ -1,3 +1,7 @@
+## 2.5 · Oratorio en la parcela de Regio
+
+A la izquierda de la parcela, al lado contrario del pozo, hay un pequeño oratorio con la imagen de la Virgen del Carmelo con el Niño en brazos. Tiene velas, que de noche se ven encendidas, y un texto al mirarlo. No cambia el guardado. [Informe y pruebas](ISLA_PRIVADA.md#oratorio)
+
 ## 2.5 · Colores de los árboles de bayas
 
 Los árboles de bayas de Hoenn, Kanto y Johto vuelven a tener sus colores. Desde que entraron los mapas de Sinnoh, 123 árboles salían pintados con los colores de personajes de allí, porque el juego elegía la paleta por su posición en la tabla. Ahora la busca por su etiqueta, en `SetBerryTreeGraphicsById`. No afectaba a la v2.4 ni al huerto de Regio. No cambia el guardado.

@@ -1,3 +1,7 @@
+## 2.5 · Oratorio en la parcela
+
+Con él, la ROM inglesa ocupa 25.254.868 B y la española 25.325.192 B. EWRAM 242.064 B e IWRAM 28.220 B, sin memoria RAM nueva. [Informe](ISLA_PRIVADA.md#oratorio)
+
 ## 2.5 · Regio: desniveles, casa y barco
 
 La ROM inglesa pasa de 23.053.553 B a 23.107.036 B antes de unir los mapas de Sinnoh. Con ellos ocupa 23.341.604 B, y la española 23.453.260 B. EWRAM 240.288 B e IWRAM 28.220 B. El cambio no usa memoria RAM nueva. [Informe y pruebas](ISLA_PRIVADA.md#versión-25-desniveles-casa-de-siete-estancias-y-barco)

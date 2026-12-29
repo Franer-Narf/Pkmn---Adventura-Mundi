@@ -29,6 +29,10 @@ PrivateIsland_Garden_EventScript_WellBagFull::
 	releaseall
 	end
 
+PrivateIsland_Garden_EventScript_Oratory::
+	msgbox PrivateIsland_Garden_Text_Oratory, MSGBOX_SIGN
+	end
+
 PrivateIsland_Garden_Text_WellBerry:
 	.string "Something is floating in the well…\n"
 	.string "It's a rare BERRY!$"
@@ -36,3 +40,9 @@ PrivateIsland_Garden_Text_WellBerry:
 PrivateIsland_Garden_Text_WellEmpty:
 	.string "There is only clear water in the well.\n"
 	.string "A BERRY may fall in another day.$"
+
+PrivateIsland_Garden_Text_Oratory:
+	.string "Our Lady of Mount Carmel, with the\n"
+	.string "Child in her arms.\p"
+	.string "The candles are lit. You stay here\n"
+	.string "quietly for a moment.$"
