@@ -6,6 +6,16 @@
 .set COMPETITION_DESK_USED, 5
 .set COMPETITION_DESK_RESUME, 6
 
+RegionalTournament_EventScript_SinnohTerminal::
+	lock
+	multichoice 0, 0, MULTI_LEAGUE_TERMINAL, FALSE
+	goto_if_eq VAR_RESULT, 0, RegionalTournament_EventScript_OpenBattleNet
+	goto_if_ne VAR_RESULT, 1, RegionalTournament_EventScript_Exit
+	specialvar VAR_RESULT, Special_CompetitionDeskEntry
+	goto_if_eq VAR_RESULT, COMPETITION_DESK_LOCKED, RegionalTournament_EventScript_Locked
+	msgbox RegionalTournament_Text_SinnohIntro, MSGBOX_DEFAULT
+	goto RegionalTournament_EventScript_Menu
+
 RegionalTournament_EventScript_LeagueTerminal::
 	lock
 	multichoice 0, 0, MULTI_LEAGUE_TERMINAL, FALSE
@@ -209,6 +219,9 @@ RegionalTournament_EventScript_AccountFull:
 	msgbox RegionalTournament_Text_AccountFull, MSGBOX_DEFAULT
 	goto RegionalTournament_EventScript_Menu
 
+RegionalTournament_Text_SinnohIntro:
+	.string "SINNOH CUP\n"
+	.string "8 TRAINERS. Singles. 3 rounds.$"
 RegionalTournament_Text_Intro:
 	.string "REGIONAL CUP\n"
 	.string "8 TRAINERS. Singles. 3 rounds.$"

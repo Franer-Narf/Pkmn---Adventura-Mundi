@@ -163,7 +163,7 @@ WANT = [
     "gTrainerBattleParameter", "sMatchCallState",
     "gAiThinkingStruct", "gRngValue", "DoBattleNetSimBattle", "DoFacilityTrainerBattle",
     "sProceduralOpponent", "sProceduralName", "gBattleFrontierMons",
-    "sHoennTrainers", "sJohtoTrainers", "sKantoTrainers", "sCatalogs", "gTrainers",
+    "sHoennTrainers", "sJohtoTrainers", "sKantoTrainers", "sSinnohTrainers", "sCatalogs", "gTrainers",
     "sWorldAliases", "sWorldSpecialTrainers",
     "BattleNet_EventScript_SimRoxanne", "RegionalTournament_EventScript_Play",
     "Task_InitVsSeekerAndCheckForTrainersOnScreen", "Task_ShowVsSeekerResponses",
