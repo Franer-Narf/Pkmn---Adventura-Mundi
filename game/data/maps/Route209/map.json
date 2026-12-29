@@ -366,13 +366,6 @@
   ],
   "warp_events": [
     {
-      "x": 4,
-      "y": 62,
-      "elevation": 0,
-      "dest_map": "MAP_ROUTE209_ACCESS",
-      "dest_warp_id": "1"
-    },
-    {
       "x": 61,
       "y": 15,
       "elevation": 0,

@@ -138,8 +138,16 @@ F.run(function()
       if ok then ok, skip = follow(p, T.steps[i + 1]) end
     else
       for try = 1, 25 do
+        local x0, y0 = F.pos()
         F.step(KEYS[p[1]])
         ok = settle(function() return isAt(p) end, 30)
+        -- En el hielo se resbala: se espera mientras siga moviéndose.
+        while not ok do
+          local x, y = F.pos()
+          if x == x0 and y == y0 then break end
+          x0, y0 = x, y
+          ok = settle(function() return isAt(p) end, 30)
+        end
         if ok then break end
         if not F.ow() or not at(T.maps[T.steps[math.max(i - 1, 1)][2]]) then ok = settle(function() return isAt(p) end, 300); break end
         -- Alguien está en medio, o ha empezado una escena

@@ -125,21 +125,21 @@
       "y": 18,
       "elevation": 3,
       "dest_map": "MAP_PASTORIA_CITY",
-      "dest_warp_id": "1"
+      "dest_warp_id": "0"
     },
     {
       "x": 8,
       "y": 18,
       "elevation": 3,
       "dest_map": "MAP_PASTORIA_CITY",
-      "dest_warp_id": "1"
+      "dest_warp_id": "0"
     },
     {
       "x": 9,
       "y": 18,
       "elevation": 3,
       "dest_map": "MAP_PASTORIA_CITY",
-      "dest_warp_id": "1"
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

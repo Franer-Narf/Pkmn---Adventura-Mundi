@@ -167,25 +167,47 @@
       "trainer_sight_or_berry_tree_id": "ITEM_HYPER_POTION",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_SINNOH_ITEM_ROUTE218_3"
-    }
-  ],
-  "warp_events": [
-    {
-      "x": 59,
-      "y": 24,
-      "elevation": 0,
-      "dest_map": "MAP_ROUTE218_EAST",
-      "dest_warp_id": "1"
     },
     {
-      "x": 4,
-      "y": 20,
-      "elevation": 0,
-      "dest_map": "MAP_ROUTE218_WEST",
-      "dest_warp_id": "0"
+      "graphics_id": "OBJ_EVENT_GFX_SINNOH_POLICEMAN",
+      "x": 6,
+      "y": 19,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route218_West_EventScript_PtNpc1",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_SN_GATE_SCIENTIST",
+      "graphics_id": "OBJ_EVENT_GFX_SINNOH_SCIENTIST_M",
+      "x": 6,
+      "y": 21,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_SINNOH_R218_SCIENTIST_DONE"
     }
   ],
-  "coord_events": [],
+  "warp_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 4,
+      "y": 20,
+      "elevation": 3,
+      "var": "VAR_TEMP_F",
+      "var_value": "0",
+      "script": "Route218_West_EventScript_SNScientist"
+    }
+  ],
   "bg_events": [],
   "region": "REGION_SINNOH"
 }

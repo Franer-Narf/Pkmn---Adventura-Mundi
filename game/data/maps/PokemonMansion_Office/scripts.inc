@@ -66,7 +66,7 @@ PokemonMansion_Office_EventScript_SNBacklot::
 	goto_if_eq VAR_RESULT, NO, PokemonMansion_Office_EventScript_SNBIKnow
 	msgbox PokemonMansion_Office_Text_SNEnvious2, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, PokemonMansion_Office_EventScript_SNBIKnow
-	@ PENDIENTE special SinnohTrophyGardenPick
+	special SinnohTrophyGardenPick
 	msgbox PokemonMansion_Office_EventScript_SNBacklot_T2, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_MANSION_BUTLER, PokemonMansion_Office_Movement_SNButlerNotice
@@ -84,7 +84,7 @@ PokemonMansion_Office_EventScript_SNBacklot::
 	applymovement LOCALID_MANSION_BACKLOT, Common_Movement_FacePlayer
 	waitmovement 0
 PokemonMansion_Office_EventScript_SNBCute:
-	@ PENDIENTE special SinnohTrophyGardenPick
+	special SinnohTrophyGardenPick
 	msgbox PokemonMansion_Office_Text_SNThereAreCute, MSGBOX_DEFAULT
 	release
 	end

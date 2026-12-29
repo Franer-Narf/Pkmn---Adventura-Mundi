@@ -93,7 +93,7 @@ Cómo está hecho:
 
 Sin comprobar: una partida real de una versión anterior, y la opinión de una persona sobre los textos dentro del juego.
 
-Con Regio y los primeros mapas de Sinnoh unidos, la ROM inglesa ocupa 23.474.648 B y la española 23.582.888 B, con 240.288 B de EWRAM y 28.216 B de IWRAM. Con todos los mapas de Sinnoh y sus seis lugares, 25.051.884 B y 25.121.388 B, con 241.216 B de EWRAM.
+Con Regio y los primeros mapas de Sinnoh unidos, la ROM inglesa ocupa 23.474.648 B y la española 23.582.888 B, con 240.288 B de EWRAM y 28.216 B de IWRAM. Con todos los mapas de Sinnoh y sus seis lugares, 25.076.932 B y 25.147.280 B, con 241.216 B de EWRAM.
 
 ## Versión con nombre propio
 

@@ -368,9 +368,8 @@ OreburghCity_MiningMuseum_EventScript_SNFossil_Care:
 	.string "Take good care of it, yes!$"
 
 OreburghCity_MiningMuseum_EventScript_SNFossil_None:
-	.string "Bring me a Fossil, any Fossil! The\n"
-	.string "Underground Man in Eterna City digs\l"
-	.string "them up, you know.$"
+	.string "Bring me a Fossil! I can work with\n"
+	.string "any Fossil you find.$"
 
 OreburghCity_MiningMuseum_EventScript_SNFossil_FullT:
 	.string "You have no room for another POKéMON!\n"

@@ -47,7 +47,7 @@ ONE_COPY = re.compile(r"ITEM_(?:HM\w+|(?:OLD|GOOD|SUPER)_ROD|WAILMER_PAIL|BICYCL
 # Especies que el juego aún no tiene activas y el bloque que las trae. Su escena queda comentada.
 PENDING_SPECIES = {f"SPECIES_{s}": "CX-14" for s in ("DARKRAI", "CRESSELIA", "REGIGIGAS", "HEATRAN")}
 # Lo que solo usa el código y por eso no aparece en ningún mapa.
-CODE_TOKENS = ["VAR_SN_HONEY_DAY"]
+CODE_TOKENS = ["VAR_SN_HONEY_DAY", "FLAG_SN_HIDE_MANAPHY", "FLAG_SN_DONE_MANAPHY"]
 
 # Objetos del suelo que en la base están donde no se puede llegar, y la casilla más cercana a la que sí,
 # con su altura.

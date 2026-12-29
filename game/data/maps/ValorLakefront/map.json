@@ -239,9 +239,9 @@
     },
     {
       "type": "hidden_item",
-      "x": 52,
+      "x": 50,
       "y": 43,
-      "elevation": 3,
+      "elevation": 4,
       "item": "ITEM_PP_UP",
       "flag": "FLAG_SINNOH_HIDDEN_ITEM_VALOR_LAKEFRONT_2"
     },

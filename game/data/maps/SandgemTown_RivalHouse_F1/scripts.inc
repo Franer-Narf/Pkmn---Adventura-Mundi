@@ -25,7 +25,7 @@ SandgemTown_RivalHouse_F1_EventScript_PtNpc2::
 	lock
 	faceplayer
 	goto_if_unset FLAG_SYS_NATIONAL_DEX, SandgemTown_RivalHouse_F1_EventScript_SNKid
-	@ PENDIENTE special SinnohDailyOutbreak
+	special SinnohDailyOutbreak
 	msgbox SandgemTown_RivalHouse_F1_Text_SNSwarm1, MSGBOX_DEFAULT
 	msgbox SandgemTown_RivalHouse_F1_Text_SNSwarm2, MSGBOX_DEFAULT
 	release

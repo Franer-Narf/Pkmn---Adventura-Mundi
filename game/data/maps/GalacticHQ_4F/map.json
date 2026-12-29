@@ -16,8 +16,8 @@
   "object_events": [],
   "warp_events": [
     {
-      "x": 4,
-      "y": 15,
+      "x": 3,
+      "y": 14,
       "elevation": 0,
       "dest_map": "MAP_GALACTIC_HQ_3F",
       "dest_warp_id": "2"
