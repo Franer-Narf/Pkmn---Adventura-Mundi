@@ -168,7 +168,7 @@ u16 GetRematchTrainerIdVSSeeker(u16 trainer)
         bool32 sinnoh = trainer >= SINNOH_TRAINER_ID_OFFSET;
         u32 badges = CountRegionBadges(sinnoh ? REGION_SINNOH : REGION_KANTO);
         unlocked = (badges >= 3) + (badges >= 5) + (badges >= 7)
-                 + (FlagGet(sinnoh ? FLAG_SINNOH_CHAMPION : FLAG_KANTO_CHAMPION) != FALSE);
+                 + (IsRegionChampion(sinnoh ? REGION_SINNOH : REGION_KANTO) != FALSE);
     }
     else if (family < REMATCH_SPECIAL_TRAINER_START && CountRegionBadges(REGION_HOENN) < OW_REMATCH_BADGE_COUNT)
         unlocked = 0;

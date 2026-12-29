@@ -91,7 +91,7 @@ local function offerCount() return F.r8(S.sOfferCount) end
 local function offer(localId)
   for i = 0, offerCount() - 1 do
     local entry = F.r32(S.sOffers + i * 4)
-    if ((entry >> 22) & 255) == localId then return entry & 2047 end
+    if ((entry >> 24) & 127) == localId then return entry & 4095 end
   end
 end
 
