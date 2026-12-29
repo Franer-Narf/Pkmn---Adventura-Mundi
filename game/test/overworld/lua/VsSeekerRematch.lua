@@ -91,7 +91,7 @@ local function offerCount() return F.r8(S.sOfferCount) end
 local function offer(localId)
   for i = 0, offerCount() - 1 do
     local entry = F.r32(S.sOffers + i * 4)
-    if ((entry >> 22) & 255) == localId then return entry & 2047 end
+    if ((entry >> 24) & 127) == localId then return entry & 4095 end
   end
 end
 
@@ -231,6 +231,7 @@ end
 local speeches = {
   hoenn = {"Route102_Text_CalvinRematchIntro", "Route102_Text_CalvinRematchDefeated"},
   kanto = {"Route3_Text_BenRematchIntro", "Route3_Text_BenDefeat"},
+  sinnoh = {"Route202_Text_TristanIntro", "Route202_Text_TristanDefeat"},
   cave = {"VictoryRoad_1F_Text_EdgarIntro", "VictoryRoad_1F_Text_EdgarDefeat"},
   johto = {"SproutTower_Text_SageLi_Seen", "SproutTower_Text_SageLi_Beaten"},
   gym = {"RustboroCity_Gym_Text_RoxannePreRematch", "RustboroCity_Gym_Text_RoxanneRematchDefeat"},
@@ -388,6 +389,7 @@ end
 local locations = {
   hoenn = {0, 17, 33, 15, 2, "Up", 318, 328, {615, 0x953}},
   kanto = {37, 21, 17, 5, 9, "Up", 1097, 1109, {1113, 1123, 1124, 1114, 1098, 1115, 1125}},
+  sinnoh = {102, 4, 4, 14, 1, "Up", 1806, 1806, {}},
   last = {37, 21, 17, 5, 9, "Up", 1097, 1481, {1113, 1123, 1124, 1114, 1098, 1115, 1125,
       1109, 1480, 1481, 0xA4F, 0xA50, 0xA51}},
   cave = {24, 43, 33, 23, 1, "Up", 79, 79, {}},
@@ -407,6 +409,7 @@ local function testBattle()
     if value >= 0x948 then flags[#flags + 1] = value
     else trainers[#trainers + 1] = value end
   end
+  if mode == "sinnoh" then flags = {0x6C78, 0x6C79, 0x6C7A} end
   if mode == "gym" then flags[#flags + 1] = 0xA5 end
   if mode == "story" then flags[#flags + 1] = 0x4F8 end
   if mode == "rival" then

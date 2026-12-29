@@ -66,7 +66,7 @@
 
 #define MAX_AREA_HIGHLIGHTS 64 // Maximum number of rectangular route highlights
 #define MAX_AREA_MARKERS 32 // Maximum number of circular spot highlights
-#define NUM_REGION_MAP_TYPES (REGION_MAP_JOHTO + 1)
+#define NUM_REGION_MAP_TYPES REGION_MAP_COUNT
 
 #define LABEL_WINDOW_BG 1
 #define NUM_LABEL_WINDOWS 2
@@ -475,7 +475,7 @@ static void SetSpecialMapHasMon(u16 mapGroup, u16 mapNum)
     if (sPokedexAreaScreen->numSpecialAreas < MAX_AREA_MARKERS)
     {
         mapsec_u16_t regionMapSectionId = GetRegionMapSectionId(mapGroup, mapNum);
-        if (regionMapSectionId < MAPSEC_NONE)
+        if (regionMapSectionId < MAPSEC_NONE || (regionMapSectionId >= SINNOH_MAPSEC_START && regionMapSectionId <= SINNOH_MAPSEC_END))
         {
             // Don't highlight the area if it's a moving area (Marine/Terra Cave)
             for (i = 0; i < ARRAY_COUNT(sMovingRegionMapSections); i++)

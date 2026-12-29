@@ -7,6 +7,7 @@ from pathlib import Path
 from struct import unpack_from
 import subprocess
 
+from AuditPokedex import NAT
 from NativeRunner import arm_tool
 from VerifyBattleNetTemplates import BANNED, MON_SIZE, ROM_BASE, SPECIES_SIZE, TRAINER_SIZE
 
@@ -23,7 +24,7 @@ def verify(rom_path, elf_path):
     table, table_size = symbols["gTrainers"]
     species_table, species_size = symbols["gSpeciesInfo"]
     catalogs, _ = symbols["sCatalogs"]
-    def trainer_name(trainer_id):
+    def trainer_name(trainer_id, *, sinnoh=False):
         assert 0 < trainer_id < table_size // TRAINER_SIZE, trainer_id
         entry = table + TRAINER_SIZE * trainer_id
         size = (rom[entry + 30] >> 3) & 7
@@ -31,7 +32,7 @@ def verify(rom_path, elf_path):
         assert 1 <= size <= 6 and 0 <= team <= len(rom) - size * MON_SIZE, trainer_id
         assert (rom[entry + 29] >> 6) == 0 and rom[entry + 43] == 0, trainer_id
         assert unpack_from("<H", rom, entry + 48)[0] == 0, trainer_id
-        name = rom[entry + 34:entry + 43].split(b"\xFF")[0]
+        name = rom[entry + 32:entry + 43].split(b"\xFF")[0]
         assert name, trainer_id
         for slot in range(size):
             mon = team + MON_SIZE * slot
@@ -39,6 +40,9 @@ def verify(rom_path, elf_path):
             level = rom[mon + 26]
             assert 0 < species < species_size // SPECIES_SIZE and 1 <= level <= 100, (trainer_id, slot)
             info = species_table + species * SPECIES_SIZE
+            if sinnoh:
+                number = unpack_from("<H", rom, info + NAT)[0]
+                assert 1 <= number <= 493 and number not in (480, 481, 482, 483, 484, 487, 493), (trainer_id, species)
             assert rom[info] and not unpack_from("<I", rom, info + 140)[0] & BANNED, (trainer_id, species)
         return name
 
@@ -58,6 +62,14 @@ def verify(rom_path, elf_path):
         regions.append(ids)
         print(f"{region}: {count}/{count} eligible complete teams, catalog 0x{version:03X}")
 
+    # World retains slot 3. Sinnoh is a separate regional draw in slot 4.
+    sinnoh = read_ids("sSinnohTrainers")
+    pointer, version, count = unpack_from("<IHH", rom, catalogs + 12 * 4)
+    assert pointer == symbols["sSinnohTrainers"][0] + ROM_BASE and version == 0x105
+    assert len(sinnoh) == len(set(sinnoh)) == count == 13
+    assert len({trainer_name(t, sinnoh=True) for t in sinnoh}) == count
+    print(f"Sinnoh: {count}/{count} eligible complete teams, catalog 0x{version:03X}")
+
     hoenn, johto, kanto = regions
     regional_ids = set(hoenn + johto + kanto)
     assert len(regional_ids) == 38
@@ -76,7 +88,7 @@ def verify(rom_path, elf_path):
                  + tuple(t for t in kanto if t not in kanto_aliases) + guests)
         assert len(world) == len(set(world)) == len(set(map(trainer_name, world))) == count
         seen.update(world)
-    assert seen == regional_ids.union(guests)
+    assert seen == regional_ids.union(guests) and seen.isdisjoint(sinnoh)
     print(f"World: {count} identities per edition, {len(seen)} eligible teams across 8 seed variants, catalog 0x{version:03X}")
 
 

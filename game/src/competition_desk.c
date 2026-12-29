@@ -46,6 +46,8 @@ static const u16 sKantoTrainers[] =
     TRAINER_LEADER_ERIKA, TRAINER_LEADER_KOGA, TRAINER_LEADER_SABRINA, TRAINER_LEADER_BLAINE,
 };
 
+#include "data/sinnoh_cup.h"
+
 // Koga, Bruno and Lance appear in two regional lists under distinct IDs.
 // Their variants share one world slot and the edition seed chooses its team.
 static const u16 sWorldAliases[][2] =
@@ -70,6 +72,7 @@ static const struct CompetitionCatalog sCatalogs[] =
     [COMPETITION_JOHTO] = {sJohtoTrainers, 0x102, ARRAY_COUNT(sJohtoTrainers), REGION_JOHTO},
     [COMPETITION_KANTO] = {sKantoTrainers, 0x103, ARRAY_COUNT(sKantoTrainers), REGION_KANTO},
     [COMPETITION_WORLD] = {NULL, 0x104, WORLD_CATALOG_COUNT, REGION_NONE},
+    [COMPETITION_SINNOH] = {sSinnohTrainers, 0x105, ARRAY_COUNT(sSinnohTrainers), REGION_SINNOH},
 };
 
 static EWRAM_DATA struct CompetitionBattle sCompetitionTicket = {0};
@@ -84,6 +87,7 @@ static enum CompetitionId GetDesk(void)
     case MAP_JOHTO_INDIGO_PLATEAU_POKEMON_CENTER: return COMPETITION_JOHTO;
     case MAP_INDIGO_PLATEAU_POKEMON_CENTER_1F: return COMPETITION_KANTO;
     case MAP_BATTLE_FRONTIER_BATTLE_DOME_LOBBY: return COMPETITION_WORLD;
+    case MAP_POKEMON_LEAGUE_NORTH_POKEMON_CENTER_1F: return COMPETITION_SINNOH;
     default: return COMPETITION_COUNT;
     }
 }
@@ -153,6 +157,15 @@ const struct Trainer *GetCompetitionDeskTrainer(u16 trainerId)
 #endif
 }
 
+// Disabled families have no species data. Check the national number for forms too.
+static bool32 IsSinnohCupSpecies(enum Species species)
+{
+    enum NationalDexOrder number = SpeciesToNationalPokedexNum(species);
+    return number >= NATIONAL_DEX_BULBASAUR && number <= NATIONAL_DEX_SHAYMIN
+        && number != NATIONAL_DEX_UXIE && number != NATIONAL_DEX_MESPRIT && number != NATIONAL_DEX_AZELF
+        && number != NATIONAL_DEX_DIALGA && number != NATIONAL_DEX_PALKIA && number != NATIONAL_DEX_GIRATINA;
+}
+
 static bool32 IsEligibleTrainer(u16 trainerId)
 {
     const struct Trainer *trainer = GetCompetitionDeskTrainer(trainerId);
@@ -167,6 +180,8 @@ static bool32 IsEligibleTrainer(u16 trainerId)
         if (mon->species == SPECIES_NONE || mon->species >= NUM_SPECIES || !IsSpeciesEnabled(mon->species)
          || mon->lvl == 0 || mon->lvl > MAX_LEVEL || mon->heldItem >= ITEMS_COUNT)
             return FALSE;
+        if (GetDesk() == COMPETITION_SINNOH && !IsSinnohCupSpecies(mon->species))
+            return FALSE;
         const struct SpeciesInfo *info = &gSpeciesInfo[mon->species];
         if (info->isFrontierBanned || info->isRestrictedLegendary || info->isSubLegendary || info->isMythical)
             return FALSE;
@@ -179,13 +194,19 @@ static bool32 IsEligibleTrainer(u16 trainerId)
 
 static bool32 HasBattleReadyPokemon(void)
 {
+    bool32 ready = FALSE;
     for (u32 i = 0; i < PARTY_SIZE; i++)
     {
         struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][i];
-        if (mon->hp != 0 && GetValidBattlePartySpecies(mon) != SPECIES_NONE)
-            return TRUE;
+        enum Species species = GetValidBattlePartySpecies(mon);
+        if (species == SPECIES_NONE)
+            continue;
+        if (GetDesk() == COMPETITION_SINNOH && !IsSinnohCupSpecies(species))
+            return FALSE;
+        if (mon->hp != 0)
+            ready = TRUE;
     }
-    return FALSE;
+    return ready;
 }
 
 u16 Special_CompetitionDeskEntry(void)
@@ -193,7 +214,7 @@ u16 Special_CompetitionDeskEntry(void)
     enum CompetitionId id = GetDesk();
     if (id >= ARRAY_COUNT(sCatalogs))
         return COMPETITION_ENTRY_INVALID;
-    if (id == COMPETITION_WORLD ? !IsNRegionChampion(3) : !IsRegionChampion(sCatalogs[id].region))
+    if (!Competition_HasQualified(id))
         return COMPETITION_ENTRY_LOCKED;
 
     enum CompetitionEntry entry = Competition_CanEnter(id);

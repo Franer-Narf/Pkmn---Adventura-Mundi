@@ -9,6 +9,9 @@
 
 #define WORLD_STREAK_LIMIT 30
 
+STATIC_ASSERT(COMPETITION_WORLD == 3 && COMPETITION_SINNOH == 4, CompetitionSaveIds);
+STATIC_ASSERT(COMPETITION_COUNT <= 8, CompetitionSaveMasks);
+
 static bool32 IsCompetitionId(enum CompetitionId id)
 {
     return (u32)id < COMPETITION_COUNT;
@@ -24,7 +27,7 @@ static u64 GetEntryDay(const struct CompetitionSave *save)
     return ((u64)save->dayHigh << 32) | save->dayLow;
 }
 
-static bool32 HasQualified(enum CompetitionId id)
+bool32 Competition_HasQualified(enum CompetitionId id)
 {
     switch (id)
     {
@@ -34,6 +37,8 @@ static bool32 HasQualified(enum CompetitionId id)
         return IsRegionChampion(REGION_JOHTO);
     case COMPETITION_KANTO:
         return IsRegionChampion(REGION_KANTO);
+    case COMPETITION_SINNOH:
+        return IsRegionChampion(REGION_SINNOH);
     case COMPETITION_WORLD:
         return IsRegionChampion(REGION_HOENN) && IsRegionChampion(REGION_JOHTO)
             && IsRegionChampion(REGION_KANTO);
@@ -58,7 +63,7 @@ static enum CompetitionEntry CheckEntry(const struct CompetitionSave *save, enum
         return COMPETITION_ENTRY_INVALID;
     if (save->status == COMPETITION_ACTIVE)
         return COMPETITION_ENTRY_ACTIVE;
-    if (!HasQualified(id))
+    if (!Competition_HasQualified(id))
         return COMPETITION_ENTRY_LOCKED;
     if (Competition_HasPendingPrize(id))
         return COMPETITION_ENTRY_PENDING;

@@ -11,6 +11,7 @@ local desks = {
   johto={id=1,g=99,m=4,x=25,y=10,catalog=S.sJohtoTrainers,cap=13,league=0xA49},
   kanto={id=2,g=47,m=0,x=18,y=10,catalog=S.sKantoTrainers,cap=12,league=0xA48},
 }
+desks.sinnoh={id=4,g=108,m=7,x=7,y=2,catalog=S.sSinnohTrainers,cap=13}
 desks.world={id=3,g=26,m=18,cap=37}
 local name=os.getenv("PW_CUP") or "hoenn"
 local worldMode=os.getenv("PW_WORLD_MODE") or "paid"
@@ -205,7 +206,7 @@ local function verifyParty(reference)
   local found=false
   if name=="world" then
     for _,regional in pairs(desks) do
-      if regional.catalog then
+      if regional.catalog and regional.id < desks.world.id then
         for i=0,regional.cap-1 do
           if F.r16(regional.catalog+2*i)==id then found=true end
         end
@@ -273,7 +274,7 @@ local function win()
         F.w16(S.gBattleMons+S.BattlePokemon.size+S.BattlePokemon.hp,1)
         F.w16(S.gBattleMons+S.BattlePokemon.size+S.BattlePokemon.attack,1)
         F.w16(S.gBattleMons+S.BattlePokemon.size+S.BattlePokemon.spAttack,1)
-        if name=="johto" or name=="world" then
+        if name=="johto" or name=="world" or name=="sinnoh" then
           -- Avoid Perish Song and reactive status effects in the pending-prize
           -- fixture. Its original roster was already checked at battle entry.
           local foe=S.gBattleMons+S.BattlePokemon.size
@@ -342,6 +343,14 @@ local function travel(target)
 end
 
 local function run()
+  local sinnoh
+  if name=="sinnoh" then
+    sinnoh = require("sinnoh_story_lib")(F,S,B)
+    F.w8(F.sb2()+S.SaveBlock2.currentRegion,4)
+    F.w32(S.gCurrentRegion,4)
+    sinnoh.setStory(40)
+    sinnoh.setMark(0x4F7, false)
+  end
   local base=state()
   local options=F.sb2()+S.SaveBlock2.optionsU16
   F.w16(options,F.r16(options)|0x600) -- SET battle style and short animations in the fixture.
@@ -363,12 +372,25 @@ local function run()
   for _,d in pairs(desks) do
     if d.league then flag(d.league,d.id==desk.id) end
   end
+  if name=="hoenn" then
+    -- An early v16 story fixture has neither the research clearance nor the pass
+    -- of the older postgame fixture. Prepare only the prerequisites before travel.
+    F.grantInternational()
+    local intro=F.sb2()+S.SaveBlock2.introDoneBits
+    F.w8(intro,F.r8(intro)|7)
+    if F.keyItemSlot(893)<0 then
+      F.runBytes({0x44,893&255,893>>8,1,0,2})
+      F.idle(10)
+    end
+  end
+  if name=="sinnoh" then sinnoh.setMark(0x4F7, true) end
   local count = name=="hoenn" and 6 or 1
   local level = name=="hoenn" and 100 or 70
   if not F.check("clearing just the local League opens the Cup",
     setParty(level,332,count) and deskMenu(desk) and cupMenu()) then return end
   local members=identity()
   local beforeExp=subword(mon(0,0),0,1)
+  F.idle(8)
   F.shot("cup-menu")
   local declined=enter(false,false)
   local after=state()
@@ -410,7 +432,7 @@ local function run()
   if name=="hoenn" then
     if not F.check("real Hub Pass and all three gates preserve the team and active regional draw",
       exit() and travel() and identity()==members and state().wins==1 and state().seed==started.seed
-        and disciplineMoney(startingBalance) and deskMenu(desk) and cupMenu()) then return end
+        and disciplineMoney(startingBalance) and deskMenu(desk) and cupMenu()) then F.shot("gate-failure");return end
     setResultClock()
     F.check("changing virtual day preserves the tournament started yesterday",
       state().wins==1 and state().day==started.day and state().seed==started.seed)
@@ -420,6 +442,7 @@ local function run()
       nextRound(true) and B.await(onTurn,"A",4700)
         and verifyParty(F.r8(mon(0,0)+S.Pokemon.level)) and win() and state().wins==i) then return end
   end
+  F.idle(8)
   F.shot("final-result")
   if name=="hoenn" then
     F.check("regional final pays ten million once into the bank",
@@ -677,6 +700,7 @@ local function runWorld()
   local pending=worldMode=="pending"
   local amount=30000000
   local original=state()
+  require("sinnoh_story_lib")(F,S,B).setMark(0x4F7, false)
   local opts=F.sb2()+S.SaveBlock2.optionsU16
   F.w16(opts,F.r16(opts)|0x600)
   for _,id in ipairs({0xA48,0xA49,0xA4A}) do flag(id,true) end
@@ -759,6 +783,7 @@ end
 
 F.run(function()
   if F.check("own v16 save boots through the Continue menu",F.boot(nil,true)) then
+    wallet = F.money()
     if worldMode=="phase8" then runPhase8()
     elseif worldMode=="phase8-recovery" then
       F.check("recovers all four pending rights and their earlier bank balance together",

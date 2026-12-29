@@ -25,6 +25,7 @@
 #include "fldeff.h"
 #include "regions.h"
 #include "region_map.h"
+#include "sinnoh_fly.h"
 #include "decompress.h"
 #include "constants/region_map_sections.h"
 #include "heal_location.h"
@@ -146,6 +147,7 @@ static const u8 sRegionMapPlayerIcon_AriCoatGfx[] = INCGFX_U8("graphics/pokenav/
 #include "data/region_map/region_map_layout_sevii45.h"
 #include "data/region_map/region_map_layout_sevii67.h"
 #include "data/region_map/region_map_layout_johto.h"
+#include "data/region_map/region_map_layout_sinnoh.h"
 #include "data/region_map/region_map_entries.h"
 
 static const mapsec_u16_t sRegionMap_SpecialPlaceLocations[][2] =
@@ -341,7 +343,12 @@ static const u16 ALIGNED(4) sRegionMapJohto_Pal[] = INCGFX_U16("graphics/pokenav
 static const u32 sRegionMapJohto_Gfx[] = INCGFX_U32("graphics/pokenav/region_map/map_johto.png", ".8bpp.smol");
 static const u32 sRegionMapJohto_Tilemap[] = INCGFX_U32("graphics/pokenav/region_map/map_johto.bin", ".smolTM");
 
-const struct RegionMapInfo gRegionMapInfos[] =
+static const u16 ALIGNED(4) sRegionMapSinnoh_Pal[] = INCGFX_U16("graphics/pokenav/region_map/map_sinnoh.pal", ".gbapal");
+static const u32 sRegionMapSinnoh_Gfx[] = INCGFX_U32("graphics/pokenav/region_map/map_sinnoh.png", ".8bpp.smol");
+static const u32 sRegionMapSinnoh_Tilemap[] = INCGFX_U32("graphics/pokenav/region_map/map_sinnoh.bin", ".smolTM");
+static const u32 sPokedexAreaMapSinnoh_Tilemap[] = INCGFX_U32("graphics/pokedex/region_map_sinnoh.bin", ".smolTM");
+
+const struct RegionMapInfo gRegionMapInfos[REGION_MAP_COUNT] =
 {
     [REGION_MAP_HOENN]    =
     {
@@ -402,6 +409,16 @@ const struct RegionMapInfo gRegionMapInfos[] =
         .regionMapPalette = sRegionMapJohto_Pal,
         .regionMapGfx = sRegionMapJohto_Gfx,
         .regionMapTilemap = sRegionMapJohto_Tilemap,
+    },
+    [REGION_MAP_SINNOH] =
+    {
+        .dexMapPalette = sRegionMapSinnoh_Pal,
+        .dexMapGfx = sRegionMapSinnoh_Gfx,
+        .dexMapTilemap = sPokedexAreaMapSinnoh_Tilemap,
+        .dexMapPaletteSize = sizeof(sRegionMapSinnoh_Pal),
+        .regionMapPalette = sRegionMapSinnoh_Pal,
+        .regionMapGfx = sRegionMapSinnoh_Gfx,
+        .regionMapTilemap = sRegionMapSinnoh_Tilemap,
     },
 };
 
@@ -705,7 +722,7 @@ bool8 LoadRegionMapGfx(void)
         sRegionMap->playerIconSpritePosY = sRegionMap->cursorPosY;
         sRegionMap->mapSecId = CorrectSpecialMapSecId_Internal(sRegionMap->mapSecId);
         sRegionMap->playerOnMap = gSaveBlock1Ptr->location.mapGroup != MAP_GROUP(MAP_REGION_HUB)
-            && (sRegionMap->mapSecId < MAPSEC_NONE || sRegionMap->mapSecId == MAPSEC_PRIVATE_ISLAND)
+            && sRegionMap->mapSecId < MAPSEC_COUNT && sRegionMap->mapSecId != MAPSEC_NONE
             && GetRegionMapType(sRegionMap->mapSecId) == sRegionMap->mapType
             && GetRegionMapSecIdAtForType(sRegionMap->mapType, sRegionMap->cursorPosX, sRegionMap->cursorPosY) == sRegionMap->mapSecId;
         sRegionMap->mapSecType = GetMapsecType(sRegionMap->mapSecId);
@@ -1110,6 +1127,8 @@ enum RegionMapType GetRegionMapType(u32 mapSecId)
         default:
             return REGION_MAP_KANTO;
         }
+    case REGION_SINNOH:
+        return REGION_MAP_SINNOH;
     case REGION_JOHTO:
         return REGION_MAP_JOHTO;
     case REGION_HOENN:
@@ -1139,6 +1158,7 @@ mapsec_u16_t GetRegionMapSecIdAtForType(enum RegionMapType type, u16 x, u16 y)
     case REGION_MAP_SEVII123: return sRegionMapSections_Sevii123[y][x];
     case REGION_MAP_SEVII45: return sRegionMapSections_Sevii45[y][x];
     case REGION_MAP_SEVII67: return sRegionMapSections_Sevii67[y][x];
+    case REGION_MAP_SINNOH: return sRegionMapSections_Sinnoh[y][x];
     case REGION_MAP_JOHTO: return sRegionMapSections_Johto[y][x];
     case REGION_MAP_HOENN: return sRegionMap_MapSectionLayout[y][x];
     default: return MAPSEC_NONE;
@@ -1148,7 +1168,7 @@ mapsec_u16_t GetRegionMapSecIdAtForType(enum RegionMapType type, u16 x, u16 y)
 bool8 RegionMap_SetDestination(mapsec_u16_t section)
 {
     u16 x, y;
-    if (section == MAPSEC_NONE || section == MAPSEC_DYNAMIC)
+    if (section >= MAPSEC_COUNT || section == MAPSEC_NONE || section == MAPSEC_DYNAMIC)
         return FALSE;
     for (y = MAPCURSOR_Y_MIN; y <= MAPCURSOR_Y_MAX; y++)
         for (x = MAPCURSOR_X_MIN; x <= MAPCURSOR_X_MAX; x++)
@@ -1259,7 +1279,7 @@ static void InitMapBasedOnPlayerLocation(void)
         break;
     }
 
-    if ((sRegionMap->mapSecId >= MAPSEC_NONE && sRegionMap->mapSecId != MAPSEC_PRIVATE_ISLAND)
+    if (sRegionMap->mapSecId >= MAPSEC_COUNT || sRegionMap->mapSecId == MAPSEC_NONE
         || gRegionMapEntries[sRegionMap->mapSecId].width == 0
         || gRegionMapEntries[sRegionMap->mapSecId].height == 0)
     {
@@ -1383,6 +1403,9 @@ static void RegionMap_InitializeStateBasedOnSSTidalLocation(void)
 
 static u8 GetMapsecType(mapsec_u16_t mapSecId)
 {
+    if (SinnohFly_IsDestination(mapSecId))
+        return SinnohFly_IsVisited(mapSecId) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+
     switch (mapSecId)
     {
     case MAPSEC_NONE:
@@ -2149,9 +2172,12 @@ static void CreateFlyDestIcons(void)
     u16 shape;
     u8 spriteId;
 
-    for (i = 0; i < ARRAY_COUNT(sFlyHealLocations); i++)
+    for (i = 0; i < MAPSEC_COUNT; i++)
     {
-        if (sFlyHealLocations[i] == HEAL_LOCATION_NONE || GetRegionMapType(i) != regionMapType)
+        if (GetRegionMapType(i) != regionMapType)
+            continue;
+        if (regionMapType == REGION_MAP_SINNOH ? !SinnohFly_IsDestination(i)
+            : i >= ARRAY_COUNT(sFlyHealLocations) || sFlyHealLocations[i] == HEAL_LOCATION_NONE)
             continue;
         if (GetMapsecType(i) == MAPSECTYPE_NONE) // Not on the map yet
             continue;
@@ -2328,6 +2354,8 @@ static const struct HealLocation *FilterFlyDestination(const struct RegionMap *r
     if ((sectionType != MAPSECTYPE_CITY_CANFLY && sectionType != MAPSECTYPE_BATTLE_FRONTIER)
      || regionMap->mapType != mapType || GetRegionMapType(section) != mapType)
         return NULL;
+    if (mapType == REGION_MAP_SINNOH && RegionalTravel_PhysicalRegion() != REGION_SINNOH)
+        return NULL;
     if (section != MAPSEC_BATTLE_FRONTIER && !FlyMapCanReachMainland(mapType))
         return NULL;
 
@@ -2345,9 +2373,12 @@ static const struct HealLocation *FilterFlyDestination(const struct RegionMap *r
                         ? HEAL_LOCATION_EVER_GRANDE_CITY_POKEMON_LEAGUE : HEAL_LOCATION_EVER_GRANDE_CITY;
         break;
     default:
-        if (section >= ARRAY_COUNT(sFlyHealLocations))
+        if (mapType == REGION_MAP_SINNOH)
+            healLocationId = SinnohFly_GetHealLocation(section);
+        else if (section < ARRAY_COUNT(sFlyHealLocations))
+            healLocationId = sFlyHealLocations[section];
+        else
             return NULL;
-        healLocationId = sFlyHealLocations[section];
         break;
     }
 

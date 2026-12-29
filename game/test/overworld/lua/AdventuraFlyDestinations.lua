@@ -544,7 +544,48 @@ local function offers()
   end
 end
 
+local function sinnoh()
+  local X = require("sinnoh_field")(F, S)
+  if not X.boot() then return end
+  require("sinnoh_story_lib")(F, S, require("bank_pc_lib")(F, S)).setStory(40)
+  flySlot = 0
+  if not X.warp("SandgemTown", 17, 9) then return end
+  -- Cursor cell, map group and number, outdoor landing tile, fixture name.
+  local places = {
+    {5,16,102,0,16,19,"TwinleafTown"},
+    {7,15,102,1,17,9,"SandgemTown"},
+    {6,13,102,2,55,37,"JubilifeCity"},
+    {10,13,102,5,51,23,"OreburghCity"},
+    {7,10,102,6,18,29,"FloaromaTown"},
+    {10,8,102,7,16,18,"EternaCity"},
+    {14,12,102,19,14,20,"HearthomeCity"},
+    {17,10,102,20,24,25,"SolaceonTown"},
+    {15,8,102,21,27,28,"CelesticTown"},
+    {20,10,102,30,41,37,"VeilstoneCity"},
+    {17,15,102,31,26,15,"PastoriaCity"},
+    {3,12,102,8,28,23,"CanalaveCity"},
+    {13,2,102,38,29,46,"SnowpointCity"},
+    {23,13,102,32,32,43,"SunyshoreCity"},
+    {18,5,102,51,39,15,"FightArea"},
+    {19,3,102,52,17,19,"SurvivalArea"},
+    {23,6,102,53,4,18,"ResortArea"},
+    {24,9,102,42,11,59,"PokmonLeague"},
+  }
+  if not begin("Sinnoh", 6) then return end
+  rejected("unvisited Twinleaf", places[1], 3)
+  cancel()
+  for _, loc in ipairs(places) do
+    if not X.warp(loc[7], loc[5], loc[6]) then return end
+  end
+  for _, loc in ipairs(places) do
+    if not begin(loc[7], 6) or not land(loc[7], loc) then F.shot("fail_" .. loc[7]); return end
+    F.idle(65)
+    F.shot(loc[7])
+  end
+end
+
 F.run(function()
+  if scenario == "sinnoh" then sinnoh(); return F.finish() end
   if not F.check("boots the scenario", F.boot(newFile and 25 or nil, true)) then F.finish(); return end
   if newFile then
     F.idle(1100)

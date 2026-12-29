@@ -163,10 +163,12 @@ u16 GetRematchTrainerIdVSSeeker(u16 trainer)
 
     const u16 *teams = gRematchTable[family].trainerIds;
     u32 unlocked = REMATCHES_COUNT - 1;
-    if (family >= REMATCH_KANTO_START)
+    if (trainer >= SINNOH_TRAINER_ID_OFFSET || family >= REMATCH_KANTO_START)
     {
-        u32 badges = CountRegionBadges(REGION_KANTO);
-        unlocked = (badges >= 3) + (badges >= 5) + (badges >= 7) + (FlagGet(FLAG_KANTO_CHAMPION) != FALSE);
+        bool32 sinnoh = trainer >= SINNOH_TRAINER_ID_OFFSET;
+        u32 badges = CountRegionBadges(sinnoh ? REGION_SINNOH : REGION_KANTO);
+        unlocked = (badges >= 3) + (badges >= 5) + (badges >= 7)
+                 + (IsRegionChampion(sinnoh ? REGION_SINNOH : REGION_KANTO) != FALSE);
     }
     else if (family < REMATCH_SPECIAL_TRAINER_START && CountRegionBadges(REGION_HOENN) < OW_REMATCH_BADGE_COUNT)
         unlocked = 0;
@@ -244,6 +246,7 @@ static bool32 InPokemonLeague(void)
     u16 map = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
     return (map >= MAP_EVER_GRANDE_CITY_SIDNEYS_ROOM && map <= MAP_EVER_GRANDE_CITY_HALL5)
         || map == MAP_EVER_GRANDE_CITY_HALL_OF_FAME
+        || (map >= MAP_POKEMON_LEAGUE_AARON_ROOM && map <= MAP_POKEMON_LEAGUE_HALL_OF_FAME_ROOM)
         || (map >= MAP_JOHTO_POKEMON_LEAGUE_WILLS_ROOM && map <= MAP_JOHTO_POKEMON_LEAGUE_HALL_OF_FAME)
         || (map >= MAP_POKEMON_LEAGUE_LORELEIS_ROOM && map <= MAP_POKEMON_LEAGUE_HALL_OF_FAME);
 }

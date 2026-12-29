@@ -21,10 +21,19 @@ for source in (ROOT / "data").rglob("*"):
     if source.suffix in (".inc", ".s"):
         script_labels.update(re.findall(r"^([A-Za-z_]\w*)::?", source.read_text(), re.M))
 for index, group in enumerate(groups["group_order"]):
-    zone = "Hoenn" if index < 34 else "Kanto" if index < 75 else "Johto" if index < 100 else "World hub"
+    if group.startswith("gMapGroup_Sinnoh"):
+        zone = "Sinnoh"
+    elif group == "gMapGroup_PrivateIsland":
+        zone = "Regio"
+    elif group == "gMapGroup_RegionHub":
+        zone = "World hub"
+    else:
+        zone = "Hoenn" if index < 34 else "Kanto" if index < 75 else "Johto"
     for name in groups[group]:
         path = ROOT / "data/maps" / name / "map.json"
         data = json.loads(path.read_text())
+        if (zone == "Sinnoh") != (data.get("region") == "REGION_SINNOH"):
+            issues.append([zone, name, "Sinnoh group and region disagree"])
         maps[data["id"]] = data
         zones[data["id"]] = zone
         counts[zone]["registered_maps"] += 1

@@ -13,6 +13,7 @@ enum CompetitionId
     COMPETITION_JOHTO,
     COMPETITION_KANTO,
     COMPETITION_WORLD,
+    COMPETITION_SINNOH,
     COMPETITION_COUNT,
 };
 
@@ -52,6 +53,7 @@ struct CompetitionBattle
 
 // Catalog indices must be distinct stable entrants. Keep the order and version
 // immutable while a save can refer to the catalog. Only resolve a team for a player match.
+bool32 Competition_HasQualified(enum CompetitionId id);
 enum CompetitionEntry Competition_CanEnter(enum CompetitionId id);
 enum CompetitionEntry Competition_Start(enum CompetitionId id, u16 catalogId, u16 catalogCount, u32 seed);
 enum CompetitionStatus Competition_GetStatus(void);

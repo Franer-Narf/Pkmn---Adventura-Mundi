@@ -1,0 +1,9 @@
+// Saved catalog 0x105. Keep the order stable across releases.
+// The generated identifiers refer to the first teams used at the League and Gyms.
+static const u16 sSinnohTrainers[] =
+{
+    TRAINER_SINNOH_SIDNEY, TRAINER_SINNOH_PHOEBE, TRAINER_SINNOH_GLACIA, TRAINER_SINNOH_DRAKE,
+    TRAINER_SINNOH_CYNTHIA, TRAINER_SINNOH_ROARK_1, TRAINER_SINNOH_ALEXIA, TRAINER_SINNOH_JEFFREY_3,
+    TRAINER_SINNOH_CAMERON_5, TRAINER_SINNOH_JACKI_5, TRAINER_SINNOH_JERRY_2,
+    TRAINER_SINNOH_KAREN_5, TRAINER_SINNOH_MIGUEL_2,
+};

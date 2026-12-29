@@ -163,7 +163,7 @@ WANT = [
     "gTrainerBattleParameter", "sMatchCallState",
     "gAiThinkingStruct", "gRngValue", "DoBattleNetSimBattle", "DoFacilityTrainerBattle",
     "sProceduralOpponent", "sProceduralName", "gBattleFrontierMons",
-    "sHoennTrainers", "sJohtoTrainers", "sKantoTrainers", "sCatalogs", "gTrainers",
+    "sHoennTrainers", "sJohtoTrainers", "sKantoTrainers", "sSinnohTrainers", "sCatalogs", "gTrainers",
     "sWorldAliases", "sWorldSpecialTrainers",
     "BattleNet_EventScript_SimRoxanne", "RegionalTournament_EventScript_Play",
     "Task_InitVsSeekerAndCheckForTrainersOnScreen", "Task_ShowVsSeekerResponses",
@@ -172,6 +172,7 @@ WANT = [
     # The lines each kind of rematch must load: its own, the first battle's or the seeker's.
     "Route102_Text_CalvinRematchIntro", "Route102_Text_CalvinRematchDefeated",
     "Route3_Text_BenRematchIntro", "Route3_Text_BenDefeat",
+    "Route202_Text_TristanIntro", "Route202_Text_TristanDefeat",
     "VictoryRoad_1F_Text_EdgarIntro", "VictoryRoad_1F_Text_EdgarDefeat",
     "SproutTower_Text_SageLi_Seen", "SproutTower_Text_SageLi_Beaten",
     "RustboroCity_Gym_Text_RoxannePreRematch", "RustboroCity_Gym_Text_RoxanneRematchDefeat",
