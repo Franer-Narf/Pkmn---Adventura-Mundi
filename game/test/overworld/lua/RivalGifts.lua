@@ -5,7 +5,7 @@
 --   mom      the TV scene gives Lapras and three TMs once; other names and the boy get nothing
 --   momfull  with the party, the Boxes and the TM pocket full, each gift waits and comes later, once
 --   rescue   the starter fights in the first battle, not Lapras, and the party keeps its order
---   birch    the Moon Stone comes with the Pokedex once; with a full Bag it waits
+--   birch    the Moon Stone comes with the Pokedex once; with a full Bag it waits; 15 Poke Balls, not 5
 --   wattson  the call comes on the first step after the Leader's whole dialogue, and never again
 --   call     an older save with the badge gets the call outdoors; other names, regions and rooms do not
 --   museum   the rival waits, also after saving in both slots, gives the Pokemon and leaves for good
@@ -29,7 +29,7 @@ local MOM_GIFTS, GOT_LAPRAS, STONE_WAITING, CALLED, DONE = 0x38, 0x39, 0x3D, 0x3
 local HIDE_COMPANION, GRUNTS_GONE, NO_VISITORS, BIRCH_AWAY, RIVAL_AWAY = 0x2F, 0x373, 0x3C1, 0x2D1, 0x379
 local BADGE03, HAS_POKENAV, HOENN_CHAMPION = 0x951, 0x94A, 0xA4A
 local LAPRAS, LATIAS, LATIOS, RIOLU, TORCHIC, MEWTWO = 131, 380, 381, 447, 255, 150
-local MOON_STONE, TMS, TM01 = 217, { 607, 594, 632 }, 582
+local POKE_BALL, MOON_STONE, TMS, TM01 = 1, 217, { 607, 594, 632 }, 582
 local ITEMS_POCKET, TM_POCKET = 0, 2
 local PERFECT_IV, PERFECT_EV = "31,31,31,31,31,31", "85,85,85,85,85,85"
 local GFX_FRANER, GFX_ARI_COAT = 495, 513
@@ -244,7 +244,7 @@ scenario("mom", function(tag)
     local seen = tvScene(t, name == "Ari")
     perfectGift(t .. ": one Lapras at level 5 with every IV at 31 and every EV at 85", LAPRAS)
     F.check(t .. ": one of each TM", tmCounts() == "1,1,1", tmCounts())
-    F.check(t .. ": says the line as it was asked", said(seen, "your ol  ma has bought you", "la hieja te ha comprado un"), #seen)
+    F.check(t .. ": says the line as it was asked", said(seen, "your ol  ma has bought you", "la ieja te ha comprado un"), #seen)
   end
   talkToMom(tag .. "_again")
   F.check(tag .. ": Mom gives nothing twice", select(1, find(LAPRAS)) == 1 and tmCounts() == "1,1,1", tmCounts())
@@ -308,18 +308,21 @@ scenario("rescue", function(tag)
 end)
 
 scenario("birch", function(tag)
-  local function pokedex(t, shots)
+  local function pokedex(t, shots, ballsGiven)
     -- From outside, as in the game: in the lab, the scene would start where the player stands.
     if F.mapn() == LAB[2] and F.grp() == LAB[1] then F.w16(varAt(LAB_STATE), 5); warp(HOUSE, 8, 7) end
     setFlag(BIRCH_AWAY, false); setFlag(RIVAL_AWAY, false)
     F.w16(varAt(LAB_STATE), 4)
+    local balls = quantity(POKE_BALL)
     warp(LAB, 6, 12, true)
     local free, seen = talk(shots and t or nil)
     F.check(t .. ": the Pokedex scene ends", free and F.r16(varAt(LAB_STATE)) == 5, F.r16(varAt(LAB_STATE)))
+    balls = quantity(POKE_BALL) - balls
+    F.check(t .. ": Poke Balls from the rival", balls == (ballsGiven or 5), balls)
     return seen
   end
   reset(FEMALE, "Ari"); createMon(TORCHIC, 5)
-  local seen = pokedex(tag, true)
+  local seen = pokedex(tag, true, 15)
   F.check(tag .. ": one Moon Stone", quantity(MOON_STONE) == 1 and not flag(STONE_WAITING), quantity(MOON_STONE))
   F.check(tag .. ": with the line as it was asked", said(seen, "And take this  my girl", "Y toma hija  seguro que te es"), #seen)
   warp(LAB, 6, 5); F.face("Up"); F.press("A", 2); F.idle(20); talk()
@@ -327,7 +330,7 @@ scenario("birch", function(tag)
 
   reset(FEMALE, "ari"); createMon(TORCHIC, 5)
   fillPocket(ITEMS_POCKET, 1, F.pocketCap(ITEMS_POCKET)) -- not a Moon Stone
-  pokedex(tag .. "_full", true)
+  pokedex(tag .. "_full", true, 15)
   F.check(tag .. "_full: with a full Bag it waits", quantity(MOON_STONE) == 0 and flag(STONE_WAITING))
   warp(LAB, 6, 5); F.face("Up"); F.press("A", 2); F.idle(20); talk()
     F.check(tag .. "_full: still waiting", quantity(MOON_STONE) == 0 and flag(STONE_WAITING))
@@ -399,7 +402,7 @@ scenario("call", function(tag)
 end)
 
 local COUPLES = {
-  { gender = FEMALE, name = "Ari", gfx = GFX_FRANER, gift = RIOLU, shiny = true, speaker = "FRANER" },
+  { gender = FEMALE, name = "Ari", gfx = GFX_FRANER, gift = RIOLU, neverShiny = true, speaker = "FRANER" },
   { gender = MALE, name = "Franer", gfx = GFX_ARI_COAT, gift = LATIAS, speaker = "ARI" },
 }
 local function isShiny(slot)
@@ -433,7 +436,7 @@ scenario("museum", function(tag)
     F.check(t .. ": the rival is the one who talks", said(seen, c.speaker .. "  "), seen[1])
     perfectGift(t .. ": the gift at level 5 with every IV at 31 and every EV at 85", c.gift)
     local shiny = isShiny(1)
-    if c.shiny then F.check(t .. ": it is shiny", shiny) else F.L("  shiny by chance: " .. tostring(shiny)) end
+    if c.neverShiny then F.check(t .. ": it is not shiny", not shiny) else F.L("  shiny by chance: " .. tostring(shiny)) end
     F.check(t .. ": there is no battle", F.r8(S.gPartiesCount) == 2 and flag(DONE))
     F.check(t .. ": the rival leaves", objectAt(13, 2) == nil)
     F.shot(t .. "_after")

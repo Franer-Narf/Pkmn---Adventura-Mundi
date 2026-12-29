@@ -10,7 +10,7 @@ F.starterEgg = true -- the name is Ari
 local TOWN, ROUTE101, OLDALE, ROUTE103 = { 0, 9 }, { 0, 16 }, { 0, 10 }, { 0, 18 }
 local HOME_1F, HOME_2F, RIVAL_1F, RIVAL_2F, LAB = { 1, 2 }, { 1, 3 }, { 1, 0 }, { 1, 1 }, { 1, 4 }
 local TOWN_STATE, INTRO_STATE, LAB_STATE, ROUTE101_STATE = 0x4050, 0x4092, 0x4084, 0x4060
-local LAPRAS, MOON_STONE, TMS = 131, 217, { 607, 594, 632 }
+local POKE_BALL, LAPRAS, MOON_STONE, TMS = 1, 131, 217, { 607, 594, 632 }
 
 local function where() local x, y = F.pos(); return string.format("%d/%d (%d,%d)", F.grp(), F.mapn(), x, y) end
 local function on(map) return F.ow() and F.grp() == map[1] and F.mapn() == map[2] end
@@ -175,6 +175,7 @@ F.run(function()
     and people["6,4"] ~= nil and people["7,4"] ~= nil, where())
   F.check("the Pokedex scene ends", read("lab") and var(LAB_STATE) == 5, var(LAB_STATE))
   F.check("with one Moon Stone", quantity(MOON_STONE) == 1, quantity(MOON_STONE))
+  F.check("and 15 Poke Balls from the rival", quantity(POKE_BALL) == 15, quantity(POKE_BALL))
   F.shot("lab_end")
   leave(6, 12, "Down", TOWN, "and she can leave")
   F.finish()
