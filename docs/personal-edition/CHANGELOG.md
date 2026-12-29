@@ -12,7 +12,7 @@ Montadas las escenas de la Ruta 203 a Ciudad Canal, según el guion aprobado: lo
 
 ## 2.5 · Maya y León, en los encuentros
 
-Al conocerlos en el laboratorio de Pueblo Arena, Maya (con jugador chico) o León (con jugadora chica) se suma a los encuentros con los ayudantes, y se le puede dar la Pulsera Gemela. No cambia el guardado. [Informe](AYUDANTES.md#más-encuentros-y-diálogos-en-la-25)
+Al conocerlos en el laboratorio de Pueblo Arena, Maya (con jugador chico) o León (con jugadora chica) se suma a los encuentros con los ayudantes, y se le puede dar la Pulsera Gemela. En el Lago Veraz no hay encuentros mientras lo ocupa el Team Rocket. No cambia el guardado. [Informe](AYUDANTES.md#más-encuentros-y-diálogos-en-la-25)
 
 ## 2.5 · Sinnoh: primer acto de la historia
 

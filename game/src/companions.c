@@ -496,6 +496,12 @@ static void DressNewlyweds(void)
     VarSet(isPlayerGroom ? VAR_OBJ_GFX_ID_B : VAR_OBJ_GFX_ID_C, GetPartnerWeddingGraphics());
 }
 
+// Dawn and Lucas are at the lake with the story then (data/maps/LakeVerity/scripts.inc).
+static bool32 IsLakeVerityOccupied(void)
+{
+    return GetCurrentMap() == MAP_LAKE_VERITY && VarGet(VAR_SINNOH_STORY) == 31 && !FlagGet(FLAG_SINNOH_LAKE_VERITY_DONE);
+}
+
 // Runs in every map load, before the map's own transition script and the first objects.
 void Companions_OnMapLoad(void)
 {
@@ -511,7 +517,7 @@ void Companions_OnMapLoad(void)
             Show(COMPANION_HOENN);
         return;
     }
-    if (!FlagGet(FLAG_HOENN_CHAMPION))
+    if (!FlagGet(FLAG_HOENN_CHAMPION) || IsLakeVerityOccupied())
         return;
     if (VarGet(VAR_COMPANION_NEXT_DAY) == 0)
         ScheduleNextEncounter(FIRST_ENCOUNTER_DAYS);
