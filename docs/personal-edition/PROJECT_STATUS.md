@@ -152,7 +152,7 @@ La experiencia elegida por Franer está en el juego. La revisión intensa de la 
 
 ## 2.5 · Más encuentros y diálogos con los ayudantes
 
-Hechos en la rama `romance-2.5`, que ya incluye `regio-2.5`, para los seis ayudantes y los dos nombres propios, con los seis sitios nuevos de Regio y de la casa y los seis lugares de Sinnoh. Los textos de Maya y León también están, sin activar. Ya tienen sus dibujos, sus equipos y sus trajes de boda. El 29 de diciembre de 2026 se reescribieron 643 diálogos con el tono más maduro que pidió Franer. Faltan un retrato de combate propio y su encuentro en Pueblo Arena, y la prueba de Franer en partida. [Informe](AYUDANTES.md#más-encuentros-y-diálogos-en-la-25)
+Hechos en la rama `romance-2.5`, que ya incluye `regio-2.5`, para los seis ayudantes y los dos nombres propios, con los seis sitios nuevos de Regio y de la casa y los seis lugares de Sinnoh. Maya y León aparecen en los encuentros después de conocerlos en Pueblo Arena. Ya tienen sus dibujos, sus equipos y sus trajes de boda. El 29 de diciembre de 2026 se reescribieron 643 diálogos con el tono más maduro que pidió Franer. Faltan un retrato de combate propio, esconder el encuentro del Lago Veraz mientras esté ocupado y la prueba de Franer en partida. [Informe](AYUDANTES.md#más-encuentros-y-diálogos-en-la-25)
 
 ## Encuentros con los ayudantes de los profesores
 

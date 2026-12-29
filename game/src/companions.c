@@ -18,6 +18,7 @@
 #include "constants/flags.h"
 #include "constants/items.h"
 #include "constants/maps.h"
+#include "constants/sinnoh_ids.h"
 #include "constants/vars.h"
 #include "constants/weather.h"
 
@@ -128,7 +129,7 @@ STATIC_ASSERT(ARRAY_COUNT(sPlaces) - FIRST_PLACES == COMPANION_TEXT_GREET_BEACH 
 STATIC_ASSERT(ARRAY_COUNT(sPlaces) < 32, PlaceFitsInItsBits);
 
 // In the order of gCompanionTexts: companions of a male player and then of a female player.
-// HasMet keeps Dawn and Lucas away until the player can meet them.
+// HasMet keeps each of them away until the player has met them.
 static const u16 sGraphics[] =
 {
     OBJ_EVENT_GFX_RIVAL_MAY_NORMAL, OBJ_EVENT_GFX_GREEN_NORMAL, OBJ_EVENT_GFX_JOHTO_MAY_NORMAL, OBJ_EVENT_GFX_SINNOH_DAWN,
@@ -276,7 +277,7 @@ static bool32 HasMet(enum CompanionId companion)
     case COMPANION_HOENN: return TRUE;
     case COMPANION_KANTO: return FlagGet(FLAG_COMPANION_MET_KANTO);
     case COMPANION_JOHTO: return FlagGet(FLAG_COMPANION_MET_JOHTO);
-    default:              return FALSE; // COMPANION_SINNOH, until the meeting in Sandgem Town has a flag
+    default:              return FlagGet(FLAG_SINNOH_MET_ASSISTANTS); // COMPANION_SINNOH, in Sandgem Town
     }
 }
 
