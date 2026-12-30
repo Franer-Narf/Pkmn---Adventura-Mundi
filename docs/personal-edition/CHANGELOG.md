@@ -1,3 +1,9 @@
+## 2.5 · Los personajes de Sinnoh, con su propio retrato
+
+El Alto Mando, Cintia, los ocho líderes de gimnasio, Israel, Maya, León, Bulgur, Quinoa, Malta, Sémola y Maiza ya salen en combate con su figura de Pokémon Platino. Hasta ahora usaban dibujos de otros entrenadores.
+
+Bulgur, Malta, Quinoa, Sémola y Maiza salían con el nombre inglés en los combates de la Zona de Batalla. Ya llevan el español.
+
 ## 2.5 · Las flores rojas de Sinnoh
 
 Las flores rojas del Prado Aromaflor, la Ruta 224 y otros 19 mapas de Sinnoh se convertían en las de Hoenn al entrar. Ahora se quedan como están dibujadas y se mecen con el viento.

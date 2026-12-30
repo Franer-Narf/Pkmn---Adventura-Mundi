@@ -191,12 +191,16 @@ the underlying compositions are Nintendo/Creatures/GAME FREAK's.
 As further HnS content lands here — NPC sprites, the badge sheet — extend
 this block rather than starting a new one.
 
-### Sinnoh allies — back pictures from Platinum
+### Sinnoh trainers — battle pictures from Platinum
 
 `sinnoh_leon`, `sinnoh_maya`, `sinnoh_buck` and `sinnoh_riley` in `graphics/trainers/back_pics/`
 are the back pictures of Lucas, Dawn, Buck and Riley from *Pokémon Platinum*, by GAME FREAK,
 Nintendo and Creatures, taken from [pret/pokeplatinum](https://github.com/pret/pokeplatinum)
 and refitted from 80x80 to 64x64.
+
+The front pictures of the Sinnoh Elite Four, Cynthia, the eight Gym Leaders, Barry, Dawn, Lucas, Buck,
+Riley, Cheryl, Marley and Mira (`sinnoh_*` in `graphics/trainers/front_pics/`, except the four Rocket
+leaders below) come from the same game and the same source, also refitted to 64x64.
 
 ### Sinnoh Rocket leaders
 

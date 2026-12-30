@@ -26037,7 +26037,7 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 === TRAINER_SINNOH_COMPANION_DAWN ===
 Name: DAWN
 Class: Rival
-Pic: Cooltrainer F
+Pic: TRAINER_PIC_SINNOH_MAYA
 Gender: Female
 Music: Female
 Double Battle: No
@@ -26066,7 +26066,7 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 === TRAINER_SINNOH_COMPANION_LUCAS ===
 Name: LUCAS
 Class: Rival
-Pic: Cooltrainer M
+Pic: TRAINER_PIC_SINNOH_LEON
 Gender: Male
 Music: Male
 Double Battle: No
@@ -27676,7 +27676,7 @@ Level: 35
 === TRAINER_SINNOH_ROARK_1 ===
 Name: ROARK
 Class: TRAINER_CLASS_LEADER
-Pic: Leader Brawly
+Pic: TRAINER_PIC_SINNOH_ROCO
 Gender: Male
 Music: Male
 Items: Potion / Potion
@@ -27737,7 +27737,7 @@ Level: 9
 === TRAINER_SINNOH_ISAIAH_4 ===
 Name: ROARK
 Class: TRAINER_CLASS_LEADER
-Pic: Leader Brawly
+Pic: TRAINER_PIC_SINNOH_ROCO
 Gender: Male
 Music: Male
 Items: ITEM_FULL_RESTORE / ITEM_FULL_RESTORE
@@ -27787,7 +27787,7 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 === TRAINER_SINNOH_ALEXIA ===
 Name: GARDENIA
 Class: TRAINER_CLASS_LEADER
-Pic: Leader Roxanne
+Pic: TRAINER_PIC_SINNOH_GARDENIA
 Gender: Female
 Music: Female
 Double Battle: No
@@ -27862,7 +27862,7 @@ Level: 19
 === TRAINER_SINNOH_ISAIAH_5 ===
 Name: GARDENIA
 Class: TRAINER_CLASS_LEADER
-Pic: Leader Brawly
+Pic: TRAINER_PIC_SINNOH_GARDENIA
 Gender: Male
 Music: Male
 Items: ITEM_FULL_RESTORE / ITEM_FULL_RESTORE
@@ -28146,7 +28146,7 @@ IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 === TRAINER_SINNOH_JERRY_2 ===
 Name: BYRON
 Class: TRAINER_CLASS_LEADER
-Pic: Leader Brawly
+Pic: TRAINER_PIC_SINNOH_ACERON
 Gender: Male
 Music: Male
 Items: ITEM_HYPER_POTION / ITEM_FULL_RESTORE
@@ -28180,7 +28180,7 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 === TRAINER_SINNOH_KATELYN_4 ===
 Name: BYRON
 Class: TRAINER_CLASS_LEADER
-Pic: Leader Brawly
+Pic: TRAINER_PIC_SINNOH_ACERON
 Gender: Male
 Music: Male
 Items: ITEM_FULL_RESTORE / ITEM_FULL_RESTORE
@@ -29831,7 +29831,7 @@ IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 === TRAINER_SINNOH_JEFFREY_3 ===
 Name: FANTINA
 Class: TRAINER_CLASS_LEADER
-Pic: Leader Roxanne
+Pic: TRAINER_PIC_SINNOH_FANTINA
 Gender: Female
 Music: Female
 Items: ITEM_SUPER_POTION / ITEM_SUPER_POTION
@@ -29865,7 +29865,7 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 === TRAINER_SINNOH_KATELYN_1 ===
 Name: FANTINA
 Class: TRAINER_CLASS_LEADER
-Pic: Leader Roxanne
+Pic: TRAINER_PIC_SINNOH_FANTINA
 Gender: Female
 Music: Female
 Items: ITEM_FULL_RESTORE / ITEM_FULL_RESTORE
@@ -30801,7 +30801,7 @@ Level: 26
 === TRAINER_SINNOH_CAMERON_5 ===
 Name: MAYLENE
 Class: TRAINER_CLASS_LEADER
-Pic: Leader Roxanne
+Pic: TRAINER_PIC_SINNOH_BREGA
 Gender: Female
 Music: Female
 Double Battle: No
@@ -30954,7 +30954,7 @@ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 === TRAINER_SINNOH_KATELYN_2 ===
 Name: MAYLENE
 Class: TRAINER_CLASS_LEADER
-Pic: Leader Roxanne
+Pic: TRAINER_PIC_SINNOH_BREGA
 Gender: Female
 Music: Female
 Double Battle: No
@@ -31358,7 +31358,7 @@ IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 === TRAINER_SINNOH_JACKI_5 ===
 Name: WAKE
 Class: TRAINER_CLASS_LEADER
-Pic: Leader Brawly
+Pic: TRAINER_PIC_SINNOH_MANANTI
 Gender: Male
 Music: Male
 Items: ITEM_HYPER_POTION / ITEM_HYPER_POTION
@@ -31392,7 +31392,7 @@ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 === TRAINER_SINNOH_KATELYN_3 ===
 Name: WAKE
 Class: TRAINER_CLASS_LEADER
-Pic: Leader Brawly
+Pic: TRAINER_PIC_SINNOH_MANANTI
 Gender: Male
 Music: Male
 Items: ITEM_FULL_RESTORE / ITEM_FULL_RESTORE
@@ -31610,7 +31610,7 @@ IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 === TRAINER_SINNOH_MIGUEL_2 ===
 Name: VOLKNER
 Class: TRAINER_CLASS_LEADER
-Pic: Leader Brawly
+Pic: TRAINER_PIC_SINNOH_LECTRO
 Gender: Male
 Music: Male
 Items: ITEM_HYPER_POTION / ITEM_FULL_RESTORE
@@ -31652,7 +31652,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_SINNOH_NICOLAS_1 ===
 Name: VOLKNER
 Class: TRAINER_CLASS_LEADER
-Pic: Leader Brawly
+Pic: TRAINER_PIC_SINNOH_LECTRO
 Gender: Male
 Music: Male
 Items: ITEM_FULL_RESTORE / ITEM_FULL_RESTORE
@@ -32028,7 +32028,7 @@ Level: 38
 === TRAINER_SINNOH_KAREN_5 ===
 Name: CANDICE
 Class: TRAINER_CLASS_LEADER
-Pic: Leader Roxanne
+Pic: TRAINER_PIC_SINNOH_INVERNA
 Gender: Female
 Music: Female
 Items: ITEM_HYPER_POTION / ITEM_FULL_RESTORE
@@ -32217,7 +32217,7 @@ IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 === TRAINER_SINNOH_KATELYN_5 ===
 Name: CANDICE
 Class: TRAINER_CLASS_LEADER
-Pic: Leader Roxanne
+Pic: TRAINER_PIC_SINNOH_INVERNA
 Gender: Female
 Music: Female
 Items: ITEM_FULL_RESTORE / ITEM_FULL_RESTORE
@@ -33273,7 +33273,7 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 === TRAINER_SINNOH_SIDNEY ===
 Name: AARON
 Class: TRAINER_CLASS_ELITE_FOUR
-Pic: Elite Four Sidney
+Pic: TRAINER_PIC_SINNOH_ALECRAN
 Gender: Male
 Music: Elite Four
 Items: ITEM_FULL_RESTORE / ITEM_FULL_RESTORE
@@ -33323,7 +33323,7 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 === TRAINER_SINNOH_NICOLAS_2 ===
 Name: AARON
 Class: TRAINER_CLASS_ELITE_FOUR
-Pic: Elite Four Sidney
+Pic: TRAINER_PIC_SINNOH_ALECRAN
 Gender: Male
 Music: Elite Four
 Items: ITEM_FULL_RESTORE / ITEM_FULL_RESTORE
@@ -33369,7 +33369,7 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 === TRAINER_SINNOH_PHOEBE ===
 Name: BERTHA
 Class: TRAINER_CLASS_ELITE_FOUR
-Pic: Elite Four Phoebe
+Pic: TRAINER_PIC_SINNOH_GAIA
 Gender: Female
 Music: Elite Four
 Items: ITEM_FULL_RESTORE / ITEM_FULL_RESTORE
@@ -33419,7 +33419,7 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 === TRAINER_SINNOH_NICOLAS_3 ===
 Name: BERTHA
 Class: TRAINER_CLASS_ELITE_FOUR
-Pic: Elite Four Phoebe
+Pic: TRAINER_PIC_SINNOH_GAIA
 Gender: Female
 Music: Elite Four
 Items: ITEM_FULL_RESTORE / ITEM_FULL_RESTORE
@@ -33465,7 +33465,7 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 === TRAINER_SINNOH_GLACIA ===
 Name: FLINT
 Class: TRAINER_CLASS_ELITE_FOUR
-Pic: Elite Four Sidney
+Pic: TRAINER_PIC_SINNOH_FAUSTO
 Gender: Male
 Music: Elite Four
 Items: ITEM_FULL_RESTORE / ITEM_FULL_RESTORE
@@ -33515,7 +33515,7 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 === TRAINER_SINNOH_NICOLAS_4 ===
 Name: FLINT
 Class: TRAINER_CLASS_ELITE_FOUR
-Pic: Elite Four Sidney
+Pic: TRAINER_PIC_SINNOH_FAUSTO
 Gender: Male
 Music: Elite Four
 Items: ITEM_FULL_RESTORE / ITEM_FULL_RESTORE
@@ -33553,7 +33553,7 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 === TRAINER_SINNOH_DRAKE ===
 Name: LUCIAN
 Class: TRAINER_CLASS_ELITE_FOUR
-Pic: Elite Four Sidney
+Pic: TRAINER_PIC_SINNOH_DELOS
 Gender: Male
 Music: Elite Four
 Items: ITEM_FULL_RESTORE / ITEM_FULL_RESTORE
@@ -33603,7 +33603,7 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 === TRAINER_SINNOH_NICOLAS_5 ===
 Name: LUCIAN
 Class: TRAINER_CLASS_ELITE_FOUR
-Pic: Elite Four Sidney
+Pic: TRAINER_PIC_SINNOH_DELOS
 Gender: Male
 Music: Elite Four
 Items: ITEM_FULL_RESTORE / ITEM_FULL_RESTORE
@@ -34307,7 +34307,7 @@ Level: 54
 === TRAINER_SINNOH_ANGELINA ===
 Name: FLINT
 Class: TRAINER_CLASS_ELITE_FOUR
-Pic: Elite Four Sidney
+Pic: TRAINER_PIC_SINNOH_FAUSTO
 Gender: Male
 Music: Elite Four
 Items: ITEM_FULL_RESTORE / ITEM_FULL_RESTORE
@@ -34341,7 +34341,7 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 === TRAINER_SINNOH_KAI ===
 Name: VOLKNER
 Class: TRAINER_CLASS_LEADER
-Pic: Leader Brawly
+Pic: TRAINER_PIC_SINNOH_LECTRO
 Gender: Male
 Music: Male
 Items: ITEM_FULL_RESTORE / ITEM_FULL_RESTORE
@@ -34765,7 +34765,7 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 === TRAINER_SINNOH_CHARLOTTE ===
 Name: ROARK
 Class: TRAINER_CLASS_PKMN_TRAINER_1
-Pic: Hiker
+Pic: TRAINER_PIC_SINNOH_ROCO
 Gender: Male
 Music: Male
 Items: ITEM_FULL_RESTORE / ITEM_FULL_RESTORE
@@ -34815,7 +34815,7 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 === TRAINER_SINNOH_DEANDRE ===
 Name: GARDENIA
 Class: TRAINER_CLASS_PKMN_TRAINER_1
-Pic: Hiker
+Pic: TRAINER_PIC_SINNOH_GARDENIA
 Gender: Male
 Music: Male
 Items: ITEM_FULL_RESTORE / ITEM_FULL_RESTORE
@@ -34865,7 +34865,7 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 === TRAINER_SINNOH_GRUNT_MAGMA_HIDEOUT_1 ===
 Name: FANTINA
 Class: TRAINER_CLASS_LEADER
-Pic: Leader Roxanne
+Pic: TRAINER_PIC_SINNOH_FANTINA
 Gender: Female
 Music: Female
 Items: ITEM_FULL_RESTORE / ITEM_FULL_RESTORE
@@ -34915,7 +34915,7 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 === TRAINER_SINNOH_GRUNT_MAGMA_HIDEOUT_2 ===
 Name: MAYLENE
 Class: TRAINER_CLASS_LEADER
-Pic: Leader Roxanne
+Pic: TRAINER_PIC_SINNOH_BREGA
 Gender: Female
 Music: Female
 Double Battle: No
@@ -34964,7 +34964,7 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 === TRAINER_SINNOH_GRUNT_MAGMA_HIDEOUT_3 ===
 Name: WAKE
 Class: TRAINER_CLASS_LEADER
-Pic: Leader Brawly
+Pic: TRAINER_PIC_SINNOH_MANANTI
 Gender: Male
 Music: Male
 Items: ITEM_FULL_RESTORE / ITEM_FULL_RESTORE
@@ -35014,7 +35014,7 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 === TRAINER_SINNOH_GRUNT_MAGMA_HIDEOUT_4 ===
 Name: BYRON
 Class: TRAINER_CLASS_LEADER
-Pic: Leader Brawly
+Pic: TRAINER_PIC_SINNOH_ACERON
 Gender: Male
 Music: Male
 Items: ITEM_FULL_RESTORE / ITEM_FULL_RESTORE
@@ -35064,7 +35064,7 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 === TRAINER_SINNOH_GRUNT_MAGMA_HIDEOUT_5 ===
 Name: CANDICE
 Class: TRAINER_CLASS_LEADER
-Pic: Leader Roxanne
+Pic: TRAINER_PIC_SINNOH_INVERNA
 Gender: Female
 Music: Female
 Items: ITEM_FULL_RESTORE / ITEM_FULL_RESTORE
@@ -35114,7 +35114,7 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 === TRAINER_SINNOH_GRUNT_MAGMA_HIDEOUT_6 ===
 Name: VOLKNER
 Class: TRAINER_CLASS_LEADER
-Pic: Leader Brawly
+Pic: TRAINER_PIC_SINNOH_LECTRO
 Gender: Male
 Music: Male
 Items: ITEM_FULL_RESTORE / ITEM_FULL_RESTORE
@@ -35164,7 +35164,7 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 === TRAINER_SINNOH_GRUNT_MAGMA_HIDEOUT_7 ===
 Name: BUCK
 Class: TRAINER_CLASS_PKMN_TRAINER_1
-Pic: Hiker
+Pic: TRAINER_PIC_SINNOH_BUCK
 Gender: Male
 Music: Male
 Items: ITEM_FULL_RESTORE / ITEM_FULL_RESTORE
@@ -35214,9 +35214,9 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 === TRAINER_SINNOH_GRUNT_MAGMA_HIDEOUT_8 ===
 Name: CHERYL
 Class: TRAINER_CLASS_PKMN_TRAINER_1
-Pic: Hiker
-Gender: Male
-Music: Male
+Pic: TRAINER_PIC_SINNOH_MALTA
+Gender: Female
+Music: Female
 Items: ITEM_FULL_RESTORE / ITEM_FULL_RESTORE
 Double Battle: No
 AI: Basic Trainer
@@ -35264,7 +35264,7 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 === TRAINER_SINNOH_GRUNT_MAGMA_HIDEOUT_9 ===
 Name: RILEY
 Class: TRAINER_CLASS_PKMN_TRAINER_1
-Pic: Hiker
+Pic: TRAINER_PIC_SINNOH_RILEY
 Gender: Male
 Music: Male
 Items: ITEM_FULL_RESTORE / ITEM_FULL_RESTORE
@@ -35314,9 +35314,9 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 === TRAINER_SINNOH_GRUNT_MAGMA_HIDEOUT_10 ===
 Name: MARLEY
 Class: TRAINER_CLASS_PKMN_TRAINER_1
-Pic: Hiker
-Gender: Male
-Music: Male
+Pic: TRAINER_PIC_SINNOH_SEMOLA
+Gender: Female
+Music: Female
 Items: ITEM_FULL_RESTORE / ITEM_FULL_RESTORE
 Double Battle: No
 AI: Basic Trainer
@@ -35364,9 +35364,9 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 === TRAINER_SINNOH_GRUNT_MAGMA_HIDEOUT_11 ===
 Name: MIRA
 Class: TRAINER_CLASS_PKMN_TRAINER_1
-Pic: Hiker
-Gender: Male
-Music: Male
+Pic: TRAINER_PIC_SINNOH_MAIZA
+Gender: Female
+Music: Female
 Items: ITEM_FULL_RESTORE / ITEM_FULL_RESTORE
 Double Battle: No
 AI: Basic Trainer
@@ -35418,7 +35418,7 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 === TRAINER_SINNOH_BARRY_ROUTE203_TURTWIG ===
 Name: BARRY
 Class: TRAINER_CLASS_RIVAL
-Pic: Cooltrainer M
+Pic: TRAINER_PIC_SINNOH_ISRAEL
 Gender: Male
 Music: Male
 Double Battle: No
@@ -35439,7 +35439,7 @@ Level: 19
 === TRAINER_SINNOH_BARRY_ROUTE203_CHIMCHAR ===
 Name: BARRY
 Class: TRAINER_CLASS_RIVAL
-Pic: Cooltrainer M
+Pic: TRAINER_PIC_SINNOH_ISRAEL
 Gender: Male
 Music: Male
 Double Battle: No
@@ -35460,7 +35460,7 @@ Level: 19
 === TRAINER_SINNOH_BARRY_ROUTE203_PIPLUP ===
 Name: BARRY
 Class: TRAINER_CLASS_RIVAL
-Pic: Cooltrainer M
+Pic: TRAINER_PIC_SINNOH_ISRAEL
 Gender: Male
 Music: Male
 Double Battle: No
@@ -35481,7 +35481,7 @@ Level: 19
 === TRAINER_SINNOH_BARRY_HEARTHOME_TURTWIG ===
 Name: BARRY
 Class: TRAINER_CLASS_RIVAL
-Pic: Cooltrainer M
+Pic: TRAINER_PIC_SINNOH_ISRAEL
 Gender: Male
 Music: Male
 Double Battle: No
@@ -35502,7 +35502,7 @@ Level: 28
 === TRAINER_SINNOH_BARRY_HEARTHOME_CHIMCHAR ===
 Name: BARRY
 Class: TRAINER_CLASS_RIVAL
-Pic: Cooltrainer M
+Pic: TRAINER_PIC_SINNOH_ISRAEL
 Gender: Male
 Music: Male
 Double Battle: No
@@ -35523,7 +35523,7 @@ Level: 28
 === TRAINER_SINNOH_BARRY_HEARTHOME_PIPLUP ===
 Name: BARRY
 Class: TRAINER_CLASS_RIVAL
-Pic: Cooltrainer M
+Pic: TRAINER_PIC_SINNOH_ISRAEL
 Gender: Male
 Music: Male
 Double Battle: No
@@ -35544,7 +35544,7 @@ Level: 28
 === TRAINER_SINNOH_BARRY_CANALAVE_TURTWIG ===
 Name: BARRY
 Class: TRAINER_CLASS_RIVAL
-Pic: Cooltrainer M
+Pic: TRAINER_PIC_SINNOH_ISRAEL
 Gender: Male
 Music: Male
 Double Battle: No
@@ -35571,7 +35571,7 @@ Level: 38
 === TRAINER_SINNOH_BARRY_CANALAVE_CHIMCHAR ===
 Name: BARRY
 Class: TRAINER_CLASS_RIVAL
-Pic: Cooltrainer M
+Pic: TRAINER_PIC_SINNOH_ISRAEL
 Gender: Male
 Music: Male
 Double Battle: No
@@ -35598,7 +35598,7 @@ Level: 38
 === TRAINER_SINNOH_BARRY_CANALAVE_PIPLUP ===
 Name: BARRY
 Class: TRAINER_CLASS_RIVAL
-Pic: Cooltrainer M
+Pic: TRAINER_PIC_SINNOH_ISRAEL
 Gender: Male
 Music: Male
 Double Battle: No
@@ -35949,7 +35949,7 @@ Level: 46
 === TRAINER_SINNOH_BARRY_LEAGUE_TURTWIG ===
 Name: BARRY
 Class: TRAINER_CLASS_RIVAL
-Pic: Cooltrainer M
+Pic: TRAINER_PIC_SINNOH_ISRAEL
 Gender: Male
 Music: Male
 Double Battle: No
@@ -36006,7 +36006,7 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 === TRAINER_SINNOH_BARRY_LEAGUE_CHIMCHAR ===
 Name: BARRY
 Class: TRAINER_CLASS_RIVAL
-Pic: Cooltrainer M
+Pic: TRAINER_PIC_SINNOH_ISRAEL
 Gender: Male
 Music: Male
 Double Battle: No
@@ -36063,7 +36063,7 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 === TRAINER_SINNOH_BARRY_LEAGUE_PIPLUP ===
 Name: BARRY
 Class: TRAINER_CLASS_RIVAL
-Pic: Cooltrainer M
+Pic: TRAINER_PIC_SINNOH_ISRAEL
 Gender: Male
 Music: Male
 Double Battle: No
@@ -36120,7 +36120,7 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 === TRAINER_SINNOH_CYNTHIA ===
 Name: CYNTHIA
 Class: TRAINER_CLASS_CHAMPION_SINNOH
-Pic: TRAINER_PIC_COOLTRAINER_F_FRLG
+Pic: TRAINER_PIC_SINNOH_CINTIA
 Gender: Female
 Music: Elite Four
 Items: ITEM_FULL_RESTORE / ITEM_FULL_RESTORE / ITEM_FULL_RESTORE / ITEM_FULL_RESTORE
@@ -36178,7 +36178,7 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 === TRAINER_SINNOH_CYNTHIA_REMATCH ===
 Name: CYNTHIA
 Class: TRAINER_CLASS_CHAMPION_SINNOH
-Pic: TRAINER_PIC_COOLTRAINER_F_FRLG
+Pic: TRAINER_PIC_SINNOH_CINTIA
 Gender: Female
 Music: Elite Four
 Items: ITEM_FULL_RESTORE / ITEM_FULL_RESTORE / ITEM_FULL_RESTORE / ITEM_FULL_RESTORE
