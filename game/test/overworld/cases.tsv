@@ -488,6 +488,7 @@ SinnohRegionMap	lua/SinnohRegionMap.lua	fresh	0	required
 SinnohPokeathlon	lua/SinnohPokeathlon.lua	fresh	0	required
 SinnohSites	lua/SinnohSites.lua	fresh	0	required
 SinnohFriends	lua/SinnohFriends.lua	fresh	0	required
+SinnohHarbour	lua/SinnohHarbour.lua	fresh	0	required
 SinnohMachines	lua/SinnohMachines.lua	fresh	0	required
 SinnohCampaign	lua/SinnohCampaign.lua	fresh	0	manual
 SinnohMigration	lua/SinnohMigration.lua	../../../docs/personal-edition/phase1-1-fixtures/own-v16-items-mail-id.raw.sav	0	required

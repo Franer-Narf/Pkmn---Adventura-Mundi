@@ -646,6 +646,7 @@ enum
     OBJ_EVENT_GFX_ROCKET_CELIA,
     OBJ_EVENT_GFX_ROCKET_JUAN,
     OBJ_EVENT_GFX_ROCKET_OSCAR,
+    OBJ_EVENT_GFX_SINNOH_PI,
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -991,6 +992,7 @@ enum
 #define OBJ_EVENT_PAL_TAG_ROCKET_CELIA                       0x12E1
 #define OBJ_EVENT_PAL_TAG_ROCKET_JUAN                        0x12E2
 #define OBJ_EVENT_PAL_TAG_ROCKET_OSCAR                       0x12E3
+#define OBJ_EVENT_PAL_TAG_SINNOH_PI                          0x12E4
 #define OBJ_EVENT_PAL_TAG_WHITE                   (OBJ_EVENT_PAL_TAG_NONE - 1)
 #define OBJ_EVENT_PAL_TAG_NONE                    0x11FF
 

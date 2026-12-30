@@ -178,3 +178,5 @@ const u32 gObjectEventPic_SinnohCynthia[] = INCGFX_U32("graphics/object_events/p
 const u16 gObjectEventPal_SinnohCynthia[] = INCGFX_U16("graphics/object_events/palettes/sinnoh/cynthia.pal", ".gbapal");
 const u32 gObjectEventPic_SinnohLooker[] = INCGFX_U32("graphics/object_events/pics/people/sinnoh/looker.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_SinnohLooker[] = INCGFX_U16("graphics/object_events/palettes/sinnoh/looker.pal", ".gbapal");
+const u32 gObjectEventPic_SinnohPi[] = INCGFX_U32("graphics/object_events/pics/people/sinnoh/pi.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_SinnohPi[] = INCGFX_U16("graphics/object_events/palettes/sinnoh/pi.pal", ".gbapal");

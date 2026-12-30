@@ -200,7 +200,14 @@ and refitted from 80x80 to 64x64.
 
 The front pictures of the Sinnoh Elite Four, Cynthia, the eight Gym Leaders, Barry, Dawn, Lucas, Buck,
 Riley, Cheryl, Marley and Mira (`sinnoh_*` in `graphics/trainers/front_pics/`, except the four Rocket
-leaders below) come from the same game and the same source, also refitted to 64x64.
+leaders below) come from the same game and the same source, also refitted to 64x64. So do those of the
+Sinnoh trainer classes: Ace Trainers, also the ones in winter clothes, Artist, Beauty, Belle & Pa, Bird
+Keeper, Breeders, Cyclist, Double Team, Gentleman, Lady, Lass, P.I., Poké Kid, Ruin Maniac, School Kid,
+Skiers, Socialite, Waitress and Young Couple. The Lass, the School Kid and the Waitress take the colors
+of their map sprites, and the Maid is the Waitress with other colors.
+
+`sinnoh_reporter` and `sinnoh_cameraman` are the two halves of the Emerald Interviewer. On the map, the
+P.I. is Looker with the hat of the Socialite, and the Bird Keeper has the colors of the battle picture.
 
 ### Sinnoh Rocket leaders
 

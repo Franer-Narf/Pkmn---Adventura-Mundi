@@ -30,6 +30,7 @@ Para repetir los recorridos con `python3 test/overworld/NativeRunner.py run`, se
 | Guion | Partida | Opción |
 | --- | --- | --- |
 | `SinnohRegionMap.lua`, `SinnohFly.lua`, `SinnohEntry.lua`, `SinnohPersistence.lua` | Nueva | Sin parámetros extra |
+| `SinnohHarbour.lua` | Nueva | Sin parámetros extra |
 | `AdventuraFlyDestinations.lua` | Nueva | `--env PW_FLY_CASE=sinnoh` |
 | `VsSeekerRematch.lua` | Nueva | `--env PW_SEEKER_CASE=sinnohTeam`. Repetir con `sinnoh` y `kanto` |
 | `RegionalTournaments.lua` | `../docs/personal-edition/phase1-1-fixtures/own-v16-story.raw.sav` | `--env PW_CUP=sinnoh` |

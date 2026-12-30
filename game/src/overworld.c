@@ -2982,6 +2982,9 @@ static void ResumeMap(bool32 a1)
 {
     ResetTasks();
     ResetSpriteData();
+    // The whole OAM: with 64 entries the ships of a harbour, made of 15 pieces each, left out the
+    // characters and the follower that were drawn after them.
+    gOamLimit = 128;
     ResetPaletteFade();
     ScanlineEffect_Clear();
     ResetAllPicSprites();

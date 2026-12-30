@@ -2083,13 +2083,15 @@ static void ChooseMon(u32 slot)
 {
     struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][slot];
     struct Runner *runner = &sRace->runners[PLAYER];
+    u32 old = sRace->monSprites[PLAYER];
 
-    if (sRace->monSprites[PLAYER] != SPRITE_NONE)
-        DestroyMonSprite(sRace->monSprites[PLAYER]);
     sRace->partySlot = slot;
     runner->species = GetMonData(mon, MON_DATA_SPECIES);
     GetStats(runner->stats, runner->species, mon);
     CreateMonSprite(PLAYER, GetPartyGraphicsId(slot));
+    // The old one goes last: its tiles are still on screen while the new ones are loaded.
+    if (old != SPRITE_NONE)
+        DestroyMonSprite(old);
 }
 
 static void CreateTeamIcon(u32 member, enum Species species, u32 personality)
@@ -2596,8 +2598,19 @@ static void DrawTrack(void)
 
 // Flow
 
+// Loading a runner takes more than a frame. Only whole frames are shown: until the next one is ready
+// the last one stays, instead of its sprites with the palette or the offsets of the new one.
+static EWRAM_DATA volatile bool8 sFrameReady = FALSE;
+
 static void VBlankCB_HurdleDash(void)
 {
+    if (!sFrameReady)
+    {
+        gScanlineEffect.srcBuffer ^= 1;
+        ScanlineEffect_InitHBlankDmaTransfer();
+        return;
+    }
+    sFrameReady = FALSE;
     LoadOam();
     ProcessSpriteCopyRequests();
     TransferPlttBuffer();
@@ -2612,6 +2625,7 @@ static void CB2_Pokeathlon(void)
     RunTextPrinters();
     DoScheduledBgTilemapCopiesToVram();
     UpdatePaletteFade();
+    sFrameReady = TRUE;
 }
 
 static bool32 CanBet(u32 stake)
@@ -2713,6 +2727,7 @@ static void CB2_InitPokeathlon(void)
         SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP);
         ShowBg(0);
         ShowBg(1);
+        sFrameReady = FALSE;
         SetVBlankCallback(VBlankCB_HurdleDash);
         SetMainCallback2(CB2_Pokeathlon);
         PlayNewMapMusic(MUS_HG_BUG_CATCHING_CONTEST);

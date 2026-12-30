@@ -475,12 +475,18 @@ const struct TrainerClass gTrainerClasses[TRAINER_CLASS_COUNT] =
 };
 
 static const u8 sTrainerClassNameFemale[] = _("{PKMN} TRAINER");
+static const u8 sBirdKeeperNameFemale[] = _("BIRD KEEPER");
+static const u8 sSkierNameFemale[] = _("SKIER");
 
-// {PKMN} TRAINER is the one class name with women and men whose translation can change with gender.
+// The class names with women and men whose translation can change with gender.
 const u8 *GetTrainerClassNameByGender(enum TrainerClassID trainerClass, bool32 isFemale)
 {
     if (isFemale && (trainerClass == TRAINER_CLASS_RIVAL || trainerClass == TRAINER_CLASS_PKMN_TRAINER_1 || trainerClass == TRAINER_CLASS_RS_PROTAG))
         return sTrainerClassNameFemale;
+    if (isFemale && trainerClass == TRAINER_CLASS_BIRD_KEEPER)
+        return sBirdKeeperNameFemale;
+    if (isFemale && trainerClass == TRAINER_CLASS_SKIER)
+        return sSkierNameFemale;
     return gTrainerClasses[trainerClass].name;
 }
 

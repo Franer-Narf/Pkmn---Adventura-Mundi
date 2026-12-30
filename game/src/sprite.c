@@ -1853,13 +1853,10 @@ bool8 AddSubspritesToOamBuffer(struct Sprite *sprite, struct OamData *destOam, u
         baseX = oam->x - sprite->centerToCornerVecX;
         baseY = oam->y - sprite->centerToCornerVecY;
 
-        for (i = 0; i < subspriteCount; i++, (*oamIndex)++)
+        for (i = 0; i < subspriteCount; i++)
         {
             u16 x;
             u16 y;
-
-            if (*oamIndex >= gOamLimit)
-                return TRUE;
 
             x = subspriteTable->subsprites[i].x;
             y = subspriteTable->subsprites[i].y;
@@ -1882,15 +1879,32 @@ bool8 AddSubspritesToOamBuffer(struct Sprite *sprite, struct OamData *destOam, u
                 y = ~y + 1;
             }
 
-            destOam[i] = *oam;
-            destOam[i].shape = subspriteTable->subsprites[i].shape;
-            destOam[i].size = subspriteTable->subsprites[i].size;
-            destOam[i].x = (s16)baseX + (s16)x;
-            destOam[i].y = baseY + y;
-            destOam[i].tileNum = tileNum + subspriteTable->subsprites[i].tileOffset;
+            x += baseX;
+            y += baseY;
+            // A big sprite (a ship) is made of many pieces: the ones outside the screen must not
+            // take the entries of the characters that are drawn after it.
+            if (!(oam->affineMode & ST_OAM_AFFINE_ON_MASK))
+            {
+                const struct OamDimensions *size = &gOamDimensions[subspriteTable->subsprites[i].shape][subspriteTable->subsprites[i].size];
+
+                if (((x & 0x1FF) >= DISPLAY_WIDTH && (x & 0x1FF) + size->width <= 0x200)
+                 || ((y & 0xFF) >= DISPLAY_HEIGHT && (y & 0xFF) + size->height <= 0x100))
+                    continue;
+            }
+            if (*oamIndex >= gOamLimit)
+                return TRUE;
+
+            *destOam = *oam;
+            destOam->shape = subspriteTable->subsprites[i].shape;
+            destOam->size = subspriteTable->subsprites[i].size;
+            destOam->x = x;
+            destOam->y = y;
+            destOam->tileNum = tileNum + subspriteTable->subsprites[i].tileOffset;
 
             if (sprite->subspriteMode < SUBSPRITES_IGNORE_PRIORITY)
-                destOam[i].priority = subspriteTable->subsprites[i].priority;
+                destOam->priority = subspriteTable->subsprites[i].priority;
+            destOam++;
+            (*oamIndex)++;
         }
     }
 

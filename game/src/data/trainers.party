@@ -26139,7 +26139,7 @@ Level: 5
 === TRAINER_SINNOH_JOEY ===
 Name: NATALIE
 Class: TRAINER_CLASS_LASS
-Pic: Lass Frlg
+Pic: TRAINER_PIC_SINNOH_LASS
 Gender: Female
 Music: Female
 Double Battle: No
@@ -26175,7 +26175,7 @@ Level: 6
 === TRAINER_SINNOH_JOHANNA ===
 Name: CHRISTINE
 Class: TRAINER_CLASS_SCHOOL_KID
-Pic: School Kid F
+Pic: TRAINER_PIC_SINNOH_SCHOOL_KID_F
 Gender: Female
 Music: Female
 Double Battle: No
@@ -26214,7 +26214,7 @@ Level: 6
 === TRAINER_SINNOH_DILLON ===
 Name: KAITLIN
 Class: TRAINER_CLASS_LASS
-Pic: Lass Frlg
+Pic: TRAINER_PIC_SINNOH_LASS
 Gender: Female
 Music: Female
 Double Battle: No
@@ -26247,7 +26247,7 @@ Level: 8
 === TRAINER_SINNOH_TRAVIS ===
 Name: MADELINE
 Class: TRAINER_CLASS_LASS
-Pic: Lass Frlg
+Pic: TRAINER_PIC_SINNOH_LASS
 Gender: Female
 Music: Female
 Double Battle: No
@@ -26259,7 +26259,7 @@ Level: 8
 === TRAINER_SINNOH_MARCEL ===
 Name: SARAH
 Class: TRAINER_CLASS_LASS
-Pic: Lass Frlg
+Pic: TRAINER_PIC_SINNOH_LASS
 Gender: Female
 Music: Female
 Double Battle: No
@@ -26271,7 +26271,7 @@ Level: 7
 === TRAINER_SINNOH_ALBERTO ===
 Name: SAMANTHA
 Class: TRAINER_CLASS_LASS
-Pic: Lass Frlg
+Pic: TRAINER_PIC_SINNOH_LASS
 Gender: Female
 Music: Female
 Double Battle: No
@@ -26517,7 +26517,7 @@ Level: 14
 === TRAINER_SINNOH_GRUNT_AQUA_HIDEOUT_1 ===
 Name: AXEL
 Class: TRAINER_CLASS_CYCLIST
-Pic: Cycling Triathlete M
+Pic: TRAINER_PIC_SINNOH_CYCLIST_M
 Gender: Male
 Music: Male
 Double Battle: No
@@ -26541,7 +26541,7 @@ Level: 21
 === TRAINER_SINNOH_ISABELLA ===
 Name: JAMES
 Class: TRAINER_CLASS_CYCLIST
-Pic: Cycling Triathlete M
+Pic: TRAINER_PIC_SINNOH_CYCLIST_M
 Gender: Male
 Music: Male
 Double Battle: No
@@ -26571,7 +26571,7 @@ Level: 19
 === TRAINER_SINNOH_GRUNT_WEATHER_INST_1 ===
 Name: JOHN
 Class: TRAINER_CLASS_CYCLIST
-Pic: Cycling Triathlete M
+Pic: TRAINER_PIC_SINNOH_CYCLIST_M
 Gender: Male
 Music: Male
 Double Battle: No
@@ -26598,7 +26598,7 @@ Level: 21
 === TRAINER_SINNOH_GRUNT_SPACE_CENTER_1 ===
 Name: RYAN
 Class: TRAINER_CLASS_CYCLIST
-Pic: Cycling Triathlete M
+Pic: TRAINER_PIC_SINNOH_CYCLIST_M
 Gender: Male
 Music: Male
 Double Battle: No
@@ -27012,7 +27012,7 @@ Level: 35
 === TRAINER_SINNOH_BRENDA ===
 Name: JAKE
 Class: TRAINER_CLASS_COOLTRAINER
-Pic: Cooltrainer M
+Pic: TRAINER_PIC_SINNOH_ACE_TRAINER_M
 Gender: Male
 Music: Cool
 Double Battle: No
@@ -27033,7 +27033,7 @@ Level: 36
 === TRAINER_SINNOH_KATIE ===
 Name: SHANNON
 Class: TRAINER_CLASS_COOLTRAINER
-Pic: Cooltrainer F
+Pic: TRAINER_PIC_SINNOH_ACE_TRAINER_F
 Gender: Female
 Music: Cool
 Double Battle: No
@@ -27101,7 +27101,7 @@ Level: 15
 === TRAINER_SINNOH_WENDY ===
 Name: BRIANA
 Class: TRAINER_CLASS_LASS
-Pic: Lass Frlg
+Pic: TRAINER_PIC_SINNOH_LASS
 Gender: Female
 Music: Female
 Double Battle: No
@@ -27422,7 +27422,7 @@ Level: 34
 === TRAINER_SINNOH_LOLA_1 ===
 Name: JONAH
 Class: TRAINER_CLASS_COOLTRAINER
-Pic: Cooltrainer M
+Pic: TRAINER_PIC_SINNOH_ACE_TRAINER_M
 Gender: Male
 Music: Cool
 Double Battle: No
@@ -27443,7 +27443,7 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 === TRAINER_SINNOH_LOLA_2 ===
 Name: BRENDA
 Class: TRAINER_CLASS_COOLTRAINER
-Pic: Cooltrainer F
+Pic: TRAINER_PIC_SINNOH_ACE_TRAINER_F
 Gender: Female
 Music: Cool
 Double Battle: No
@@ -27515,7 +27515,7 @@ Level: 22
 === TRAINER_SINNOH_RICKY_5 ===
 Name: CASSIDY
 Class: TRAINER_CLASS_LASS
-Pic: TRAINER_PIC_LASS_FRLG
+Pic: TRAINER_PIC_SINNOH_LASS
 Gender: Female
 Music: Girl
 Double Battle: No
@@ -27604,7 +27604,7 @@ Level: 20
 === TRAINER_SINNOH_BROOKE_1 ===
 Name: GERALD
 Class: TRAINER_CLASS_RUIN_MANIAC
-Pic: Ruin Maniac
+Pic: TRAINER_PIC_SINNOH_RUIN_MANIAC
 Gender: Male
 Music: Hiker
 Double Battle: No
@@ -27817,7 +27817,7 @@ Level: 22
 === TRAINER_SINNOH_VITO ===
 Name: CAROLINE
 Class: TRAINER_CLASS_LASS
-Pic: Lass Frlg
+Pic: TRAINER_PIC_SINNOH_LASS
 Gender: Female
 Music: Female
 Double Battle: No
@@ -28076,7 +28076,7 @@ IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 === TRAINER_SINNOH_KAREN_2 ===
 Name: CESAR
 Class: TRAINER_CLASS_COOLTRAINER
-Pic: Cooltrainer M
+Pic: TRAINER_PIC_SINNOH_ACE_TRAINER_M
 Gender: Male
 Music: Cool
 Double Battle: No
@@ -28116,7 +28116,7 @@ IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 === TRAINER_SINNOH_KAREN_4 ===
 Name: BREANNA
 Class: TRAINER_CLASS_COOLTRAINER
-Pic: Cooltrainer F
+Pic: TRAINER_PIC_SINNOH_ACE_TRAINER_F
 Gender: Female
 Music: Cool
 Double Battle: No
@@ -28393,7 +28393,7 @@ Level: 22
 === TRAINER_SINNOH_MELISSA ===
 Name: WILLIAM
 Class: TRAINER_CLASS_ARTIST
-Pic: Gentleman
+Pic: TRAINER_PIC_SINNOH_ARTIST
 Gender: Male
 Music: Suspicious
 Double Battle: No
@@ -28408,7 +28408,7 @@ Level: 20
 === TRAINER_SINNOH_SHEILA ===
 Name: ALBERT
 Class: TRAINER_CLASS_PKMN_BREEDER
-Pic: Pokemon Breeder M
+Pic: TRAINER_PIC_SINNOH_BREEDER_M
 Gender: Male
 Music: Male
 Double Battle: No
@@ -28429,7 +28429,7 @@ Level: 20
 === TRAINER_SINNOH_SHIRLEY ===
 Name: JENNIFER
 Class: TRAINER_CLASS_PKMN_BREEDER
-Pic: Pokemon Breeder F
+Pic: TRAINER_PIC_SINNOH_BREEDER_F
 Gender: Female
 Music: Female
 Double Battle: No
@@ -28486,7 +28486,7 @@ Level: 23
 === TRAINER_SINNOH_GRUNT_MT_CHIMNEY_1 ===
 Name: DANIELLE
 Class: TRAINER_CLASS_POKE_KID
-Pic: School Kid F
+Pic: TRAINER_PIC_SINNOH_POKE_KID
 Gender: Female
 Music: Girl
 Double Battle: No
@@ -28513,7 +28513,7 @@ Level: 22
 === TRAINER_SINNOH_DOMINIK ===
 Name: TY & SUE
 Class: TRAINER_CLASS_YOUNG_COUPLE
-Pic: TRAINER_PIC_YOUNG_COUPLE_FRLG
+Pic: TRAINER_PIC_SINNOH_YOUNG_COUPLE
 Gender: Female
 Music: Girl
 Double Battle: Yes
@@ -28536,7 +28536,7 @@ Level: 23
 === TRAINER_SINNOH_DOUGLAS ===
 Name: ERNEST
 Class: TRAINER_CLASS_COOLTRAINER
-Pic: Cooltrainer M
+Pic: TRAINER_PIC_SINNOH_ACE_TRAINER_M
 Gender: Male
 Music: Cool
 Double Battle: No
@@ -28566,7 +28566,7 @@ Level: 34
 === TRAINER_SINNOH_DARRIN ===
 Name: ALYSSA
 Class: TRAINER_CLASS_COOLTRAINER
-Pic: Cooltrainer F
+Pic: TRAINER_PIC_SINNOH_ACE_TRAINER_F
 Gender: Female
 Music: Cool
 Double Battle: No
@@ -28655,7 +28655,7 @@ Level: 34
 === TRAINER_SINNOH_ROLAND ===
 Name: BRIANNA
 Class: TRAINER_CLASS_BIRD_KEEPER
-Pic: Pokemon Ranger F
+Pic: TRAINER_PIC_SINNOH_BIRD_KEEPER
 Gender: Female
 Music: Cool
 Double Battle: No
@@ -28670,7 +28670,7 @@ Level: 33
 === TRAINER_SINNOH_NOLEN ===
 Name: ZAC & JEN
 Class: TRAINER_CLASS_DOUBLE_TEAM
-Pic: TRAINER_PIC_COOL_COUPLE_FRLG
+Pic: TRAINER_PIC_SINNOH_DOUBLE_TEAM
 Gender: Male
 Music: Cool
 Double Battle: Yes
@@ -28795,7 +28795,7 @@ Level: 24
 === TRAINER_SINNOH_GILBERT ===
 Name: KAHLIL
 Class: TRAINER_CLASS_PKMN_BREEDER
-Pic: Pokemon Breeder M
+Pic: TRAINER_PIC_SINNOH_BREEDER_M
 Gender: Male
 Music: Male
 Double Battle: No
@@ -28810,7 +28810,7 @@ Level: 23
 === TRAINER_SINNOH_FRANKLIN ===
 Name: AMBER
 Class: TRAINER_CLASS_PKMN_BREEDER
-Pic: Pokemon Breeder F
+Pic: TRAINER_PIC_SINNOH_BREEDER_F
 Gender: Female
 Music: Female
 Double Battle: No
@@ -28825,7 +28825,7 @@ Level: 23
 === TRAINER_SINNOH_KEVIN ===
 Name: AVA & MATT
 Class: TRAINER_CLASS_BELLE_AND_PA
-Pic: TRAINER_PIC_SR_AND_JR
+Pic: TRAINER_PIC_SINNOH_BELLE_AND_PA
 Gender: Female
 Music: Twins
 Double Battle: Yes
@@ -28852,7 +28852,7 @@ Level: 24
 === TRAINER_SINNOH_DUDLEY ===
 Name: KATHERINE
 Class: TRAINER_CLASS_BIRD_KEEPER
-Pic: Pokemon Ranger F
+Pic: TRAINER_PIC_SINNOH_BIRD_KEEPER
 Gender: Female
 Music: Cool
 Double Battle: No
@@ -28897,7 +28897,7 @@ Level: 31
 === TRAINER_SINNOH_KIYO ===
 Name: HARRY
 Class: TRAINER_CLASS_RUIN_MANIAC
-Pic: Ruin Maniac
+Pic: TRAINER_PIC_SINNOH_RUIN_MANIAC
 Gender: Male
 Music: Hiker
 Double Battle: No
@@ -28915,7 +28915,7 @@ Level: 32
 === TRAINER_SINNOH_KOICHI ===
 Name: ALEXANDRA
 Class: TRAINER_CLASS_BIRD_KEEPER
-Pic: Pokemon Ranger F
+Pic: TRAINER_PIC_SINNOH_BIRD_KEEPER
 Gender: Female
 Music: Cool
 Double Battle: No
@@ -28975,7 +28975,7 @@ Level: 27
 === TRAINER_SINNOH_GRUNT_AQUA_HIDEOUT_7 ===
 Name: MELISSA
 Class: TRAINER_CLASS_LADY
-Pic: Lady
+Pic: TRAINER_PIC_SINNOH_LADY
 Gender: Female
 Music: Rich
 Double Battle: No
@@ -28987,7 +28987,7 @@ Level: 27
 === TRAINER_SINNOH_GRUNT_AQUA_HIDEOUT_8 ===
 Name: JEREMY
 Class: TRAINER_CLASS_GENTLEMAN
-Pic: TRAINER_PIC_GENTLEMAN_FRLG
+Pic: TRAINER_PIC_SINNOH_GENTLEMAN
 Gender: Male
 Music: Rich
 Double Battle: No
@@ -28999,7 +28999,7 @@ Level: 27
 === TRAINER_SINNOH_DREW ===
 Name: REINA
 Class: TRAINER_CLASS_SOCIALITE
-Pic: Beauty
+Pic: TRAINER_PIC_SINNOH_SOCIALITE
 Gender: Female
 Music: Rich
 Double Battle: No
@@ -29258,7 +29258,7 @@ Level: 28
 === TRAINER_SINNOH_GRUNT_SEAFLOOR_CAVERN_2 ===
 Name: KARL
 Class: TRAINER_CLASS_RUIN_MANIAC
-Pic: Ruin Maniac
+Pic: TRAINER_PIC_SINNOH_RUIN_MANIAC
 Gender: Male
 Music: Hiker
 Double Battle: No
@@ -29512,7 +29512,7 @@ Level: 23
 === TRAINER_SINNOH_TIMOTHY_5 ===
 Name: MIKE & NAT
 Class: TRAINER_CLASS_YOUNG_COUPLE
-Pic: TRAINER_PIC_YOUNG_COUPLE_FRLG
+Pic: TRAINER_PIC_SINNOH_YOUNG_COUPLE
 Gender: Female
 Music: Girl
 Double Battle: Yes
@@ -29527,7 +29527,7 @@ Level: 23
 === TRAINER_SINNOH_SHELBY_1 ===
 Name: BETH & BOB
 Class: TRAINER_CLASS_BELLE_AND_PA
-Pic: TRAINER_PIC_SR_AND_JR
+Pic: TRAINER_PIC_SINNOH_BELLE_AND_PA
 Gender: Female
 Music: Twins
 Double Battle: Yes
@@ -29566,7 +29566,7 @@ Level: 25
 === TRAINER_SINNOH_GRUNT_AQUA_HIDEOUT_4 ===
 Name: KATI
 Class: TRAINER_CLASS_LADY
-Pic: Lady
+Pic: TRAINER_PIC_SINNOH_WAITRESS
 Gender: Female
 Music: Female
 Double Battle: No
@@ -29578,7 +29578,7 @@ Level: 25
 === TRAINER_SINNOH_CAMRON ===
 Name: BELINDA
 Class: TRAINER_CLASS_MAID
-Pic: Lady
+Pic: TRAINER_PIC_SINNOH_MAID
 Gender: Female
 Music: Female
 Double Battle: No
@@ -29594,7 +29594,7 @@ Level: 25
 === TRAINER_SINNOH_CAROLINA ===
 Name: SOPHIE
 Class: TRAINER_CLASS_MAID
-Pic: Lady
+Pic: TRAINER_PIC_SINNOH_MAID
 Gender: Female
 Music: Female
 Double Battle: No
@@ -29610,7 +29610,7 @@ Level: 27
 === TRAINER_SINNOH_ELIJAH ===
 Name: EMILY
 Class: TRAINER_CLASS_MAID
-Pic: Lady
+Pic: TRAINER_PIC_SINNOH_MAID
 Gender: Female
 Music: Female
 Double Battle: No
@@ -29626,7 +29626,7 @@ Level: 29
 === TRAINER_SINNOH_CELIA ===
 Name: ELENA
 Class: TRAINER_CLASS_MAID
-Pic: Lady
+Pic: TRAINER_PIC_SINNOH_MAID
 Gender: Female
 Music: Female
 Double Battle: No
@@ -29642,7 +29642,7 @@ Level: 31
 === TRAINER_SINNOH_BRYAN ===
 Name: CLARE
 Class: TRAINER_CLASS_MAID
-Pic: Lady
+Pic: TRAINER_PIC_SINNOH_MAID
 Gender: Female
 Music: Female
 Double Battle: No
@@ -29672,7 +29672,7 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 === TRAINER_SINNOH_BRYANT ===
 Name: CELESTE
 Class: TRAINER_CLASS_LADY
-Pic: Lady
+Pic: TRAINER_PIC_SINNOH_LADY
 Gender: Female
 Music: Rich
 Items: ITEM_FULL_RESTORE
@@ -29714,7 +29714,7 @@ IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 === TRAINER_SINNOH_JEFFREY_5 ===
 Name: MOLLY
 Class: TRAINER_CLASS_LASS
-Pic: TRAINER_PIC_LASS_FRLG
+Pic: TRAINER_PIC_SINNOH_LASS
 Gender: Female
 Music: Girl
 Double Battle: No
@@ -29730,7 +29730,7 @@ IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 === TRAINER_SINNOH_CAMERON_1 ===
 Name: MACKENZIE
 Class: TRAINER_CLASS_SCHOOL_KID
-Pic: School Kid F
+Pic: TRAINER_PIC_SINNOH_SCHOOL_KID_F
 Gender: Female
 Music: Girl
 Items: ITEM_SUPER_POTION
@@ -29755,7 +29755,7 @@ IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 === TRAINER_SINNOH_CAMERON_2 ===
 Name: ALLEN
 Class: TRAINER_CLASS_COOLTRAINER
-Pic: Cooltrainer M
+Pic: TRAINER_PIC_SINNOH_ACE_TRAINER_M
 Gender: Male
 Music: Cool
 Double Battle: No
@@ -29806,7 +29806,7 @@ IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 === TRAINER_SINNOH_CAMERON_4 ===
 Name: CATHERINE
 Class: TRAINER_CLASS_COOLTRAINER
-Pic: Cooltrainer F
+Pic: TRAINER_PIC_SINNOH_ACE_TRAINER_F
 Gender: Female
 Music: Cool
 Double Battle: No
@@ -30000,7 +30000,7 @@ Level: 28
 === TRAINER_SINNOH_VANESSA ===
 Name: CYNDY
 Class: TRAINER_CLASS_BEAUTY
-Pic: Beauty
+Pic: TRAINER_PIC_SINNOH_BEAUTY
 Gender: Female
 Music: Female
 Double Battle: No
@@ -30048,7 +30048,7 @@ Level: 34
 === TRAINER_SINNOH_KATELYNN ===
 Name: CARLOS
 Class: TRAINER_CLASS_PI
-Pic: TRAINER_PIC_GENTLEMAN_FRLG
+Pic: TRAINER_PIC_SINNOH_PI
 Gender: Male
 Music: Suspicious
 Double Battle: No
@@ -30107,7 +30107,7 @@ Level: 21
 === TRAINER_SINNOH_CLAUDE ===
 Name: BRYAN
 Class: TRAINER_CLASS_RUIN_MANIAC
-Pic: Ruin Maniac
+Pic: TRAINER_PIC_SINNOH_RUIN_MANIAC
 Gender: Male
 Music: Hiker
 Double Battle: No
@@ -30122,7 +30122,7 @@ Level: 26
 === TRAINER_SINNOH_NED ===
 Name: RONALD
 Class: TRAINER_CLASS_RUIN_MANIAC
-Pic: Ruin Maniac
+Pic: TRAINER_PIC_SINNOH_RUIN_MANIAC
 Gender: Male
 Music: Hiker
 Double Battle: No
@@ -30146,7 +30146,7 @@ Level: 27
 === TRAINER_SINNOH_NOLAN ===
 Name: DEVON
 Class: TRAINER_CLASS_BEAUTY
-Pic: Beauty
+Pic: TRAINER_PIC_SINNOH_BEAUTY
 Gender: Female
 Music: Female
 Double Battle: No
@@ -30257,7 +30257,7 @@ Level: 25
 === TRAINER_SINNOH_JASMINE ===
 Name: CALVIN
 Class: TRAINER_CLASS_RUIN_MANIAC
-Pic: Ruin Maniac
+Pic: TRAINER_PIC_SINNOH_RUIN_MANIAC
 Gender: Male
 Music: Hiker
 Double Battle: No
@@ -30272,7 +30272,7 @@ Level: 23
 === TRAINER_SINNOH_CAMDEN ===
 Name: DENNIS
 Class: TRAINER_CLASS_COOLTRAINER
-Pic: Cooltrainer M
+Pic: TRAINER_PIC_SINNOH_ACE_TRAINER_M
 Gender: Male
 Music: Cool
 Double Battle: No
@@ -30302,7 +30302,7 @@ Level: 25
 === TRAINER_SINNOH_DEMETRIUS ===
 Name: MAYA
 Class: TRAINER_CLASS_COOLTRAINER
-Pic: Cooltrainer F
+Pic: TRAINER_PIC_SINNOH_ACE_TRAINER_F
 Gender: Female
 Music: Cool
 Double Battle: No
@@ -30418,7 +30418,7 @@ Level: 43
 === TRAINER_SINNOH_DEBRA ===
 Name: NICOLA
 Class: TRAINER_CLASS_BEAUTY
-Pic: Beauty
+Pic: TRAINER_PIC_SINNOH_BEAUTY
 Gender: Female
 Music: Female
 Double Battle: No
@@ -30524,7 +30524,7 @@ IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 === TRAINER_SINNOH_SAWYER_1 ===
 Name: JANET
 Class: TRAINER_CLASS_POKE_KID
-Pic: School Kid F
+Pic: TRAINER_PIC_SINNOH_POKE_KID
 Gender: Female
 Music: Girl
 Double Battle: No
@@ -30539,7 +30539,7 @@ Level: 42
 === TRAINER_SINNOH_DAYTON ===
 Name: ISMAEL
 Class: TRAINER_CLASS_ARTIST
-Pic: Gentleman
+Pic: TRAINER_PIC_SINNOH_ARTIST
 Gender: Male
 Music: Male
 Double Battle: No
@@ -30551,7 +30551,7 @@ Level: 28
 === TRAINER_SINNOH_RACHEL ===
 Name: HARLEY
 Class: TRAINER_CLASS_BEAUTY
-Pic: Beauty
+Pic: TRAINER_PIC_SINNOH_BEAUTY
 Gender: Female
 Music: Female
 Double Battle: No
@@ -30576,7 +30576,7 @@ Level: 26
 === TRAINER_SINNOH_CALLIE ===
 Name: KYLIE
 Class: TRAINER_CLASS_LADY
-Pic: Lady
+Pic: TRAINER_PIC_SINNOH_LADY
 Gender: Female
 Music: Rich
 Items: ITEM_FULL_RESTORE
@@ -30592,7 +30592,7 @@ Level: 26
 === TRAINER_SINNOH_CALE ===
 Name: LEONARDO
 Class: TRAINER_CLASS_GENTLEMAN
-Pic: TRAINER_PIC_GENTLEMAN_FRLG
+Pic: TRAINER_PIC_SINNOH_GENTLEMAN
 Gender: Male
 Music: Rich
 Items: ITEM_FULL_RESTORE
@@ -30609,7 +30609,7 @@ Level: 27
 === TRAINER_SINNOH_MYLES ===
 Name: REBECCA
 Class: TRAINER_CLASS_SOCIALITE
-Pic: Beauty
+Pic: TRAINER_PIC_SINNOH_SOCIALITE
 Gender: Female
 Music: Rich
 Items: ITEM_FULL_RESTORE
@@ -30701,7 +30701,7 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 === TRAINER_SINNOH_AISHA ===
 Name: BLYTHE
 Class: TRAINER_CLASS_LASS
-Pic: TRAINER_PIC_LASS_FRLG
+Pic: TRAINER_PIC_SINNOH_LASS
 Gender: Female
 Music: Girl
 Double Battle: No
@@ -30716,7 +30716,7 @@ Level: 25
 === TRAINER_SINNOH_BRANDI ===
 Name: DARRYL
 Class: TRAINER_CLASS_PKMN_TRAINER_1
-Pic: Hiker
+Pic: TRAINER_PIC_SINNOH_CAMERAMAN
 Gender: Male
 Music: Male
 Double Battle: No
@@ -30731,9 +30731,9 @@ Level: 26
 === TRAINER_SINNOH_MELINA ===
 Name: VALERIE
 Class: TRAINER_CLASS_PKMN_TRAINER_1
-Pic: Hiker
-Gender: Male
-Music: Male
+Pic: TRAINER_PIC_SINNOH_REPORTER
+Gender: Female
+Music: Female
 Double Battle: No
 AI: Basic Trainer
 
@@ -30743,7 +30743,7 @@ Level: 26
 === TRAINER_SINNOH_JOHNSON ===
 Name: KENDRICK
 Class: TRAINER_CLASS_PI
-Pic: TRAINER_PIC_GENTLEMAN_FRLG
+Pic: TRAINER_PIC_SINNOH_PI
 Gender: Male
 Music: Suspicious
 Double Battle: No
@@ -30758,7 +30758,7 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 === TRAINER_SINNOH_DEVAN ===
 Name: GABRIELLA
 Class: TRAINER_CLASS_BEAUTY
-Pic: Beauty
+Pic: TRAINER_PIC_SINNOH_BEAUTY
 Gender: Female
 Music: Female
 Double Battle: No
@@ -30783,7 +30783,7 @@ Level: 27
 === TRAINER_SINNOH_HELENE ===
 Name: KAYLEE
 Class: TRAINER_CLASS_PKMN_BREEDER
-Pic: Pokemon Breeder F
+Pic: TRAINER_PIC_SINNOH_BREEDER_F
 Gender: Female
 Music: Female
 Double Battle: No
@@ -31446,7 +31446,7 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 === TRAINER_SINNOH_MIGUEL_3 ===
 Name: TIERA
 Class: TRAINER_CLASS_SCHOOL_KID
-Pic: School Kid F
+Pic: TRAINER_PIC_SINNOH_SCHOOL_KID_F
 Gender: Female
 Music: Girl
 Items: ITEM_HYPER_POTION
@@ -31502,7 +31502,7 @@ IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 === TRAINER_SINNOH_ISABEL_1 ===
 Name: MEGHAN
 Class: TRAINER_CLASS_POKE_KID
-Pic: School Kid F
+Pic: TRAINER_PIC_SINNOH_POKE_KID
 Gender: Female
 Music: Girl
 Double Battle: No
@@ -31527,7 +31527,7 @@ IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 === TRAINER_SINNOH_ISABEL_2 ===
 Name: DESTINY
 Class: TRAINER_CLASS_COOLTRAINER
-Pic: Cooltrainer F
+Pic: TRAINER_PIC_SINNOH_ACE_TRAINER_F
 Gender: Female
 Music: Cool
 Double Battle: No
@@ -31586,7 +31586,7 @@ IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 === TRAINER_SINNOH_ISABEL_5 ===
 Name: ZACHERY
 Class: TRAINER_CLASS_COOLTRAINER
-Pic: Cooltrainer M
+Pic: TRAINER_PIC_SINNOH_ACE_TRAINER_M
 Gender: Male
 Music: Cool
 Double Battle: No
@@ -31702,7 +31702,7 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 === TRAINER_SINNOH_ISOBEL ===
 Name: BLAKE
 Class: TRAINER_CLASS_COOLTRAINER
-Pic: Cooltrainer M
+Pic: TRAINER_PIC_SINNOH_ACE_TRAINER_SNOW_M
 Gender: Male
 Music: Cool
 Double Battle: No
@@ -31725,7 +31725,7 @@ Level: 40
 === TRAINER_SINNOH_DONNY ===
 Name: LAURA
 Class: TRAINER_CLASS_COOLTRAINER
-Pic: Cooltrainer F
+Pic: TRAINER_PIC_SINNOH_ACE_TRAINER_SNOW_F
 Gender: Female
 Music: Cool
 Double Battle: No
@@ -31753,7 +31753,7 @@ Level: 40
 === TRAINER_SINNOH_ALLISON ===
 Name: BRADLEY
 Class: TRAINER_CLASS_SKIER
-Pic: Cooltrainer M
+Pic: TRAINER_PIC_SINNOH_SKIER_M
 Gender: Male
 Music: Cool
 Double Battle: No
@@ -31771,7 +31771,7 @@ Level: 36
 === TRAINER_SINNOH_AARON ===
 Name: GARRETT
 Class: TRAINER_CLASS_COOLTRAINER
-Pic: Cooltrainer M
+Pic: TRAINER_PIC_SINNOH_ACE_TRAINER_SNOW_M
 Gender: Male
 Music: Cool
 Double Battle: No
@@ -31801,7 +31801,7 @@ Level: 39
 === TRAINER_SINNOH_PERRY ===
 Name: MARIA
 Class: TRAINER_CLASS_COOLTRAINER
-Pic: Cooltrainer F
+Pic: TRAINER_PIC_SINNOH_ACE_TRAINER_SNOW_F
 Gender: Female
 Music: Cool
 Double Battle: No
@@ -31831,7 +31831,7 @@ Level: 38
 === TRAINER_SINNOH_HUGH ===
 Name: KAITLYN
 Class: TRAINER_CLASS_SKIER
-Pic: Cooltrainer F
+Pic: TRAINER_PIC_SINNOH_SKIER_F
 Gender: Female
 Music: Cool
 Double Battle: No
@@ -31846,7 +31846,7 @@ Level: 38
 === TRAINER_SINNOH_PHIL ===
 Name: EDWARD
 Class: TRAINER_CLASS_SKIER
-Pic: Cooltrainer M
+Pic: TRAINER_PIC_SINNOH_SKIER_M
 Gender: Male
 Music: Cool
 Double Battle: No
@@ -31858,7 +31858,7 @@ Level: 39
 === TRAINER_SINNOH_PRESLEY ===
 Name: ANDREA
 Class: TRAINER_CLASS_SKIER
-Pic: Cooltrainer F
+Pic: TRAINER_PIC_SINNOH_SKIER_F
 Gender: Female
 Music: Cool
 Double Battle: No
@@ -31870,7 +31870,7 @@ Level: 39
 === TRAINER_SINNOH_COLIN ===
 Name: SHAWN
 Class: TRAINER_CLASS_SKIER
-Pic: Cooltrainer M
+Pic: TRAINER_PIC_SINNOH_SKIER_M
 Gender: Male
 Music: Cool
 Double Battle: No
@@ -31888,7 +31888,7 @@ Level: 37
 === TRAINER_SINNOH_BENNY ===
 Name: LEXIE
 Class: TRAINER_CLASS_SKIER
-Pic: Cooltrainer F
+Pic: TRAINER_PIC_SINNOH_SKIER_F
 Gender: Female
 Music: Cool
 Double Battle: No
@@ -31903,7 +31903,7 @@ Level: 37
 === TRAINER_SINNOH_CHESTER ===
 Name: BJORN
 Class: TRAINER_CLASS_SKIER
-Pic: Cooltrainer M
+Pic: TRAINER_PIC_SINNOH_SKIER_M
 Gender: Male
 Music: Cool
 Double Battle: No
@@ -31918,7 +31918,7 @@ Level: 38
 === TRAINER_SINNOH_ALEX ===
 Name: MADISON
 Class: TRAINER_CLASS_SKIER
-Pic: Cooltrainer F
+Pic: TRAINER_PIC_SINNOH_SKIER_F
 Gender: Female
 Music: Cool
 Double Battle: No
@@ -31975,7 +31975,7 @@ Level: 37
 === TRAINER_SINNOH_DIANNE ===
 Name: DALTON
 Class: TRAINER_CLASS_COOLTRAINER
-Pic: Cooltrainer M
+Pic: TRAINER_PIC_SINNOH_ACE_TRAINER_SNOW_M
 Gender: Male
 Music: Cool
 Double Battle: No
@@ -31998,7 +31998,7 @@ Level: 40
 === TRAINER_SINNOH_JANI ===
 Name: OLIVIA
 Class: TRAINER_CLASS_COOLTRAINER
-Pic: Cooltrainer F
+Pic: TRAINER_PIC_SINNOH_ACE_TRAINER_SNOW_F
 Gender: Female
 Music: Cool
 Double Battle: No
@@ -32070,7 +32070,7 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 === TRAINER_SINNOH_ANNA_AND_MEG_1 ===
 Name: ANTON
 Class: TRAINER_CLASS_COOLTRAINER
-Pic: Cooltrainer M
+Pic: TRAINER_PIC_SINNOH_ACE_TRAINER_SNOW_M
 Gender: Male
 Music: Cool
 Double Battle: No
@@ -32085,7 +32085,7 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 === TRAINER_SINNOH_ANNA_AND_MEG_2 ===
 Name: SAVANNAH
 Class: TRAINER_CLASS_COOLTRAINER
-Pic: Cooltrainer F
+Pic: TRAINER_PIC_SINNOH_ACE_TRAINER_SNOW_F
 Gender: Female
 Music: Cool
 Double Battle: No
@@ -32118,7 +32118,7 @@ IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 === TRAINER_SINNOH_ANNA_AND_MEG_3 ===
 Name: ALICIA
 Class: TRAINER_CLASS_COOLTRAINER
-Pic: Cooltrainer F
+Pic: TRAINER_PIC_SINNOH_ACE_TRAINER_SNOW_F
 Gender: Female
 Music: Cool
 Double Battle: No
@@ -32143,7 +32143,7 @@ IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 === TRAINER_SINNOH_ANNA_AND_MEG_4 ===
 Name: ISAIAH
 Class: TRAINER_CLASS_COOLTRAINER
-Pic: Cooltrainer M
+Pic: TRAINER_PIC_SINNOH_ACE_TRAINER_SNOW_M
 Gender: Male
 Music: Cool
 Double Battle: No
@@ -32160,7 +32160,7 @@ IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 === TRAINER_SINNOH_ANNA_AND_MEG_5 ===
 Name: BRENNA
 Class: TRAINER_CLASS_COOLTRAINER
-Pic: Cooltrainer F
+Pic: TRAINER_PIC_SINNOH_ACE_TRAINER_SNOW_F
 Gender: Female
 Music: Cool
 Double Battle: No
@@ -32192,7 +32192,7 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 === TRAINER_SINNOH_MIGUEL_1 ===
 Name: SERGIO
 Class: TRAINER_CLASS_COOLTRAINER
-Pic: Cooltrainer M
+Pic: TRAINER_PIC_SINNOH_ACE_TRAINER_SNOW_M
 Gender: Male
 Music: Cool
 Double Battle: No
@@ -32466,7 +32466,7 @@ Level: 44
 === TRAINER_SINNOH_JONAS ===
 Name: RUBEN
 Class: TRAINER_CLASS_COOLTRAINER
-Pic: Cooltrainer M
+Pic: TRAINER_PIC_SINNOH_ACE_TRAINER_M
 Gender: Male
 Music: Cool
 Double Battle: No
@@ -32564,7 +32564,7 @@ Level: 57
 === TRAINER_SINNOH_REYNA ===
 Name: JAMIE
 Class: TRAINER_CLASS_COOLTRAINER
-Pic: Cooltrainer F
+Pic: TRAINER_PIC_SINNOH_ACE_TRAINER_F
 Gender: Female
 Music: Cool
 Double Battle: No
@@ -32580,7 +32580,7 @@ Level: 60
 === TRAINER_SINNOH_HUDSON ===
 Name: LARRY
 Class: TRAINER_CLASS_RUIN_MANIAC
-Pic: Ruin Maniac
+Pic: TRAINER_PIC_SINNOH_RUIN_MANIAC
 Gender: Male
 Music: Hiker
 Double Battle: No
@@ -32638,7 +32638,7 @@ IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 === TRAINER_SINNOH_JESSICA_1 ===
 Name: HANA
 Class: TRAINER_CLASS_BIRD_KEEPER
-Pic: Pokemon Ranger F
+Pic: TRAINER_PIC_SINNOH_BIRD_KEEPER
 Gender: Female
 Music: Cool
 Double Battle: No
@@ -32653,7 +32653,7 @@ Level: 47
 === TRAINER_SINNOH_JESSICA_2 ===
 Name: MARIAH
 Class: TRAINER_CLASS_COOLTRAINER
-Pic: Cooltrainer F
+Pic: TRAINER_PIC_SINNOH_ACE_TRAINER_F
 Gender: Female
 Music: Cool
 Double Battle: No
@@ -32740,7 +32740,7 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 === TRAINER_SINNOH_JESSICA_5 ===
 Name: OMAR
 Class: TRAINER_CLASS_COOLTRAINER
-Pic: Cooltrainer M
+Pic: TRAINER_PIC_SINNOH_ACE_TRAINER_M
 Gender: Male
 Music: Cool
 Double Battle: No
@@ -32773,7 +32773,7 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 === TRAINER_SINNOH_WINSTON_1 ===
 Name: SYDNEY
 Class: TRAINER_CLASS_COOLTRAINER
-Pic: Cooltrainer F
+Pic: TRAINER_PIC_SINNOH_ACE_TRAINER_F
 Gender: Female
 Music: Cool
 Double Battle: No
@@ -32823,7 +32823,7 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 === TRAINER_SINNOH_WINSTON_3 ===
 Name: AL AND KAY
 Class: TRAINER_CLASS_DOUBLE_TEAM
-Pic: TRAINER_PIC_COOL_COUPLE_FRLG
+Pic: TRAINER_PIC_SINNOH_DOUBLE_TEAM
 Gender: Male
 Music: Cool
 Double Battle: Yes
@@ -32846,7 +32846,7 @@ Level: 50
 === TRAINER_SINNOH_WINSTON_4 ===
 Name: JO AND PAT
 Class: TRAINER_CLASS_DOUBLE_TEAM
-Pic: TRAINER_PIC_COOL_COUPLE_FRLG
+Pic: TRAINER_PIC_SINNOH_DOUBLE_TEAM
 Gender: Male
 Music: Cool
 Double Battle: Yes
@@ -32904,7 +32904,7 @@ Level: 46
 === TRAINER_SINNOH_THALIA_1 ===
 Name: HENRY
 Class: TRAINER_CLASS_COOLTRAINER
-Pic: Cooltrainer M
+Pic: TRAINER_PIC_SINNOH_ACE_TRAINER_M
 Gender: Male
 Music: Cool
 Double Battle: No
@@ -32929,7 +32929,7 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 === TRAINER_SINNOH_STEVE_2 ===
 Name: MICAH
 Class: TRAINER_CLASS_COOLTRAINER
-Pic: Cooltrainer M
+Pic: TRAINER_PIC_SINNOH_ACE_TRAINER_M
 Gender: Male
 Music: Cool
 Double Battle: No
@@ -32954,7 +32954,7 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 === TRAINER_SINNOH_STEVE_3 ===
 Name: BRANDI
 Class: TRAINER_CLASS_COOLTRAINER
-Pic: Cooltrainer F
+Pic: TRAINER_PIC_SINNOH_ACE_TRAINER_F
 Gender: Female
 Music: Cool
 Double Battle: No
@@ -33079,7 +33079,7 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 === TRAINER_SINNOH_TONY_3 ===
 Name: ARTHUR
 Class: TRAINER_CLASS_COOLTRAINER
-Pic: Cooltrainer M
+Pic: TRAINER_PIC_SINNOH_ACE_TRAINER_M
 Gender: Male
 Music: Cool
 Double Battle: No
@@ -33112,7 +33112,7 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 === TRAINER_SINNOH_TONY_4 ===
 Name: CLARICE
 Class: TRAINER_CLASS_COOLTRAINER
-Pic: Cooltrainer F
+Pic: TRAINER_PIC_SINNOH_ACE_TRAINER_F
 Gender: Female
 Music: Cool
 Double Battle: No
@@ -33191,7 +33191,7 @@ Level: 55
 === TRAINER_SINNOH_NOB_2 ===
 Name: AUTUMN
 Class: TRAINER_CLASS_BIRD_KEEPER
-Pic: Pokemon Ranger F
+Pic: TRAINER_PIC_SINNOH_BIRD_KEEPER
 Gender: Female
 Music: Cool
 Double Battle: No
@@ -33653,7 +33653,7 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 === TRAINER_SINNOH_HECTOR ===
 Name: RODOLFO
 Class: TRAINER_CLASS_COOLTRAINER
-Pic: Cooltrainer M
+Pic: TRAINER_PIC_SINNOH_ACE_TRAINER_M
 Gender: Male
 Music: Cool
 Double Battle: No
@@ -33691,7 +33691,7 @@ Level: 55
 === TRAINER_SINNOH_WALLY_VR_1 ===
 Name: AUDREY
 Class: TRAINER_CLASS_BIRD_KEEPER
-Pic: Pokemon Ranger F
+Pic: TRAINER_PIC_SINNOH_BIRD_KEEPER
 Gender: Female
 Music: Cool
 Double Battle: No
@@ -33739,7 +33739,7 @@ Level: 55
 === TRAINER_SINNOH_BRENDAN_ROUTE_119_MUDKIP ===
 Name: DEANNA
 Class: TRAINER_CLASS_COOLTRAINER
-Pic: Cooltrainer F
+Pic: TRAINER_PIC_SINNOH_ACE_TRAINER_F
 Gender: Female
 Music: Cool
 Double Battle: No
@@ -33780,7 +33780,7 @@ Level: 54
 === TRAINER_SINNOH_SALLY ===
 Name: QUINN
 Class: TRAINER_CLASS_COOLTRAINER
-Pic: Cooltrainer M
+Pic: TRAINER_PIC_SINNOH_ACE_TRAINER_M
 Gender: Male
 Music: Cool
 Double Battle: No
@@ -33821,7 +33821,7 @@ Level: 54
 === TRAINER_SINNOH_ROBIN ===
 Name: GRAHAM
 Class: TRAINER_CLASS_COOLTRAINER
-Pic: Cooltrainer M
+Pic: TRAINER_PIC_SINNOH_ACE_TRAINER_M
 Gender: Male
 Music: Cool
 Double Battle: No
@@ -33836,7 +33836,7 @@ Level: 59
 === TRAINER_SINNOH_RICK ===
 Name: GENEVA
 Class: TRAINER_CLASS_BIRD_KEEPER
-Pic: Pokemon Ranger F
+Pic: TRAINER_PIC_SINNOH_BIRD_KEEPER
 Gender: Female
 Music: Cool
 Double Battle: No
@@ -33884,7 +33884,7 @@ Level: 56
 === TRAINER_SINNOH_MAY_ROUTE_110_MUDKIP ===
 Name: SAUL
 Class: TRAINER_CLASS_COOLTRAINER
-Pic: Cooltrainer M
+Pic: TRAINER_PIC_SINNOH_ACE_TRAINER_M
 Gender: Male
 Music: Cool
 Double Battle: No
@@ -33938,7 +33938,7 @@ Level: 58
 === TRAINER_SINNOH_MAY_ROUTE_110_TREECKO ===
 Name: MIKAYLA
 Class: TRAINER_CLASS_COOLTRAINER
-Pic: Cooltrainer F
+Pic: TRAINER_PIC_SINNOH_ACE_TRAINER_F
 Gender: Female
 Music: Cool
 Double Battle: No
@@ -33968,7 +33968,7 @@ Level: 56
 === TRAINER_SINNOH_MAY_ROUTE_119_TREECKO ===
 Name: JOSE
 Class: TRAINER_CLASS_COOLTRAINER
-Pic: Cooltrainer M
+Pic: TRAINER_PIC_SINNOH_ACE_TRAINER_M
 Gender: Male
 Music: Cool
 Double Battle: No
@@ -33998,7 +33998,7 @@ Level: 57
 === TRAINER_SINNOH_MAY_ROUTE_103_TORCHIC ===
 Name: MOIRA
 Class: TRAINER_CLASS_COOLTRAINER
-Pic: Cooltrainer F
+Pic: TRAINER_PIC_SINNOH_ACE_TRAINER_F
 Gender: Female
 Music: Cool
 Double Battle: No
@@ -34091,7 +34091,7 @@ Level: 56
 === TRAINER_SINNOH_HALLE ===
 Name: MEAGAN
 Class: TRAINER_CLASS_COOLTRAINER
-Pic: Cooltrainer F
+Pic: TRAINER_PIC_SINNOH_ACE_TRAINER_F
 Gender: Female
 Music: Cool
 Double Battle: No
@@ -34150,7 +34150,7 @@ Level: 54
 === TRAINER_SINNOH_SEBASTIAN ===
 Name: FELIX
 Class: TRAINER_CLASS_COOLTRAINER
-Pic: Cooltrainer M
+Pic: TRAINER_PIC_SINNOH_ACE_TRAINER_M
 Gender: Male
 Music: Cool
 Double Battle: No
@@ -34173,7 +34173,7 @@ Level: 56
 === TRAINER_SINNOH_JENNA ===
 Name: DANA
 Class: TRAINER_CLASS_COOLTRAINER
-Pic: Cooltrainer F
+Pic: TRAINER_PIC_SINNOH_ACE_TRAINER_F
 Gender: Female
 Music: Cool
 Double Battle: No
@@ -34196,7 +34196,7 @@ Level: 56
 === TRAINER_SINNOH_SOPHIA ===
 Name: SANDRA
 Class: TRAINER_CLASS_COOLTRAINER
-Pic: Cooltrainer F
+Pic: TRAINER_PIC_SINNOH_ACE_TRAINER_F
 Gender: Female
 Music: Cool
 Double Battle: No
@@ -34388,7 +34388,7 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 === TRAINER_SINNOH_DALTON_1 ===
 Name: KEENAN
 Class: TRAINER_CLASS_COOLTRAINER
-Pic: Cooltrainer M
+Pic: TRAINER_PIC_SINNOH_ACE_TRAINER_M
 Gender: Male
 Music: Cool
 Double Battle: No
@@ -34409,7 +34409,7 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 === TRAINER_SINNOH_DALTON_2 ===
 Name: KASSANDRA
 Class: TRAINER_CLASS_COOLTRAINER
-Pic: Cooltrainer F
+Pic: TRAINER_PIC_SINNOH_ACE_TRAINER_F
 Gender: Female
 Music: Cool
 Double Battle: No
@@ -34442,7 +34442,7 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 === TRAINER_SINNOH_DALTON_3 ===
 Name: SKYLAR
 Class: TRAINER_CLASS_COOLTRAINER
-Pic: Cooltrainer M
+Pic: TRAINER_PIC_SINNOH_ACE_TRAINER_M
 Gender: Male
 Music: Cool
 Double Battle: No
@@ -34475,7 +34475,7 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 === TRAINER_SINNOH_DALTON_4 ===
 Name: NATASHA
 Class: TRAINER_CLASS_COOLTRAINER
-Pic: Cooltrainer F
+Pic: TRAINER_PIC_SINNOH_ACE_TRAINER_F
 Gender: Female
 Music: Cool
 Double Battle: No
@@ -34538,7 +34538,7 @@ Level: 59
 === TRAINER_SINNOH_BERNIE_2 ===
 Name: KRYSTAL
 Class: TRAINER_CLASS_BIRD_KEEPER
-Pic: Pokemon Ranger F
+Pic: TRAINER_PIC_SINNOH_BIRD_KEEPER
 Gender: Female
 Music: Cool
 Double Battle: No
@@ -34581,7 +34581,7 @@ IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 === TRAINER_SINNOH_BERNIE_4 ===
 Name: STEFAN
 Class: TRAINER_CLASS_COOLTRAINER
-Pic: Cooltrainer M
+Pic: TRAINER_PIC_SINNOH_ACE_TRAINER_M
 Gender: Male
 Music: Cool
 Double Battle: No
@@ -34598,7 +34598,7 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 === TRAINER_SINNOH_BERNIE_5 ===
 Name: JASMIN
 Class: TRAINER_CLASS_COOLTRAINER
-Pic: Cooltrainer F
+Pic: TRAINER_PIC_SINNOH_ACE_TRAINER_F
 Gender: Female
 Music: Cool
 Double Battle: No
@@ -34653,7 +34653,7 @@ IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 === TRAINER_SINNOH_ETHAN_3 ===
 Name: ABEL
 Class: TRAINER_CLASS_COOLTRAINER
-Pic: Cooltrainer M
+Pic: TRAINER_PIC_SINNOH_ACE_TRAINER_M
 Gender: Male
 Music: Cool
 Double Battle: No
@@ -34678,7 +34678,7 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 === TRAINER_SINNOH_ETHAN_4 ===
 Name: MONIQUE
 Class: TRAINER_CLASS_COOLTRAINER
-Pic: Cooltrainer F
+Pic: TRAINER_PIC_SINNOH_ACE_TRAINER_F
 Gender: Female
 Music: Cool
 Double Battle: No
@@ -34816,7 +34816,7 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 Name: GARDENIA
 Class: TRAINER_CLASS_PKMN_TRAINER_1
 Pic: TRAINER_PIC_SINNOH_GARDENIA
-Gender: Male
+Gender: Female
 Music: Male
 Items: ITEM_FULL_RESTORE / ITEM_FULL_RESTORE
 Double Battle: No

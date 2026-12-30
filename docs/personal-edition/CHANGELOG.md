@@ -1,3 +1,17 @@
+## 2.5 · Entrenadores iguales en el mapa y en combate
+
+Franer vio que la Ornitóloga del puente de la Ruta 225 era un chico moreno en el mapa y una Ranger en el combate. Se han cotejado todos los entrenadores de Sinnoh:
+
+- **En combate:** 25 clases que usaban dibujos prestados llevan ya su figura de Pokémon Platino, y la reportera y el cámara del restaurante, la suya.
+- **En el mapa:** cambian de miniatura los niños ninja, los veteranos, tres médiums, dos aromaterapeutas, tres colegiales, dos Niñas Pokémon, una pareja y el detective. En el Prado Aromaflor, los dos reclutas estaban al revés.
+- **En español:** las mujeres salen como «Ornitóloga» y «Esquiadora».
+
+## 2.5 · Los personajes ya no desaparecen junto a los barcos
+
+En Puerto Gresca, al subir del muelle hacia la Ruta 225, los personajes y el Pokémon acompañante desaparecían durante unos fotogramas. Cada barco se dibuja con 15 piezas y entre todos agotaban las 64 plazas de dibujo del campo. Ahora las piezas que quedan fuera de la pantalla no gastan plaza, y el campo usa las 128 de la consola. Vale para todos los puertos y todas las regiones. Lo comprueba `SinnohHarbour.lua`.
+
+En las cuatro pruebas del Pokéathlon, al cambiar de Pokémon ya no se ve durante un fotograma el anterior con los colores del nuevo.
+
 ## 2.5 · Mapa de Sinnoh redibujado
 
 El mapa de la región usa ahora el estilo de los de Hoenn, Kanto y Johto en el PokéNav, los carteles, Vuelo y la Pokédex. Tiene costas naturales, nieve en el norte, el Monte Corona como una cordillera continua y las cuevas y otros sitios en marrón. Se han corregido los caminos que salían cortados o mal unidos. Las casillas, los nombres y los destinos no cambian. Lo dibuja `tools/sinnoh/mapa_region.py`.
