@@ -1,3 +1,7 @@
+## 2.6 · Ataques propios para rivales y salvajes
+
+Pedido por Franer el 30 de diciembre de 2026. Hecho y probado en las dos ROM. Falta que Franer lo pruebe en su partida. [Informe y pruebas](DIFICULTAD.md#ataques-propios-en-la-26)
+
 ## 2.6 · Más movimientos de tutor
 
 Pedido por Franer el 30 de diciembre de 2026. Hecho y probado en las dos ROM. Falta que Franer lo pruebe en su partida. [Informe y pruebas](TUTORES.md)

@@ -27,14 +27,14 @@ Norman, el Campeón, los líderes de Kanto y Johto y las revanchas conservan su 
 En la v2.0, un entrenador subía de nivel sin evolucionar ni aprender nada: un Poochyena de nivel 5 llegaba al 40 con Placaje y Aullido.
 
 - **Evolución.** Los Pokémon de los entrenadores normales, los rivales y los equipos Magma, Aqua y Rocket evolucionan según el nivel del combate. Los que necesitan piedra, intercambio o amistad lo hacen al nivel 30 en su primera evolución y al 36 en la segunda.
-- **Ataques.** Todos los entrenadores, también los líderes, el Alto Mando y los Campeones, llevan hasta tres ataques fuertes de tipos distintos. El otro movimiento puede ser de estado. Salen de los que la especie aprende por nivel y de las MT y los tutores que puede usar, con el tope de potencia de la tabla.
+- **Ataques.** Todos los entrenadores, también los líderes, el Alto Mando y los Campeones, llevan hasta tres ataques de tipos distintos. Los demás movimientos son de estado. Desde la 2.6 salen solo de los [ataques propios](#ataques-propios-en-la-26) de la especie, con el tope de potencia de la tabla.
 - **Ataques escritos a mano.** Un equipo con movimientos propios conserva su estrategia: solo cambia un ataque por otro más fuerte del mismo tipo. Los entrenadores normales, los malos y los rivales pasan a los ataques de su nivel cuando superan en 10 el original.
 - **Pokémon al azar.** En cada combate se añaden cero (10 %), uno (15 %), dos (35 %), tres (30 %) o cuatro (10 %), si hay hueco hasta 6. En la v2.1 siempre había al menos uno. Salen de cuatro especies elegidas para cada entrenador por la región, la ruta, su clase y su tipo. El último del equipo original sigue siendo el último. En los combates contra dos entrenadores, cada uno llega a 3 como máximo.
 - **Líderes.** También los añaden, de su especialidad, y conservan sin evolucionar el equipo escrito.
 - **Sin cambios.** El primer combate contra cada rival no añade Pokémon, y tampoco lo hacen el Alto Mando, los Campeones, los ayudantes, los equipos de 6, Battle Net y el Frente Batalla.
 - **Campeonatos.** Sus rivales son entrenadores de las campañas, así que también evolucionan y añaden Pokémon.
 
-| Nivel del Pokémon | MT y tutores | Cualquier ataque de líderes, Alto Mando y Campeones |
+| Nivel del Pokémon | MT y movimientos huevo | Cualquier ataque de líderes, Alto Mando y Campeones |
 |---|---|---|
 | Hasta 15 | Ninguno | 60 |
 | 16–25 | 60 | 60 |
@@ -44,7 +44,7 @@ En la v2.0, un entrenador subía de nivel sin evolucionar ni aprender nada: un P
 
 Desde la v2.2, además, ningún ataque nuevo llega demasiado pronto. Se calcula el nivel medio al que las especies aprenden cada movimiento por nivel, y un entrenador no lo recibe 10 niveles o más por debajo de esa media. Lo pidió Franer: «si de media terremoto se aprende a nivel 35, que pokemons de nivel 25 para abajo no lo aprendan».
 
-| Movimiento | Media natural | Primer nivel posible por MT o tutor |
+| Movimiento | Media natural | Primer nivel posible por MT o huevo |
 |---|---|---|
 | Golpe Aéreo | 24 | 16, por el tope de potencia |
 | Rapidez | 23 | 16, por el tope de potencia |
@@ -57,9 +57,44 @@ Desde la v2.2, además, ningún ataque nuevo llega demasiado pronto. Se calcula 
 - Los equipos escritos a mano conservan sus movimientos.
 - **Adaptación.** Lotad la aprende al nivel 7 y en terreno llano se convertía en Terremoto. Ahora, si el ataque del lugar no toca todavía por nivel, sale Rapidez, y Destructor por debajo del nivel 14. En llano, Terremoto aparece desde el 33. Vale para todos los Pokémon, también los salvajes y los del jugador.
 
-El tope de los líderes solo limita los ataques nuevos; los que ya tenían escritos se quedan. No cuentan como buenos los ataques que dependen de la suerte, de un objeto o de varios turnos, como Poder Oculto, Furia o Premonición. Los Pokémon salvajes no cambian.
+El tope de los líderes solo limita los ataques nuevos; los que ya tenían escritos se quedan. No cuentan como buenos los ataques que dependen de la suerte, de un objeto o de varios turnos, como Poder Oculto, Furia o Premonición. Los Pokémon salvajes tienen su propia regla desde la 2.6.
 
 Franer pidió que la cantidad no dependiera de los Pokémon que lleve el jugador, «porque quiero que la decisión del jugador repercuta independientemente en la dificultad».
+
+## Ataques propios en la 2.6
+
+Franer avisó el 30 de diciembre de 2026 de que casi todos los rivales usaban Doble Filo, fueran del tipo que fueran. La causa era la regla de la v2.1: cada Pokémon recibía los ataques más fuertes de tipos distintos que pudiera aprender, y Doble Filo, de tutor y con 120 de potencia, ganaba siempre el hueco de tipo Normal.
+
+- **De dónde salen.** De lo que la especie y sus preevoluciones aprenden por nivel, de sus movimientos huevo y de las MT y MO de su propio tipo. Nunca de un tutor.
+- **Variedad.** El primero es de su tipo y los otros dos, de tipos distintos. Se sortean entre los mejores, con más probabilidad cuanto mejores son. Los líderes, el Alto Mando y los Campeones sortean entre menos y más fuertes. Un ataque que apenas haría daño deja su sitio a un movimiento de estado.
+- **Tipo Normal.** Un Pokémon de otro tipo solo lleva un ataque Normal si no tiene dos mejores, y no lleva Derribo ni Doble Filo aunque los aprenda por nivel. La excepción es quien no sabe otro ataque, como Beldum.
+- **Equipos escritos a mano.** Conservan su plan. Los movimientos que solo podría enseñar un tutor, y Derribo y Doble Filo en quien no es Normal, se cambian por ataques propios. Afecta, por ejemplo, al Mightyena de Sixto y al Shelgon de Dracón.
+- **Salvajes.** Llevaban siempre los cuatro últimos movimientos de su nivel. Ahora combinan dos o tres ataques y uno o dos movimientos más de todos los que su línea ha aprendido por nivel. Los legendarios, los errantes y los que coloca un guion conservan los suyos.
+- **Sin cambios.** El primer combate contra cada rival, Battle Net y el Frente Batalla.
+
+Medido con los equipos de los 2.325 entrenadores y con las tablas de encuentros, una vez cada uno y al nivel original:
+
+| Llevan Doble Filo | v2.5 | v2.6 |
+|---|---|---|
+| Entrenadores, 35–49 | 19 % | 1 % |
+| Entrenadores, 50 o más | 53 % | 3 % |
+| Entrenadores, 50 o más, sin contar los de tipo Normal | 49 % | 0 % |
+| Salvajes, 50 o más | 6 % | 2 % |
+
+El ataque más fuerte de cada Pokémon pierde de media entre un 4 y un 8 % en los entrenadores normales, los malos y los rivales. En los líderes, el Alto Mando y los Campeones queda igual, con un 5 % menos o un 1 % más según el nivel. También cubren menos tipos que antes, así que el juego puede ser algo más fácil. No se ha repetido la simulación de victorias.
+
+| Comprobación | Resultado |
+|---|---|
+| Los movimientos de los 2.325 equipos, unos 8.700 Pokémon, al nivel original y 15 niveles por encima | Ninguno que solo enseñe un tutor |
+| `trainer_scaling.c`, `wild_scaling.c` y `nature_power.c`, con cinco pruebas nuevas | Pasan todas |
+| `AdventuraTrainerScaling.lua`, en las dos ROM | 125/125 en cada una |
+| `AdventuraWildScaling.lua`, en la inglesa: `owe`, `swarm`, `dexnav`, `legendary`, `surf` y `fishing` | 48/48 |
+| `Companions.lua`, en la inglesa | 927/927 hasta agotar los 560 s, con el jugador chico, y 88/88 en los tres escenarios con combates de la jugadora. Faltan los demás de ella, que no tocan los ataques |
+| `LeaderRematchRegions.lua`, `AdventuraExperience.lua`, `PrivateIslandWild.lua`, `DoubleBattleStress.lua`, `BattleNetProcedural.lua` y `RelearnerTutorPage.lua`, en la inglesa | Pasan |
+| `IcePathWild.lua`, en la inglesa | 22/23. El mismo fallo sale con la v2.5: no aparece la especie 459 en el muestreo |
+| `test/validate-host.py` | 46/46 |
+
+SHA-256 de las ROM de la v2.6, que no se suben: inglesa `f02f050b2a6a531f0cfd35f824ca7e3dd65519d5b99b808052d874b9e608d8a3` y española `f75e109a9b80fd7860cb4757bfc5efaff2926846135e216f77141850eb323659`. EWRAM 242.084 B e IWRAM 28.216 B. El formato de la partida no cambia.
 
 ## Movimientos sin daño
 
@@ -257,7 +292,7 @@ La simulación no cuenta el efecto de los movimientos sin daño, así que el jue
 - `GetTrainerClassBestMoveChance()`, en `src/battle_ai_main.c`, reúne las frecuencias. El sorteo se hace en cada turno y en los turnos al azar solo queda activo `AI_FLAG_CHECK_BAD_MOVE`.
 - `AvoidStatusMovesInARow()` y `GetStrongestAttackIndex()`, en `src/battle_ai_main.c`, evitan dos turnos seguidos sin atacar. `IsLoweringSpeedUseless()`, en `src/battle_ai_util.c`, descarta bajar la velocidad.
 - `GrowTrainerMon()` y `AddExtraTrainerMons()`, en `src/trainer_scaling.c`, hacen evolucionar y añaden Pokémon. Las especies están en `src/data/trainer_extra_mons.h`.
-- `TeachStrongestMoves()` e `ImproveWrittenMoves()`, en `src/trainer_scaling.c`, eligen los ataques. Los topes están en `sTrainerMovePowerLimits`.
+- `SetOwnMoves()`, `ReplaceForeignMoves()` e `ImproveWrittenMoves()`, en `src/trainer_scaling.c`, eligen los ataques. `GiveWildMonMoves()` hace lo mismo con los salvajes. Los topes están en `sTrainerMovePowerLimits`.
 - `IsMoveNaturalAtLevel()`, en `src/trainer_scaling.c`, compara el nivel con `src/data/move_natural_levels.h`, que genera `tools/learnset_helpers/make_move_natural_levels.py`. `GetNaturePowerMove()` la usa para Adaptación.
 - `TRAINER_ITEM_COPIES`, en `include/data.h`, multiplica los objetos al empezar el combate. Los datos de los entrenadores no se tocan.
 - `sTrainerTierRules`, en `src/trainer_scaling.c`, reúne los IV y EV de cada grupo. `GetTrainerTier()` asigna el grupo por la clase, salvo a los ayudantes, que cuentan como entrenadores normales, y a Rojo, Máximo y la revancha de Azul por su identificador. `TrainTrainerParty()` aplica los valores antes de ajustar el nivel.

@@ -1,3 +1,7 @@
+## 2.6 · Ataques propios
+
+El 30 de diciembre de 2026 Franer pide que los entrenadores y los salvajes no aprendan movimientos de tutor, cansado de que todos usen Doble Filo «independientemente de su tipo», y quiere «variedad de ataques propios del pokemon». Sustituye a la decisión del 25 de diciembre de darles los ataques más fuertes de MT y tutor. Decisiones técnicas: de las MT solo quedan las del tipo del Pokémon; Derribo y Doble Filo se reservan a los de tipo Normal, aunque otros los aprendan por nivel; los equipos escritos a mano conservan todo menos eso; el Frente Batalla y Battle Net no cambian. [Informe](DIFICULTAD.md#ataques-propios-en-la-26)
+
 ## 2.6 · Movimientos de tutor
 
 El 30 de diciembre de 2026 Franer pide: «amplía los movimientos tutor a todos aquellos que no se consigan con mt, desbloqueables según aprendizaje medio de nivel». Decisiones técnicas: se amplía la página de tutor del menú de recordar movimientos y no los tutores del mapa; cada Pokémon solo recibe los que él o sus preevoluciones pueden aprender; el nivel vale también para los que ya estaban; los que nadie aprende por nivel toman el de su equivalente. [Informe](TUTORES.md)

@@ -23,7 +23,17 @@
 #define SECOND_SPECIAL_EVOLUTION_LEVEL 36
 #define NATURAL_MOVE_MARGIN            10  // Levels below its natural average from which a move is out of place
 #define OUTGROWN_MOVES_LEVELS          10  // Levels above the original from which written moves are replaced
-#define TRAINER_STRONG_MOVES           3   // Attacks of different types; the other slot may keep a status move
+#define TRAINER_ATTACKS                3   // Attacks of different types; the other slot may hold a status move
+#define WILD_MIN_ATTACKS               2
+#define MAX_OWN_MOVES                  96  // The longest list is far shorter
+#define FEWEST_USEFUL_ATTACKS          2   // From here on, a status move is better than an attack that hardly does damage
+#define LATEST_STATUS_MOVES            4   // Status moves are drawn from the last ones learned
+
+// Share of the best score, in percent, from which an attack may be drawn. Lower ones vary more.
+#define WILD_ATTACK_SHARE              50
+#define TRAINER_ATTACK_SHARE           60
+#define LEADER_ATTACK_SHARE            80
+#define USEFUL_ATTACK_SHARE            30  // Of its first attack
 
 // The authored level of a team's strongest member places it between the start and the end of its tier.
 struct TrainerTierRule
@@ -34,7 +44,7 @@ struct TrainerTierRule
     struct TrainerTraining last;
 };
 
-// The strongest attacks each level allows: TMs and tutors for everyone, and any attack for Leaders and stronger bosses.
+// The strongest attacks each level allows: TMs and egg moves for everyone, and any attack for Leaders and stronger bosses.
 static const struct TrainerMovePowerLimit { u8 lastLevel; u8 taught; u8 leader; } sTrainerMovePowerLimits[] =
 {
     {15, 0, 60},
@@ -276,6 +286,32 @@ static bool32 IsTeachableByTrainers(enum Move move)
         return TRUE;
     }
 #undef CASE_MOVE
+}
+
+// The TMs and HMs that trainers may use, which leave out the same ones as above.
+static bool32 IsTrainerMachineMove(enum Move move)
+{
+#define CASE_MOVE(_move) case CAT(MOVE_, _move):
+    switch (move)
+    {
+    case MOVE_DARK_PULSE:
+    FOREACH_SINNOH_TM(CASE_MOVE)
+        return FALSE;
+    default:
+        return GetTMHMItemIdFromMoveId(move) != ITEM_NONE;
+    }
+#undef CASE_MOVE
+}
+
+static bool32 IsOwnType(enum Species species, enum Type type)
+{
+    return type == gSpeciesInfo[species].types[0] || type == gSpeciesInfo[species].types[1];
+}
+
+// Take Down and Double-Edge, which most species can learn, on a Pokémon that is not Normal.
+static bool32 IsForeignRecoilMove(enum Species species, enum Move move)
+{
+    return GetMoveType(move) == TYPE_NORMAL && GetMoveEffect(move) == EFFECT_RECOIL && !IsOwnType(species, TYPE_NORMAL);
 }
 
 static bool32 NeedsTrainerMoveReplacement(enum Species species, enum Move move, u32 level)
@@ -647,7 +683,7 @@ static u32 GetTrainerMoveScore(enum Species species, enum Move move)
         power *= gSpeciesInfo[species].baseAttack;
     else
         power *= gSpeciesInfo[species].baseSpAttack;
-    if (type == gSpeciesInfo[species].types[0] || type == gSpeciesInfo[species].types[1])
+    if (IsOwnType(species, type))
         power += power / 2;
     return power;
 }
@@ -661,108 +697,324 @@ static const struct TrainerMovePowerLimit *GetTrainerMovePowerLimit(u32 level)
     return &sTrainerMovePowerLimits[i];
 }
 
-struct TrainerMoveSearch
+// The moves that a species learns by itself, at a level.
+struct OwnMoves
 {
-    enum Species species;
-    u32 excludedTypes; // One bit for each type
-    u32 minPower;      // Not included
-    enum Move best;
-    u32 bestScore;
+    enum Move moves[MAX_OWN_MOVES];
+    u32 count;
 };
 
-static void ConsiderTrainerMove(struct TrainerMoveSearch *search, enum Move move, u32 maxPower)
+static void AddOwnMove(struct OwnMoves *own, enum Move move, u32 maxPower)
 {
-    if (GetMovePower(move) > maxPower || GetTrainerMovePower(move) <= search->minPower || search->excludedTypes & (1u << GetMoveType(move)))
+    if (move == MOVE_NONE || move >= MOVES_COUNT || GetMovePower(move) > maxPower || own->count == MAX_OWN_MOVES)
         return;
-
-    u32 score = GetTrainerMoveScore(search->species, move);
-    if (score > search->bestScore)
+    for (u32 i = 0; i < own->count; i++)
     {
-        search->best = move;
-        search->bestScore = score;
+        if (own->moves[i] == move)
+            return;
+    }
+    own->moves[own->count++] = move;
+}
+
+// In the order they are learned, from the first stage of its line to the last.
+static void AddOwnLevelMoves(struct OwnMoves *own, enum Species species, u32 level, u32 maxPower)
+{
+    enum Species previous = GetSpeciesPreEvolution(species);
+    const struct LevelUpMove *learnset = GetSpeciesLevelUpLearnset(species);
+
+    if (previous != SPECIES_NONE)
+        AddOwnLevelMoves(own, previous, level, maxPower);
+    for (u32 i = 0; learnset[i].move != LEVEL_UP_MOVE_END; i++)
+    {
+        if (learnset[i].level <= level && (learnset[i].level > 1 || IsMoveNaturalAtLevel(learnset[i].move, level)))
+            AddOwnMove(own, learnset[i].move, maxPower);
     }
 }
 
-// Its best attack from the levels it has been through and from the TMs and tutors its species can use.
-static void FindBestTrainerMove(struct TrainerMoveSearch *search, u32 level, bool32 isLeader)
+// Trainers also use egg moves and the TMs of the Pokémon's own types, but never tutor moves.
+static void AddOwnTrainedMoves(struct OwnMoves *own, enum Species species, u32 level, u32 maxPower)
 {
-    const struct TrainerMovePowerLimit *limit = GetTrainerMovePowerLimit(level);
-    u32 maxPower = isLeader ? limit->leader : UINT8_MAX;
-
-    for (enum Species form = search->species; form != SPECIES_NONE; form = GetSpeciesPreEvolution(form))
+    maxPower = min(maxPower, GetTrainerMovePowerLimit(level)->taught);
+    for (enum Species form = species; form != SPECIES_NONE; form = GetSpeciesPreEvolution(form))
     {
-        const struct LevelUpMove *learnset = GetSpeciesLevelUpLearnset(form);
+        const u16 *eggMoves = GetSpeciesEggMoves(form);
 
-        for (u32 i = 0; learnset[i].move != LEVEL_UP_MOVE_END; i++)
+        for (u32 i = 0; eggMoves[i] != MOVE_UNAVAILABLE; i++)
         {
-            if (learnset[i].level <= level && (learnset[i].level > 1 || IsMoveNaturalAtLevel(learnset[i].move, level)))
-                ConsiderTrainerMove(search, learnset[i].move, maxPower);
+            if (GetMovePower(eggMoves[i]) != 0 && IsMoveNaturalAtLevel(eggMoves[i], level))
+                AddOwnMove(own, eggMoves[i], maxPower);
         }
     }
 
-    const u16 *teachable = GetSpeciesTeachableLearnset(search->species);
+    const u16 *teachable = GetSpeciesTeachableLearnset(species);
     for (u32 i = 0; teachable[i] != MOVE_UNAVAILABLE; i++)
     {
-        if (IsTeachableByTrainers(teachable[i]) && IsMoveNaturalAtLevel(teachable[i], level))
-            ConsiderTrainerMove(search, teachable[i], min(maxPower, limit->taught));
+        enum Move move = teachable[i];
+
+        if (GetMovePower(move) != 0 && IsOwnType(species, GetMoveType(move)) && IsTrainerMachineMove(move) && IsMoveNaturalAtLevel(move, level))
+            AddOwnMove(own, move, maxPower);
     }
 }
 
-// Its strongest attacks of different types, in place of its least useful moves.
-static void TeachStrongestMoves(struct Pokemon *mon, enum Species species, u32 level, bool32 isLeader)
+// Leaves them only to those that know no other attack.
+static void RemoveForeignRecoilMoves(struct OwnMoves *own, enum Species species)
 {
-    enum Move taught[TRAINER_STRONG_MOVES] = {MOVE_NONE};
-    struct TrainerMoveSearch search = {.species = species};
+    bool32 hasOther = FALSE;
+    u32 kept = 0;
 
-    for (u32 i = 0; i < TRAINER_STRONG_MOVES; i++)
+    for (u32 i = 0; i < own->count; i++)
+        hasOther |= GetTrainerMoveScore(species, own->moves[i]) != 0 && !IsForeignRecoilMove(species, own->moves[i]);
+    if (!hasOther)
+        return;
+    for (u32 i = 0; i < own->count; i++)
     {
-        search.best = MOVE_NONE;
-        search.bestScore = 0;
-        FindBestTrainerMove(&search, level, isLeader);
-        if (search.best == MOVE_NONE)
-            break;
-        taught[i] = search.best;
-        search.excludedTypes |= 1u << GetMoveType(search.best);
+        if (!IsForeignRecoilMove(species, own->moves[i]))
+            own->moves[kept++] = own->moves[i];
+    }
+    own->count = kept;
+}
 
-        u32 slot, worstSlot = 0, worstScore = UINT32_MAX;
-        for (slot = 0; slot < MAX_MON_MOVES; slot++)
+static void GetOwnTrainerMoves(struct OwnMoves *own, enum Species species, u32 level, bool32 isLeader)
+{
+    u32 maxPower = isLeader ? GetTrainerMovePowerLimit(level)->leader : UINT8_MAX;
+
+    own->count = 0;
+    AddOwnLevelMoves(own, species, level, maxPower);
+    AddOwnTrainedMoves(own, species, level, maxPower);
+    RemoveForeignRecoilMoves(own, species);
+}
+
+static u32 GetTypeMask(enum Species species)
+{
+    return (1u << gSpeciesInfo[species].types[0]) | (1u << gSpeciesInfo[species].types[1]);
+}
+
+// One of its best attacks among some types. The better it is, the more likely.
+static enum Move DrawOwnAttack(const struct OwnMoves *own, enum Species species, u32 types, u32 share)
+{
+    u32 best = 0, total = 0;
+
+    for (u32 pass = 0; pass < 2; pass++)
+    {
+        u32 roll = 0;
+
+        if (pass == 1)
         {
-            enum Move known = GetMonData(mon, MON_DATA_MOVE1 + slot);
-            u32 score = GetTrainerMoveScore(species, known);
-            bool32 isTaught = FALSE;
-
-            if (known == search.best || known == MOVE_NONE)
-                break;
-            for (u32 k = 0; k < i; k++)
-                isTaught |= known == taught[k];
-            if (!isTaught && score < worstScore)
+            if (total == 0)
+                return MOVE_NONE;
+            roll = RandomUniformDefault(RNG_NONE, 0, total - 1);
+        }
+        else
+        {
+            for (u32 i = 0; i < own->count; i++)
             {
-                worstSlot = slot;
-                worstScore = score;
+                if (types & (1u << GetMoveType(own->moves[i])))
+                    best = max(best, GetTrainerMoveScore(species, own->moves[i]));
             }
         }
-        SetMonMoveSlot(mon, search.best, slot < MAX_MON_MOVES ? slot : worstSlot);
+        for (u32 i = 0; i < own->count; i++)
+        {
+            u32 score = GetTrainerMoveScore(species, own->moves[i]);
+
+            if (score == 0 || !(types & (1u << GetMoveType(own->moves[i]))) || score * 100 < best * share)
+                continue;
+            u32 weight = score / 128 + 1; // Keeps the total of a whole list within 16 bits
+            if (pass == 0)
+                total += weight;
+            else if (roll < weight)
+                return own->moves[i];
+            else
+                roll -= weight;
+        }
+    }
+    return MOVE_NONE;
+}
+
+// First of its own types and then of others. A Normal attack is the last resort of a Pokémon of another type.
+static u32 DrawOwnAttacks(enum Move *moves, u32 count, const struct OwnMoves *own, enum Species species, u32 share)
+{
+    u32 ownTypes = GetTypeMask(species);
+    u32 lastResort = (1u << TYPE_NORMAL) & ~ownTypes;
+    u32 used = 0, found = 0;
+
+    while (found < count)
+    {
+        enum Move move = found == 0 ? DrawOwnAttack(own, species, ownTypes, share) : MOVE_NONE;
+
+        if (move == MOVE_NONE)
+            move = DrawOwnAttack(own, species, ~(used | lastResort), share);
+        if (found >= FEWEST_USEFUL_ATTACKS
+         && GetTrainerMoveScore(species, move) * 100 < GetTrainerMoveScore(species, moves[0]) * USEFUL_ATTACK_SHARE)
+            break;
+        if (move == MOVE_NONE)
+            move = DrawOwnAttack(own, species, lastResort & ~used, share);
+        if (move == MOVE_NONE)
+            break;
+        used |= 1u << GetMoveType(move);
+        moves[found++] = move;
+    }
+    return found;
+}
+
+static bool32 HasMove(const enum Move *moves, u32 count, enum Move move)
+{
+    for (u32 i = 0; i < count; i++)
+    {
+        if (moves[i] == move)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+// One of the latest moves that do no damage. Wild Pokémon also draw the attacks that Trainers avoid.
+static enum Move DrawOwnOtherMove(const struct OwnMoves *own, enum Species species, const enum Move *moves, u32 count, bool32 isWild)
+{
+    enum Move latest[LATEST_STATUS_MOVES];
+    u32 found = 0;
+
+    for (u32 i = own->count; i != 0 && found < ARRAY_COUNT(latest); i--)
+    {
+        enum Move move = own->moves[i - 1];
+
+        if (GetMoveEffect(move) == EFFECT_DO_NOTHING || HasMove(moves, count, move))
+            continue;
+        if (GetMoveCategory(move) == DAMAGE_CATEGORY_STATUS || (isWild && GetTrainerMoveScore(species, move) == 0))
+            latest[found++] = move;
+    }
+    return found == 0 ? MOVE_NONE : latest[RandomUniformDefault(RNG_NONE, 0, found - 1)];
+}
+
+// Attacks first, then other moves, and at the end the latest ones by level that the Pokémon already knows.
+static void SetOwnMoves(struct Pokemon *mon, const struct OwnMoves *own, enum Species species, u32 attacks, u32 share, bool32 isWild)
+{
+    enum Move moves[MAX_MON_MOVES] = {MOVE_NONE};
+    u32 count = DrawOwnAttacks(moves, attacks, own, species, share);
+
+    if (count == 0)
+        return;
+    while (count < MAX_MON_MOVES)
+    {
+        enum Move move = DrawOwnOtherMove(own, species, moves, count, isWild);
+
+        if (move == MOVE_NONE)
+            break;
+        moves[count++] = move;
+    }
+    for (u32 slot = MAX_MON_MOVES; slot != 0 && count < MAX_MON_MOVES; slot--)
+    {
+        enum Move known = GetMonData(mon, MON_DATA_MOVE1 + slot - 1);
+
+        if (known != MOVE_NONE && !HasMove(moves, count, known) && !IsForeignRecoilMove(species, known))
+            moves[count++] = known;
+    }
+    for (u32 slot = 0; slot < MAX_MON_MOVES; slot++)
+        SetMonMoveSlot(mon, moves[slot], slot);
+}
+
+// A wild Pokémon knows some of the moves that its line learns by level, instead of always the last four.
+void GiveWildMonMoves(struct Pokemon *mon)
+{
+    enum Species species = GetMonData(mon, MON_DATA_SPECIES);
+    struct OwnMoves own = {.count = 0};
+
+    GiveMonInitialMoveset(mon);
+    AddOwnLevelMoves(&own, species, mon->level, UINT8_MAX);
+
+    bool32 isRedrawn = own.count > MAX_MON_MOVES;
+    for (u32 slot = 0; slot < MAX_MON_MOVES; slot++)
+        isRedrawn |= IsForeignRecoilMove(species, GetMonData(mon, MON_DATA_MOVE1 + slot));
+    RemoveForeignRecoilMoves(&own, species);
+    if (isRedrawn)
+        SetOwnMoves(mon, &own, species, RandomUniformDefault(RNG_NONE, WILD_MIN_ATTACKS, TRAINER_ATTACKS), WILD_ATTACK_SHARE, TRUE);
+}
+
+// Whether only a tutor could have taught it at this level.
+static bool32 IsTutorOnlyMove(enum Species species, enum Move move, u32 level)
+{
+    if (!CanLearnTeachableMove(species, move) || GetTMHMItemIdFromMoveId(move) != ITEM_NONE)
+        return FALSE;
+    for (enum Species form = species; form != SPECIES_NONE; form = GetSpeciesPreEvolution(form))
+    {
+        const u16 *eggMoves = GetSpeciesEggMoves(form);
+        const struct LevelUpMove *learnset = GetSpeciesLevelUpLearnset(form);
+
+        for (u32 i = 0; eggMoves[i] != MOVE_UNAVAILABLE; i++)
+        {
+            if (eggMoves[i] == move)
+                return FALSE;
+        }
+        for (u32 i = 0; learnset[i].move != LEVEL_UP_MOVE_END; i++)
+        {
+            if (learnset[i].move == move && learnset[i].level <= level)
+                return FALSE;
+        }
+    }
+    return TRUE;
+}
+
+// Gives up the tutor moves and foreign recoil attacks of a written set for attacks of its own, of types that the set lacks if possible.
+static void ReplaceForeignMoves(struct Pokemon *mon, enum Species species, u32 level, const struct OwnMoves *own, u32 share)
+{
+    enum Move moves[MAX_MON_MOVES];
+    u32 replace = 0, used = 0;
+
+    for (u32 slot = 0; slot < MAX_MON_MOVES; slot++)
+    {
+        moves[slot] = GetMonData(mon, MON_DATA_MOVE1 + slot);
+        if (moves[slot] == MOVE_NONE)
+            continue;
+        if (IsTutorOnlyMove(species, moves[slot], level) || IsForeignRecoilMove(species, moves[slot]))
+            replace |= 1u << slot;
+        else if (GetTrainerMoveScore(species, moves[slot]) != 0)
+            used |= 1u << GetMoveType(moves[slot]);
+    }
+    for (u32 slot = 0; slot < MAX_MON_MOVES; slot++)
+    {
+        if (!(replace & (1u << slot)))
+            continue;
+
+        u32 type = 1u << GetMoveType(moves[slot]);
+        u32 normal = IsOwnType(species, TYPE_NORMAL) ? 0 : 1u << TYPE_NORMAL;
+        enum Move move = DrawOwnAttack(own, species, type & ~used & ~normal, share);
+
+        if (move == MOVE_NONE)
+            move = DrawOwnAttack(own, species, ~used & ~normal, share);
+        if (move == MOVE_NONE)
+            move = DrawOwnOtherMove(own, species, moves, MAX_MON_MOVES, FALSE);
+        if (move == MOVE_NONE)
+            move = DrawOwnAttack(own, species, ~used, share);
+        if (move == MOVE_NONE)
+            continue;
+        used |= 1u << GetMoveType(move);
+        moves[slot] = move;
+        SetMonMoveSlot(mon, move, slot);
     }
 }
 
 // Trades each written attack for a stronger one of its type, so the team keeps the plan it was written with.
-static void ImproveWrittenMoves(struct Pokemon *mon, enum Species species, u32 level, bool32 isLeader)
+static void ImproveWrittenMoves(struct Pokemon *mon, enum Species species, const struct OwnMoves *own)
 {
     for (u32 slot = 0; slot < MAX_MON_MOVES; slot++)
     {
         enum Move known = GetMonData(mon, MON_DATA_MOVE1 + slot);
-        struct TrainerMoveSearch search = {
-            .species = species,
-            .excludedTypes = ~(1u << GetMoveType(known)),
-            .minPower = GetTrainerMovePower(known),
-            .bestScore = GetTrainerMoveScore(species, known),
-        };
+        enum Move best = MOVE_NONE;
+        u32 bestScore = GetTrainerMoveScore(species, known);
 
-        if (search.bestScore == 0 || GetMovePriority(known) > 0)
+        if (bestScore == 0 || GetMovePriority(known) > 0)
             continue;
-        FindBestTrainerMove(&search, level, isLeader);
-        if (search.best != MOVE_NONE && !MonKnowsMove(mon, search.best))
-            SetMonMoveSlot(mon, search.best, slot);
+        for (u32 i = 0; i < own->count; i++)
+        {
+            enum Move move = own->moves[i];
+            u32 score = GetTrainerMoveScore(species, move);
+
+            if (GetMoveType(move) == GetMoveType(known) && GetTrainerMovePower(move) > GetTrainerMovePower(known) && score > bestScore)
+            {
+                best = move;
+                bestScore = score;
+            }
+        }
+        if (best != MOVE_NONE && !MonKnowsMove(mon, best))
+            SetMonMoveSlot(mon, best, slot);
     }
 }
 
@@ -817,14 +1069,20 @@ void GrowTrainerMon(struct Pokemon *mon, u32 authoredLevel, bool32 hasInitialMov
         if (mon->hp != 0)
             SetMonData(mon, MON_DATA_HP, &mon->maxHP);
     }
+
+    struct OwnMoves own;
+    u32 share = isLeader ? LEADER_ATTACK_SHARE : TRAINER_ATTACK_SHARE;
+
+    GetOwnTrainerMoves(&own, grown, level, isLeader);
     if (hasInitialMoveset || level >= authoredLevel + OUTGROWN_MOVES_LEVELS)
     {
         GiveTrainerMonLevelMoves(mon, grown, level);
-        TeachStrongestMoves(mon, grown, level, isLeader);
+        SetOwnMoves(mon, &own, grown, TRAINER_ATTACKS, share, FALSE);
     }
     else
     {
-        ImproveWrittenMoves(mon, grown, level, isLeader);
+        ReplaceForeignMoves(mon, grown, level, &own, share);
+        ImproveWrittenMoves(mon, grown, &own);
     }
 }
 

@@ -20,6 +20,7 @@
 #include "roamer.h"
 #include "safari_zone.h"
 #include "script.h"
+#include "trainer_scaling.h"
 #include "tv.h"
 #include "wild_encounter.h"
 #include "wild_scaling.h"
@@ -669,7 +670,7 @@ void CreateWildMon(enum Species species, u8 level)
     ZeroEnemyPartyMons();
     u32 personality = GetMonPersonality(species, GetSynchronizedGender(WILDMON_ORIGIN, species), PickWildMonNature(species), RANDOM_UNOWN_LETTER);
     CreateMonWithIVs(&gParties[B_TRAINER_OPPONENT_A][0], species, level, personality, OTID_STRUCT_PLAYER_ID, USE_RANDOM_IVS);
-    GiveMonInitialMoveset(&gParties[B_TRAINER_OPPONENT_A][0]);
+    GiveWildMonMoves(&gParties[B_TRAINER_OPPONENT_A][0]);
 }
 
 #ifdef BUGFIX

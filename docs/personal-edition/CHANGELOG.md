@@ -1,3 +1,7 @@
+## 2.6 · Ataques propios para rivales y salvajes
+
+Los Pokémon de los entrenadores ya no llevan movimientos de tutor. Del nivel 50 en adelante, el 53 % llevaba Doble Filo; ahora, el 3 %, y solo si son de tipo Normal. Eligen entre lo que su línea aprende por nivel, sus movimientos huevo y las MT de su propio tipo, y cambian de un combate a otro. Los salvajes, que llevaban siempre los cuatro últimos de su nivel, combinan ahora todos los que su línea ha aprendido. [Informe](DIFICULTAD.md#ataques-propios-en-la-26)
+
 ## 2.6 · Más movimientos de tutor
 
 La página de tutor del menú de recordar movimientos pasa de 34 a 373: todos los de las cuatro primeras generaciones que no enseña ninguna MT ni MO y que el Pokémon o sus preevoluciones pueden aprender. Cada uno se desbloquea al nivel medio al que se aprende por nivel, también los que ya estaban. Los tutores del mapa no cambian y los rivales no usan los nuevos. [Informe](TUTORES.md)

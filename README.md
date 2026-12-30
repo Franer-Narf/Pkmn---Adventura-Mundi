@@ -2,7 +2,7 @@
 
 ROM hack de Pokémon Esmeralda para Game Boy Advance, basado en [Pokémon World](https://github.com/evilchinesefood/PKMN-World) y [pokeemerald-expansion](https://github.com/rh-hideout/pokeemerald-expansion). Reúne **Kanto**, **Johto**, **Hoenn** y **Sinnoh** en un solo juego, con 32 gimnasios, cuatro Ligas y 479 Pokémon. Se compila en español y en inglés.
 
-**Versión actual:** v2.5, del 30 de diciembre de 2026. [Novedades](docs/personal-edition/CHANGELOG.md)
+**Versión actual:** v2.6, del 30 de diciembre de 2026. [Novedades](docs/personal-edition/CHANGELOG.md)
 
 | Para | Ir a |
 |---|---|

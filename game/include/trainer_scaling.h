@@ -47,6 +47,7 @@ struct TrainerTraining GetTrainerTierTraining(enum TrainerTier tier, u32 aceLeve
 void TrainTrainerParty(struct Pokemon *party, enum TrainerTier tier);
 enum Species GetGrownSpecies(enum Species species, u32 level, u32 personality);
 u32 AddExtraTrainerMons(struct Pokemon *party, u16 trainerId);
+void GiveWildMonMoves(struct Pokemon *mon);
 void GrowTrainerMon(struct Pokemon *mon, u32 authoredLevel, bool32 hasInitialMoveset, bool32 isLeader);
 void ScaleOpponentParty(struct Pokemon *party, u16 trainerId);
 void ScalePartnerParty(struct Pokemon *party, u16 trainerId);

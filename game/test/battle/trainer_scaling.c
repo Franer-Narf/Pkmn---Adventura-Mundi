@@ -451,7 +451,7 @@ TEST("Trainer growth teaches the moves of the new level and keeps written ones f
     u32 damaging = 0;
     for (u32 slot = 0; slot < MAX_MON_MOVES; slot++)
         damaging += GetMovePower(GetMonData(mon, MON_DATA_MOVE1 + slot)) >= 60;
-    EXPECT_GE(damaging, 3);
+    EXPECT_GE(damaging, 2);
 
     // It doesn't evolve at the original level or below it.
     CreateMon(mon, SPECIES_POOCHYENA, 40, 0, OTID_STRUCT_PRESET(0));
@@ -562,6 +562,7 @@ TEST("Trainer battles add zero to four extra Pokemon 10%, 15%, 35%, 30% and 10% 
     static const u16 expected[MAX_TRAINER_EXTRA_MONS + 1] = {150, 225, 525, 450, 150};
     u32 counts[MAX_TRAINER_EXTRA_MONS + 1] = {0};
 
+    gBattleTypeFlags = BATTLE_TYPE_TRAINER; // A battle test before this one may leave others
     SeedRng(0x444);
     for (u32 sample = 0; sample < 1500; sample++)
     {
@@ -577,25 +578,182 @@ TEST("Trainer battles add zero to four extra Pokemon 10%, 15%, 35%, 30% and 10% 
     ZeroPartyMons(party);
 }
 
-TEST("Trainer Pokemon learn TM and tutor attacks within the power limit of their level")
+static bool32 LearnsByLevel(enum Species species, enum Move move, u32 level)
+{
+    for (enum Species form = species; form != SPECIES_NONE; form = GetSpeciesPreEvolution(form))
+    {
+        const struct LevelUpMove *learnset = GetSpeciesLevelUpLearnset(form);
+
+        for (u32 i = 0; learnset[i].move != LEVEL_UP_MOVE_END; i++)
+        {
+            if (learnset[i].move == move && learnset[i].level <= level)
+                return TRUE;
+        }
+    }
+    return FALSE;
+}
+
+static bool32 LearnsAsEgg(enum Species species, enum Move move)
+{
+    for (enum Species form = species; form != SPECIES_NONE; form = GetSpeciesPreEvolution(form))
+    {
+        const u16 *eggMoves = GetSpeciesEggMoves(form);
+
+        for (u32 i = 0; eggMoves[i] != MOVE_UNAVAILABLE; i++)
+        {
+            if (eggMoves[i] == move)
+                return TRUE;
+        }
+    }
+    return FALSE;
+}
+
+static bool32 IsTypeOf(enum Species species, enum Type type)
+{
+    return gSpeciesInfo[species].types[0] == type || gSpeciesInfo[species].types[1] == type;
+}
+
+static const enum Species sOwnMoveSpecies[] = {
+    SPECIES_GOLBAT, SPECIES_CROBAT, SPECIES_SHARPEDO, SPECIES_MIGHTYENA, SPECIES_TENTACRUEL, SPECIES_AZUMARILL,
+    SPECIES_GOLEM, SPECIES_ALAKAZAM, SPECIES_MACHAMP, SPECIES_VILEPLUME, SPECIES_GYARADOS, SPECIES_ARCANINE,
+    SPECIES_RATICATE, SPECIES_SNORLAX, SPECIES_LUNATONE, SPECIES_SABLEYE, SPECIES_SHELGON, SPECIES_RALTS,
+};
+
+TEST("Trainer Pokemon only use moves of their own, or the TMs of their types, and never those of a tutor")
 {
     struct Pokemon *mon = &gParties[B_TRAINER_OPPONENT_A][0];
-    // Ralts gains Shock Wave from level 16 and Thunderbolt from level 36.
-    static const struct { u8 level; enum Move known; enum Move unknown; } cases[] = {
-        {15, MOVE_CONFUSION, MOVE_SHOCK_WAVE},
-        {16, MOVE_SHOCK_WAVE, MOVE_THUNDERBOLT},
-        {25, MOVE_SHOCK_WAVE, MOVE_THUNDERBOLT},
-        {45, MOVE_THUNDERBOLT, MOVE_SHOCK_WAVE},
-    };
+    bool32 isLeader = FALSE;
+    u32 level = 0;
+
+    for (u32 i = 20; i <= MAX_LEVEL; i += 16)
+    {
+        PARAMETRIZE { level = i; isLeader = FALSE; }
+        PARAMETRIZE { level = i; isLeader = TRUE; }
+    }
 
     ZeroPartyMons(gParties[B_TRAINER_OPPONENT_A]);
-    for (u32 i = 0; i < ARRAY_COUNT(cases); i++)
+    for (u32 i = 0; i < ARRAY_COUNT(sOwnMoveSpecies); i++)
     {
-        CreateMon(mon, SPECIES_RALTS, cases[i].level, 0, OTID_STRUCT_PRESET(0));
+        enum Species species = sOwnMoveSpecies[i];
+
+        CreateMon(mon, species, level, 0, OTID_STRUCT_PRESET(0));
+        GiveMonInitialMoveset(mon);
+        GrowTrainerMon(mon, MAX_LEVEL, TRUE, isLeader);
+        for (u32 slot = 0; slot < MAX_MON_MOVES; slot++)
+        {
+            enum Move move = GetMonData(mon, MON_DATA_MOVE1 + slot);
+
+            if (move == MOVE_NONE)
+                continue;
+            EXPECT(LearnsByLevel(species, move, level) || LearnsAsEgg(species, move)
+                || (GetTMHMItemIdFromMoveId(move) != ITEM_NONE && IsTypeOf(species, GetMoveType(move))));
+            EXPECT(IsTypeOf(species, TYPE_NORMAL) || (move != MOVE_DOUBLE_EDGE && move != MOVE_TAKE_DOWN));
+        }
+    }
+    ZeroPartyMons(gParties[B_TRAINER_OPPONENT_A]);
+}
+
+TEST("Trainer Pokemon use the TMs of their own types within the power limit of their level")
+{
+    struct Pokemon *mon = &gParties[B_TRAINER_OPPONENT_A][0];
+    bool32 known[MAX_LEVEL + 1] = {FALSE};
+
+    ZeroPartyMons(gParties[B_TRAINER_OPPONENT_A]);
+    for (u32 i = 0; i < 200; i++)
+    {
+        u32 level = 34 + i % 6;
+
+        // Its line learns no Electric attack over 80 power by level until later.
+        CreateMon(mon, SPECIES_PIKACHU, level, 0, OTID_STRUCT_PRESET(0));
         GiveMonInitialMoveset(mon);
         GrowTrainerMon(mon, MAX_LEVEL, TRUE, FALSE);
-        EXPECT(MonKnowsMove(mon, cases[i].known));
-        EXPECT(!MonKnowsMove(mon, cases[i].unknown));
+        for (u32 slot = 0; slot < MAX_MON_MOVES; slot++)
+        {
+            enum Move move = GetMonData(mon, MON_DATA_MOVE1 + slot);
+
+            if (move != MOVE_NONE && !LearnsByLevel(SPECIES_PIKACHU, move, level) && !LearnsAsEgg(SPECIES_PIKACHU, move))
+            {
+                known[level] = TRUE;
+                EXPECT_LE(GetMovePower(move), level <= 35 ? 80 : 100);
+            }
+        }
+    }
+    EXPECT(known[36] || known[37] || known[38] || known[39]);
+    ZeroPartyMons(gParties[B_TRAINER_OPPONENT_A]);
+}
+
+TEST("The attacks of a trainer Pokemon change from battle to battle")
+{
+    struct Pokemon *mon = &gParties[B_TRAINER_OPPONENT_A][0];
+    enum Move seen[16];
+    u32 count = 0;
+
+    ZeroPartyMons(gParties[B_TRAINER_OPPONENT_A]);
+    for (u32 i = 0; i < 40; i++)
+    {
+        CreateMon(mon, SPECIES_SHARPEDO, 50, 0, OTID_STRUCT_PRESET(0));
+        GiveMonInitialMoveset(mon);
+        GrowTrainerMon(mon, MAX_LEVEL, TRUE, FALSE);
+        for (u32 slot = 0; slot < MAX_MON_MOVES; slot++)
+        {
+            enum Move move = GetMonData(mon, MON_DATA_MOVE1 + slot);
+            u32 k = 0;
+
+            while (k < count && seen[k] != move)
+                k++;
+            if (k == count && count < ARRAY_COUNT(seen))
+                seen[count++] = move;
+        }
+    }
+    EXPECT_GE(count, 7);
+    ZeroPartyMons(gParties[B_TRAINER_OPPONENT_A]);
+}
+
+TEST("Written tutor moves give way to attacks of the Pokemon's own")
+{
+    struct Pokemon *mon = &gParties[B_TRAINER_OPPONENT_A][0];
+    static const enum Move written[MAX_MON_MOVES] = {MOVE_CRUNCH, MOVE_FIRE_FANG, MOVE_DOUBLE_EDGE, MOVE_SWAGGER};
+
+    ZeroPartyMons(gParties[B_TRAINER_OPPONENT_A]);
+    CreateMon(mon, SPECIES_MIGHTYENA, 46, 0, OTID_STRUCT_PRESET(0));
+    for (u32 slot = 0; slot < MAX_MON_MOVES; slot++)
+        SetMonMoveSlot(mon, written[slot], slot);
+    GrowTrainerMon(mon, 46, FALSE, TRUE);
+    EXPECT_EQ(GetMonData(mon, MON_DATA_MOVE1), MOVE_CRUNCH);
+    EXPECT_EQ(GetMonData(mon, MON_DATA_MOVE2), MOVE_FIRE_FANG);
+    EXPECT_NE(GetMonData(mon, MON_DATA_MOVE3), MOVE_DOUBLE_EDGE);
+    EXPECT_NE(GetMonData(mon, MON_DATA_MOVE3), MOVE_NONE);
+    EXPECT_EQ(GetMonData(mon, MON_DATA_MOVE4), MOVE_SWAGGER);
+    ZeroPartyMons(gParties[B_TRAINER_OPPONENT_A]);
+}
+
+TEST("Wild Pokemon draw their moves from all the ones their line learns by level")
+{
+    struct Pokemon *mon = &gParties[B_TRAINER_OPPONENT_A][0];
+    u32 level = 0;
+
+    for (u32 i = 4; i <= MAX_LEVEL; i += 12)
+        PARAMETRIZE { level = i; }
+
+    ZeroPartyMons(gParties[B_TRAINER_OPPONENT_A]);
+    for (u32 i = 0; i < ARRAY_COUNT(sOwnMoveSpecies); i++)
+    {
+        enum Species species = sOwnMoveSpecies[i];
+
+        CreateMon(mon, species, level, 0, OTID_STRUCT_PRESET(0));
+        GiveWildMonMoves(mon);
+        EXPECT_NE(GetMonData(mon, MON_DATA_MOVE1), MOVE_NONE);
+        for (u32 slot = 0; slot < MAX_MON_MOVES; slot++)
+        {
+            enum Move move = GetMonData(mon, MON_DATA_MOVE1 + slot);
+
+            if (move == MOVE_NONE)
+                continue;
+            EXPECT(LearnsByLevel(species, move, level));
+            EXPECT(IsTypeOf(species, TYPE_NORMAL) || (move != MOVE_DOUBLE_EDGE && move != MOVE_TAKE_DOWN));
+            for (u32 k = 0; k < slot; k++)
+                EXPECT_NE(GetMonData(mon, MON_DATA_MOVE1 + k), move);
+        }
     }
     ZeroPartyMons(gParties[B_TRAINER_OPPONENT_A]);
 }
@@ -628,7 +786,7 @@ TEST("Leaders have a lower power limit than ordinary Trainers for the attacks of
 {
     struct Pokemon *mon = &gParties[B_TRAINER_OPPONENT_A][0];
     static const struct { enum Species species; u8 level; u8 most; } cases[] = {
-        {SPECIES_HERACROSS, 20, 60}, {SPECIES_STANTLER, 28, 70}, {SPECIES_URSARING, 34, 70}, {SPECIES_GARDEVOIR, 44, 90},
+        {SPECIES_STANTLER, 28, 70}, {SPECIES_URSARING, 34, 70}, {SPECIES_SNORLAX, 44, 90},
     };
 
     ZeroPartyMons(gParties[B_TRAINER_OPPONENT_A]);
