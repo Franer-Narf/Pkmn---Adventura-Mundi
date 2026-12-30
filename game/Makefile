@@ -722,6 +722,9 @@ $(OBJ_DIR)/sym_ewram.ld: sym_ewram.txt
 
 TEACHABLE_DEPS := $(ALL_LEARNABLES_JSON) $(INCLUDE_DIRS)/constants/tms_hms.h $(INCLUDE_DIRS)/config/pokemon.h $(DATA_SRC_SUBDIR)/pokemon/special_movesets.json $(INCLUDE_DIRS)/config/pokedex_plus_hgss.h $(LEARNSET_HELPERS_DIR)/make_teachables.py
 
+# The relearner's Tutor page covers the moves of the first four generations, unlocked at their average natural level.
+TUTOR_LEVEL_DEPS := $(INCLUDE_DIRS)/constants/moves.h $(DATA_SRC_SUBDIR)/pokemon/level_up_learnsets/gen_4.h $(LEARNSET_HELPERS_DIR)/make_move_natural_levels.py
+
 $(LEARNSET_HELPERS_BUILD_DIR):
 	@mkdir -p $@
 
@@ -739,10 +742,10 @@ $(ALL_TUTORS_JSON): $(TUTOR_SCRIPT_DIRS) $(TUTOR_SCRIPTS) $(INCLUDE_DIRS)/config
 $(ALL_TEACHING_TYPES_JSON): $(SPECIES_INFO_DIR) $(SPECIES_INFO_DIR).h $(wildcard $(SPECIES_INFO_DIR)/*_families.h) $(INCLUDE_DIRS)/config/pokemon.h $(LEARNSET_HELPERS_DIR)/make_teaching_types.py | $(LEARNSET_HELPERS_BUILD_DIR)
 	python3 $(LEARNSET_HELPERS_DIR)/make_teaching_types.py $@
 
-$(DATA_SRC_SUBDIR)/pokemon/teachable_learnsets.h: $(TEACHABLE_DEPS) $(ALL_TUTORS_JSON) $(ALL_TEACHING_TYPES_JSON)
+$(DATA_SRC_SUBDIR)/pokemon/teachable_learnsets.h: $(TEACHABLE_DEPS) $(TUTOR_LEVEL_DEPS) $(ALL_TUTORS_JSON) $(ALL_TEACHING_TYPES_JSON)
 	python3 $(LEARNSET_HELPERS_DIR)/make_teachables.py --learnsets $(LEARNSET_HELPERS_BUILD_DIR)
 
-$(DATA_SRC_SUBDIR)/tutor_moves.h: $(DATA_SRC_SUBDIR)/pokemon/special_movesets.json $(ALL_TUTORS_JSON) $(LEARNSET_HELPERS_DIR)/make_teachables.py $(INCLUDE_DIRS)/config/pokemon.h
+$(DATA_SRC_SUBDIR)/tutor_moves.h: $(DATA_SRC_SUBDIR)/pokemon/special_movesets.json $(ALL_TUTORS_JSON) $(LEARNSET_HELPERS_DIR)/make_teachables.py $(INCLUDE_DIRS)/config/pokemon.h $(TUTOR_LEVEL_DEPS)
 	python3 $(LEARNSET_HELPERS_DIR)/make_teachables.py  --tutors $(LEARNSET_HELPERS_BUILD_DIR)
 
 # Linker script

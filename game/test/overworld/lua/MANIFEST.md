@@ -173,6 +173,7 @@ is clean; keep it that way.
 | [`RevisedHintLines.lua`](#revisedhintlineslua) | fresh new game | The six rewritten NPC and sign lines (Elm, both Goldenrod bike clerks, the 2F youngster, the Radio Tower quiz, the Pallet notice, the Six Island old man) through their real triggers, with the bike gift's refuse, bag-full and accept branches. |
 | [`HatchMetLocation.lua`](#hatchmetlocationlua) | fresh new game | Eggs hatched in Ecruteak and in four Johto sections at or past 0xFD record the right met location, summary memo and Protein friendship bonus; no bonus for a special area, even in the Hub 2F; gifts there read SPECIAL AREA; an OT that is a prefix of a seven-letter player name is an outsider (EXP, memo). |
 | [`RelearnerLongLearnset.lua`](#relearnerlonglearnsetlua) | fresh new game | Fallarbor's relearner lists all 29 of Gallade's and 24 of Zangoose's relearnable moves, scrolls to both ends, survives a mash and teaches the last one into a full moveset. |
+| [`RelearnerTutorPage.lua`](#relearnertutorpagelua) | fresh new game | The relearner's Tutor page holds exactly the moves that no TM or HM teaches and the Pokémon's level unlocks, for Raichu at 54 and 55 and for Mew, whose last move it teaches. |
 | [`CapacityArrivals.lua`](#capacityarrivalslua) | fresh new game | Nineteen Pokémon givers in three regions with the party and every PC box full, accepted and mashed at Instant and Mid text: nothing given or moved, control back; with one free slot the gift lands there once and takes the typed nickname. |
 | [`BattleNetShardEdges.lua`](#battlenetshardedgeslua) | fresh new game | The Battle Net BP clerk, stone vendor and Director at short, exact and full-pocket balances, and menu mashes that must conserve BP and shards. |
 | [`IndigoVictoryRoadExits.lua`](#indigovictoryroadexitslua) | fresh new game | Victory Road's top exit and the league town above it join both ways on foot in Johto, Kanto and Hoenn; the Johto Indigo Plateau's south stairs lead down Route 23 to the cave mouth. |
@@ -4490,6 +4491,16 @@ B, L, R, Select and the D-pad (no A), and then the last move is taught with A in
 it must replace the first slot at full PP, leave the other three alone and spend one Heart Scale,
 and the field must come back. Measured **24/24**; no defect found. Against the parent of ce646ce30b
 it scores **18/24**: both lists stop at 20 moves, so Psycho Cut and Detect are never offered. `PW_RELEARN_ONLY` and `PW_RELEARN_SEED` select cases and reseed the mash.
+
+### `RelearnerTutorPage.lua`
+
+The Tutor page of the relearner covers every move of the first four generations that no TM or HM
+teaches, unlocked at the average level at which species learn it by leveling up. Each case gives the
+Pokemon, opens Relearn from the summary with real input and presses Select until the page is up. Raichu
+must list 43 moves at 54 and gain Volt Tackle at 55, with nothing from its Level-up and Egg pages.
+Mew at 100 has the longest page: 162 moves, none of them known, the cursor must reach Cancel, and Sky
+Attack, the last one, is taught. Magikarp at 20 has nothing to relearn, so the summary offers no
+Relearn. Measured **22/22**. `PW_TUTOR_ONLY` selects cases.
 
 ### `SkyCharmLeagueGate.lua`
 

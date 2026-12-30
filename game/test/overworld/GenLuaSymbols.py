@@ -139,6 +139,8 @@ WANT = [
     # RelearnerLongLearnset.lua reads the relearner's list and its cursor.
     "sMoveRelearnerStruct", "sMoveRelearnerScrollState",
     "Task_MoveRelearner_HandleInput", "Task_MoveRelearner_Giveup_Answer", "Task_MoveRelearner_LearnMove", "gRelearnMode",
+    # RelearnerTutorPage.lua reads which page of the relearner is open.
+    "gMoveRelearnerState",
     # HatchMetLocation.lua counts the turns an OHKO takes to see a traded Pokemon disobey.
     "gBattleTurnCounter",
     # ResortGorgeousRequest.lua reads a requested species' enabled bit, base form and dex number.
@@ -614,7 +616,7 @@ OFFSETS_LUA = """  -- struct offsets (ABI-fixed; verify with an offsetof probe i
                                                             --   how a suite reads the palette indices a
                                                             --   window was actually drawn with.
   MapHeader    = { mapLayout = 0x00, mapLayoutId = 0x12, regionMapSectionId = 0x14 },
-  MoveRelearner= { movesToLearn = 16, menuItems = 136, menuItemStride = 8, numMenuChoices = 625 },
+  MoveRelearner= { movesToLearn = 16, menuItems = 376, menuItemStride = 8, numMenuChoices = 1825 },
                                                             -- sMoveRelearnerStruct's anonymous struct
                                                             --   (src/move_relearner.c), probe-verified
                                                             --   with the build's ABI.

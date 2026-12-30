@@ -1,3 +1,7 @@
+## 2.6 · Más movimientos de tutor
+
+Pedido por Franer el 30 de diciembre de 2026. Hecho y probado en las dos ROM. Falta que Franer lo pruebe en su partida. [Informe y pruebas](TUTORES.md)
+
 ## Versión 2.5: Sinnoh
 
 Publicada en `main` el 30 de diciembre de 2026, con la aprobación de Franer. Reúne Sinnoh como cuarta región, con su historia, su Liga y su Zona de Batalla, y los demás cambios marcados con «2.5» en el [registro](CHANGELOG.md). Falta que Franer la juegue entera.

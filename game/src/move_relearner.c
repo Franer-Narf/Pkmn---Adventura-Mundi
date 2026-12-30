@@ -1031,20 +1031,61 @@ static u32 GetRelearnerTMMoves(struct BoxPokemon *mon, u16 *moves)
     return numMoves;
 }
 
+// The moves of the Tutor page follow the ones that TMs and the overworld's tutors teach.
+static const u16 *GetSpeciesTutorPageMoves(enum Species species)
+{
+    const u16 *learnset = GetSpeciesTeachableLearnset(species);
+
+    while (*learnset != MOVE_UNAVAILABLE)
+        learnset++;
+    return learnset + 1;
+}
+
+// The Tutor page leaves out what the Pokémon can already relearn in the Level-up and Egg pages.
+static bool32 IsMoveInLevelUpOrEggPage(enum Species species, u32 level, enum Move move)
+{
+    if (P_ENABLE_ALL_LEVEL_UP_MOVES)
+        level = MAX_LEVEL;
+
+    for (enum Species form = species; form != SPECIES_NONE; form = (P_PRE_EVO_MOVES ? GetSpeciesPreEvolution(form) : SPECIES_NONE))
+    {
+        const struct LevelUpMove *learnset = GetSpeciesLevelUpLearnset(form);
+
+        for (u32 i = 0; learnset[i].move != LEVEL_UP_MOVE_END && learnset[i].level <= level; i++)
+        {
+            if (learnset[i].move == move)
+                return TRUE;
+        }
+    }
+
+    if (!IsEggMoveRelearnerActive())
+        return FALSE;
+
+    while (GetSpeciesPreEvolution(species) != SPECIES_NONE)
+        species = GetSpeciesPreEvolution(species);
+
+    const u16 *eggMoves = GetSpeciesEggMoves(species);
+
+    for (u32 i = 0; eggMoves[i] != MOVE_UNAVAILABLE; i++)
+    {
+        if (eggMoves[i] == move)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+// Moves are in the order of the levels that unlock them, so the first locked one ends the page.
 static u32 GetRelearnerTutorMoves(struct BoxPokemon *mon, u16 *moves)
 {
     enum Species species = GetBoxMonData(mon, MON_DATA_SPECIES);
+    u32 level = GetLevelFromBoxMonExp(mon);
+    const u16 *tutorMoves = GetSpeciesTutorPageMoves(species);
     u32 numMoves = 0;
 
-    for (u32 i = 0; gTutorMoves[i] != MOVE_UNAVAILABLE; i++)
+    for (u32 i = 0; tutorMoves[i] != MOVE_UNAVAILABLE && sTutorMoveLevels[tutorMoves[i]] <= level; i++)
     {
-        enum Move move = gTutorMoves[i];
-
-        if (!CanLearnTeachableMove(species, move))
-            continue;
-
-        if (!BoxMonKnowsMove(mon, move))
-            moves[numMoves++] = move;
+        if (!BoxMonKnowsMove(mon, tutorMoves[i]) && !IsMoveInLevelUpOrEggPage(species, level, tutorMoves[i]))
+            moves[numMoves++] = tutorMoves[i];
     }
 
     return numMoves;
@@ -1165,14 +1206,12 @@ static bool32 HasRelearnerTMMoves(struct BoxPokemon *boxMon)
 static bool32 HasRelearnerTutorMoves(struct BoxPokemon *boxMon)
 {
     enum Species species = GetBoxMonData(boxMon, MON_DATA_SPECIES);
-    for (u32 i = 0; gTutorMoves[i] != MOVE_UNAVAILABLE; i++)
+    u32 level = GetLevelFromBoxMonExp(boxMon);
+    const u16 *tutorMoves = GetSpeciesTutorPageMoves(species);
+
+    for (u32 i = 0; tutorMoves[i] != MOVE_UNAVAILABLE && sTutorMoveLevels[tutorMoves[i]] <= level; i++)
     {
-        enum Move move = gTutorMoves[i];
-
-        if (!CanLearnTeachableMove(species, move))
-            continue;
-
-        if (!BoxMonKnowsMove(boxMon, move))
+        if (!BoxMonKnowsMove(boxMon, tutorMoves[i]) && !IsMoveInLevelUpOrEggPage(species, level, tutorMoves[i]))
             return TRUE;
     }
 

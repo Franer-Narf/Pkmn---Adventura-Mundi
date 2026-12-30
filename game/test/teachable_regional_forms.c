@@ -1,4 +1,5 @@
 #include "global.h"
+#include "move_relearner.h"
 #include "test/test.h"
 
 // porymoves' za.json files a regional form's learnset under its base species, so the generated
@@ -27,4 +28,26 @@ TEST("Kanto Slowbro and Slowking do not learn their Galarian forms' TM moves")
     EXPECT(!CanLearnTeachableMove(SPECIES_SLOWKING, MOVE_SLUDGE_BOMB));
     EXPECT(!CanLearnTeachableMove(SPECIES_SLOWKING, MOVE_TAUNT));
     EXPECT(CanLearnTeachableMove(SPECIES_SLOWBRO, MOVE_FIRE_PUNCH));
+}
+
+// The relearner's Tutor page keeps its moves behind each list. Nothing else may read them: trainers
+// and the overworld's tutors go by the first part.
+TEST("The moves of the relearner's Tutor page stay out of the teachable learnsets")
+{
+    EXPECT(!CanLearnTeachableMove(SPECIES_CHARIZARD, MOVE_DRAGON_RAGE));
+    EXPECT(!CanLearnTeachableMove(SPECIES_RAICHU, MOVE_VOLT_TACKLE));
+    EXPECT(!CanLearnTeachableMove(SPECIES_MEW, MOVE_SKY_ATTACK));
+    EXPECT(CanLearnTeachableMove(SPECIES_CHARIZARD, MOVE_DOUBLE_EDGE));
+}
+
+TEST("The relearner's Tutor page unlocks moves at their average natural level")
+{
+    // Bubble, at level 7, is the first move of the page for Lotad.
+    struct Pokemon mon;
+    CreateRandomMon(&mon, SPECIES_LOTAD, 6);
+    EXPECT(!HasMoveToRelearn(&mon.box, MOVE_RELEARNER_TUTOR_MOVES));
+    CreateRandomMon(&mon, SPECIES_LOTAD, 7);
+    EXPECT(HasMoveToRelearn(&mon.box, MOVE_RELEARNER_TUTOR_MOVES));
+    SetMonMoveSlot(&mon, MOVE_BUBBLE, 0);
+    EXPECT(!HasMoveToRelearn(&mon.box, MOVE_RELEARNER_TUTOR_MOVES));
 }

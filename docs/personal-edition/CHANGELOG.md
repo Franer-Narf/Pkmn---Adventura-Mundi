@@ -1,3 +1,7 @@
+## 2.6 · Más movimientos de tutor
+
+La página de tutor del menú de recordar movimientos pasa de 34 a 373: todos los de las cuatro primeras generaciones que no enseña ninguna MT ni MO y que el Pokémon o sus preevoluciones pueden aprender. Cada uno se desbloquea al nivel medio al que se aprende por nivel, también los que ya estaban. Los tutores del mapa no cambian y los rivales no usan los nuevos. [Informe](TUTORES.md)
+
 ## 2.5 · Entrenadores iguales en el mapa y en combate
 
 Franer vio que la Ornitóloga del puente de la Ruta 225 era un chico moreno en el mapa y una Ranger en el combate. Se han cotejado todos los entrenadores de Sinnoh:

@@ -1,3 +1,7 @@
+## 2.6 · Movimientos de tutor
+
+El 30 de diciembre de 2026 Franer pide: «amplía los movimientos tutor a todos aquellos que no se consigan con mt, desbloqueables según aprendizaje medio de nivel». Decisiones técnicas: se amplía la página de tutor del menú de recordar movimientos y no los tutores del mapa; cada Pokémon solo recibe los que él o sus preevoluciones pueden aprender; el nivel vale también para los que ya estaban; los que nadie aprende por nivel toman el de su equivalente. [Informe](TUTORES.md)
+
 ## 2.5 · Obediencia desde la primera charla con el padre
 
 El 28 de diciembre de 2026 Franer pide primero que la obediencia empiece «después del primer gimnasio» y ese mismo día lo cambia: «Ma obediencia mejor hasta que el jugador habla por primera vez con su padre.» Decisión técnica: empieza cuando acaba la charla, después de la lección de Blasco, porque hasta ahí es una sola escena. La penalización de captura, que mira las medallas de Hoenn, no cambia. [Informe y pruebas](OBEDIENCIA.md)

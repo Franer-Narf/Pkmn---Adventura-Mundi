@@ -19,6 +19,11 @@ For a given species, a move is considered teachable to that species if:
     1. The species can learn the move via *any* method within any Expansion-
        supported game.
     2. The species rule defined by their teachingType in the species_info folder
+
+The move relearner's Tutor page offers more than the tutors in the overworld: every move of the
+first four generations that no TM or HM teaches. Those moves follow the first MOVE_UNAVAILABLE of
+each list, up to a second one, in the order in which sTutorMoveLevels unlocks them. Everything that
+stops at the first MOVE_UNAVAILABLE, such as the trainers' movesets, never sees them.
 """
 
 from itertools import chain
@@ -30,12 +35,36 @@ import re
 import sys
 import typing
 
+from make_learnables import from_single
+from make_move_natural_levels import LEARNSETS as LEVEL_UP_LEARNSETS, natural_levels
+
 
 CONFIG_ENABLED_PAT = re.compile(r"^#define P_LEARNSET_HELPER_TEACHABLE\s+(?P<cfg_val>[^ ]*)", flags=re.MULTILINE)
 ALPHABETICAL_ORDER_ENABLED_PAT = re.compile(r"^#define HGSS_SORT_TMS_BY_NUM\s+(?P<cfg_val>[^ ]*)", flags=re.MULTILINE)
 TM_LITERACY_PAT = re.compile(r"^#define P_TM_LITERACY\s+GEN_(?P<cfg_val>[^ ]*)", flags=re.MULTILINE)
 TMHM_MACRO_PAT = re.compile(r"F\((\w+)\)")
 SNAKIFY_PAT = re.compile(r"(?!^)([A-Z]+)")
+MOVE_PAT = re.compile(r"^    (MOVE_\w+)(?: = (\w+))?,", flags=re.MULTILINE)
+
+SPECIES_PAT = re.compile(r"^\s*\[SPECIES_(\w+)\]\s*=", flags=re.MULTILINE)
+LEARNSET_PAT = re.compile(r"\.teachableLearnset\s*=\s*s(\w+)TeachableLearnset")
+EVOLUTION_PAT = re.compile(r"\{\s*EVO_\w+,[^,{}]+,\s*SPECIES_(\w+)")
+
+LEARNABLES_DIR = pathlib.Path("./tools/learnset_helpers/porymoves_files")
+
+# Legends: Arceus and Legends: Z-A rework every learnset, and Z-A mixes regional forms with their base species.
+REWORKED_LEARNSETS = ("la", "za")
+
+# No species learns these by leveling up, so they unlock with their closest equivalent.
+SAME_LEVEL_AS = {
+    "MOVE_BLAST_BURN": "MOVE_HYPER_BEAM",
+    "MOVE_DRACO_METEOR": "MOVE_LEAF_STORM",
+    "MOVE_FRENZY_PLANT": "MOVE_HYPER_BEAM",
+    "MOVE_HYDRO_CANNON": "MOVE_HYPER_BEAM",
+    "MOVE_ROCK_CLIMB": "MOVE_DIZZY_PUNCH",
+    "MOVE_SWITCHEROO": "MOVE_TRICK",
+    "MOVE_VOLT_TACKLE": "MOVE_FLARE_BLITZ",
+}
 
 def enabled() -> bool:
     """
@@ -70,6 +99,76 @@ def extract_tm_litteracy_config() -> bool:
                 config = True
     return config
 
+def species_key(learnset: str) -> str:
+    return SNAKIFY_PAT.sub(r"_\1", learnset).upper()
+
+def extract_moves() -> tuple[dict[str, str], set[str]]:
+    """
+    Return the current name of every move, including the old ones, and the moves of the first four generations.
+    """
+    with open("./include/constants/moves.h", "r") as moves_fp:
+        text = moves_fp.read()
+    names = {}
+    for match in MOVE_PAT.finditer(text):
+        name, value = match.groups()
+        # The first move of each generation is set to the previous count, not to another move.
+        names[name] = value if value is not None and value.startswith("MOVE_") else name
+    early_moves = {names[match.group(1)] for match in MOVE_PAT.finditer(text.split("MOVES_COUNT_GEN4,")[0])}
+    return names, early_moves - {"MOVE_NONE", "MOVE_STRUGGLE"}
+
+def extract_tutor_levels(names: dict[str, str], early_moves: set[str]) -> dict[str, int]:
+    """
+    Level at which the relearner's Tutor page unlocks each move: the average at which species learn it by
+    leveling up. Moves that are only ever known at level 1 unlock there.
+    """
+    natural = {names[move]: level for move, level in natural_levels(LEVEL_UP_LEARNSETS.read_text()).items()}
+    levels = {move: natural.get(move, 1) for move in early_moves}
+    for move, equivalent in SAME_LEVEL_AS.items():
+        assert move not in natural, f"{move} has a natural level now"
+        levels[move] = natural[equivalent]
+    return levels
+
+def extract_pre_evolutions() -> dict[str, set[str]]:
+    """
+    Map the name of each learnset to those of the species that evolve into its own.
+    """
+    learnsets = {}
+    evolutions = []
+    for fname in sorted(pathlib.Path("./src/data/pokemon/species_info").glob("*_families.h")):
+        blocks = SPECIES_PAT.split(fname.read_text())
+        for species, info in zip(blocks[1::2], blocks[2::2]):
+            learnset = LEARNSET_PAT.search(info)
+            if learnset:
+                learnsets[species] = learnset.group(1)
+            evolutions.extend((species, target) for target in EVOLUTION_PAT.findall(info))
+    pre_evolutions = {}
+    for species, target in evolutions:
+        if species in learnsets and target in learnsets and learnsets[species] != learnsets[target]:
+            pre_evolutions.setdefault(learnsets[target], set()).add(learnsets[species])
+    return pre_evolutions
+
+def extract_tutor_learnables(names: dict[str, str]) -> typing.Callable[[str], set[str]]:
+    """
+    Return the function that gives, by the name of a species' learnset, the moves that it or the species that
+    evolve into it learn in any game.
+    """
+    learnables = {}
+    for fname in sorted(LEARNABLES_DIR.glob("*.json")):
+        if fname.stem in REWORKED_LEARNSETS:
+            continue
+        for species, moves in from_single(fname).items():
+            learnables.setdefault(species, set()).update(names.get(move, move) for move in moves)
+
+    pre_evolutions = extract_pre_evolutions()
+
+    def with_pre_evolutions(learnset: str) -> set[str]:
+        moves = set(learnables.get(species_key(learnset), ()))
+        for pre_evolution in pre_evolutions.get(learnset, ()):
+            moves |= with_pre_evolutions(pre_evolution)
+        return moves
+
+    return with_pre_evolutions
+
 def prepare_output(all_learnables: dict[str, set[str]], tms: list[str], tutors: list[str], special_movesets, repo_teaching_types, header: str) -> str:
     """
     Build the file content for teachable_learnsets.h.
@@ -77,14 +176,20 @@ def prepare_output(all_learnables: dict[str, set[str]], tms: list[str], tutors: 
 
     tm_litteracy_config = extract_tm_litteracy_config()
 
-    cursor = 0
+    names, early_moves = extract_moves()
+    tutor_levels = extract_tutor_levels(names, early_moves)
+    tutor_learnables = extract_tutor_learnables(names)
+    only_from_tutors = early_moves.difference(names[tm] for tm in tms)
+
     new = header + dedent("""
     static const u16 sNoneTeachableLearnset[] = {
+        MOVE_UNAVAILABLE,
         MOVE_UNAVAILABLE,
     };
     """)
 
     joinpat = ",\n    "
+    longest = 0
     for species_data in repo_teaching_types:
         if isinstance(species_data, str):
             new += (species_data)
@@ -93,7 +198,7 @@ def prepare_output(all_learnables: dict[str, set[str]], tms: list[str], tutors: 
         teaching_type = species_data["teaching_type"]
         new += f"static const u16 s{species}TeachableLearnset[] = "
         new += "{\n"
-        species_upper =  SNAKIFY_PAT.sub(r"_\1", species).upper()
+        species_upper =  species_key(species)
         if teaching_type == "ALL_TEACHABLES":
             part1 = list(filter(lambda m: m not in special_movesets["signatureTeachables"], tms))
             part2 = list(filter(lambda m: m not in special_movesets["signatureTeachables"], tutors))
@@ -113,12 +218,16 @@ def prepare_output(all_learnables: dict[str, set[str]], tms: list[str], tutors: 
              repo_species_teachables = filter(lambda m: m != "MOVE_TERA_BLAST", repo_species_teachables)
 
         repo_species_teachables = list(dict.fromkeys(repo_species_teachables))
+        relearner_tutors = {names[move] for move in part2} | (tutor_learnables(species) & only_from_tutors)
+        relearner_tutors = sorted(relearner_tutors, key=lambda move: (tutor_levels[move], move))
+        longest = max(longest, len(relearner_tutors))
         new += "\n".join([
             f"    {joinpat.join(chain(repo_species_teachables, ('MOVE_UNAVAILABLE',)))},",
+            f"    {joinpat.join(chain(relearner_tutors, ('MOVE_UNAVAILABLE',)))},",
             "};\n",
         ])
 
-    return new
+    return new + f"\nSTATIC_ASSERT({longest} <= MAX_RELEARNER_MOVES, TutorPageFitsInTheMoveRelearner);\n"
 
 def prepare_header(h_align: int, tmshms: list[str], tutors: list[str], universals: list[str]) -> str:
     universals_title = "Near-universal moves found in data/special_movesets.json:"
@@ -154,7 +263,7 @@ def prepare_header(h_align: int, tmshms: list[str], tutors: list[str], universal
 
 def create_tutor_moves_array(tutors):
     """
-    Generate gTutorMoves[].
+    Generate gTutorMoves[] and the levels that unlock moves in the relearner's Tutor page.
     """
     header = dedent("""\
         // DO NOT MODIFY THIS FILE! It is auto-generated by tools/learnset_helpers/make_teachables.py
@@ -165,6 +274,10 @@ def create_tutor_moves_array(tutors):
 
     lines = [f"    {move}," for move in tutors]
     lines.append("    MOVE_UNAVAILABLE\n};\n")
+    lines.append("// Average level at which species learn each move. It unlocks the move in the relearner's Tutor page.")
+    lines.append("static const u8 sTutorMoveLevels[MOVES_COUNT_GEN4] =\n{")
+    lines.extend(f"    [{move}] = {level}," for move, level in sorted(extract_tutor_levels(*extract_moves()).items()))
+    lines.append("};\n")
     with open("./src/data/tutor_moves.h", "w") as f:
         f.write(header + "\n".join(lines))
 

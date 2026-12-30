@@ -2,9 +2,8 @@
 #define GUARD_CONSTANTS_MOVE_RELEARNER_H
 
 // Max number of moves shown by the move relearner.
-// Increased from 25 to 60 so Mew can display all TMs/HMs.
-// If you plan on adding more TMs, increase this number too.
-#define MAX_RELEARNER_MOVES 60
+// Mew needs the most, for the moves that no TM or HM teaches. The build fails if a Tutor page does not fit.
+#define MAX_RELEARNER_MOVES 180
 
 // Move Relearner menu change constants
 enum MoveRelearnerStates
