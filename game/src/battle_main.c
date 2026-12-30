@@ -479,7 +479,7 @@ static const u8 sTrainerClassNameFemale[] = _("{PKMN} TRAINER");
 // {PKMN} TRAINER is the one class name with women and men whose translation can change with gender.
 const u8 *GetTrainerClassNameByGender(enum TrainerClassID trainerClass, bool32 isFemale)
 {
-    if (isFemale && (trainerClass == TRAINER_CLASS_RIVAL || trainerClass == TRAINER_CLASS_RS_PROTAG))
+    if (isFemale && (trainerClass == TRAINER_CLASS_RIVAL || trainerClass == TRAINER_CLASS_PKMN_TRAINER_1 || trainerClass == TRAINER_CLASS_RS_PROTAG))
         return sTrainerClassNameFemale;
     return gTrainerClasses[trainerClass].name;
 }

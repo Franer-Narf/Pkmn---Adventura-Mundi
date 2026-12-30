@@ -2,11 +2,15 @@
 
 El mapa de la región usa ahora el estilo de los de Hoenn, Kanto y Johto en el PokéNav, los carteles, Vuelo y la Pokédex. Tiene costas naturales, nieve en el norte, el Monte Corona como una cordillera continua y las cuevas y otros sitios en marrón. Se han corregido los caminos que salían cortados o mal unidos. Las casillas, los nombres y los destinos no cambian. Lo dibuja `tools/sinnoh/mapa_region.py`.
 
+## 2.5 · Pokéathlon: controles que responden
+
+En las cuatro pruebas, las de Johto y las de Sinnoh, el juego ya no pierde las pulsaciones hechas un poco antes o un poco después de tiempo, y también se cambia de fila durante el salto. [Detalle](POKEATHLON.md#controles).
+
 ## 2.5 · Los personajes de Sinnoh, con su propio retrato
 
 El Alto Mando, Cintia, los ocho líderes de gimnasio, Israel, Maya, León, Bulgur, Quinoa, Malta, Sémola y Maiza ya salen en combate con su figura de Pokémon Platino. Hasta ahora usaban dibujos de otros entrenadores.
 
-Bulgur, Malta, Quinoa, Sémola y Maiza salían con el nombre inglés en los combates de la Zona de Batalla. Ya llevan el español.
+Bulgur, Malta, Quinoa, Sémola y Maiza salían con el nombre inglés en los combates de la Zona de Batalla. Ya llevan el español, y las tres chicas salen como «Entrenadora».
 
 ## 2.5 · Las flores rojas de Sinnoh
 

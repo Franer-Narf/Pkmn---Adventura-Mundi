@@ -54,7 +54,9 @@
     Snow Descent: up and down to go between the flags, which gives a boost that stacks up to four
     times, and A to jump over the mounds. Missing a gate slows down, and a mound makes them fall.
 
-    Everyone follows the same rules: rivals only decide how well they jump, dodge and change.
+    Everyone follows the same rules: rivals only decide how well they jump, dodge and change. The
+    controls forgive the player a few frames, because the screen shows everything a little late: a
+    button pressed too early waits for its turn, and one pressed just too late still counts.
 
     From the stands, the player bets on one of the three and watches: then all of them are rivals,
     and the focus, which is otherwise the player, is whoever the bet is on.
@@ -65,8 +67,10 @@
 #define TEAM_SIZE     3
 #define FP            256 // speeds and positions are Q24.8 pixels
 
+#define INPUT_BUFFER  12  // frames that a button waits for its turn if it comes too early
 #define MAX_FRAMES    (90 * 60) // whoever is still running stops counting here
 #define FINISH_RUN    200 // pixels past the finish line after which a runner is out of sight
+#define LATE_FRAMES   5   // after reaching an obstacle, in which the player can still jump or move aside
 #define SKIP_DELAY    20  // frames after finishing before A skips the wait for the rivals
 
 // Hurdle Dash
@@ -90,7 +94,7 @@
 #define MUD_LENGTH    28
 #define STRIP_GAP     800 // a strip every so often, but not right before the finish line
 #define STRIP_LENGTH  48
-#define STRIP_MARGIN  6   // still a good change this far off the strip
+#define STRIP_MARGIN  14  // still a good change this far off the strip
 #define STRIPS        (RELAY_GOAL / STRIP_GAP - 1)
 
 #define MAX_ENERGY    10000
@@ -103,7 +107,6 @@
 #define CONDITION_STARS 3 // over the original base that any Pokémon of the player can reach, even past the original limit
 #define HANDOVER      48  // frames at half speed after a change off the strip
 #define RELAY_DELAY   16  // frames between two changes
-#define RELAY_BUFFER  12  // frames that a button waits for its turn if it comes too early
 #define RELAY_JUMP    26  // frames in the air
 #define JUMP_ENERGY   400
 #define ROW_FRAMES    4   // to move to the other row
@@ -116,7 +119,7 @@
 #define PILE_RUN      20  // frames to get there
 #define PILE_X        40  // from the runner to the pile
 #define GAUGE_X       168
-#define STRIKE_HIT    13  // frames until it lands on the pile...
+#define STRIKE_HIT    8   // frames until it lands on the pile...
 #define STRIKE_FRAMES 22  // ...and until it is back
 #define STRIKE_REACH  26  // pixels
 #define SLAB          100 // strikes are measured in hundredths of a slab
@@ -124,6 +127,7 @@
 #define NEEDLE_MAX    28  // pixels to each side of the middle
 #define NEEDLE_PERFECT 4
 #define NEEDLE_GOOD   13
+#define NEEDLE_LAG    3   // frames: the player strikes where the needle was seen, not where it already is
 
 // Snow Descent, which shares the rows and the obstacles of the relay
 #define SNOW_GOAL     7000
@@ -165,6 +169,7 @@ struct Runner
     u8 perfects;     // jumps or changes
     u8 lane;
     u8 aiLead;       // rivals: frames before the hurdle at which they jump, 0 = already jumped
+    u8 late;         // the player: frames since an obstacle that is not cleared yet
     enum Species species;
 };
 
@@ -789,6 +794,15 @@ static bool32 ClearsHurdle(const struct Runner *runner)
     return runner->airTotal && runner->airTotal - runner->airAge > LANDING;
 }
 
+// Whether the player, who has just reached an obstacle, still has time to jump or move aside.
+static bool32 CanStillReact(struct Runner *runner)
+{
+    if (IsRival(runner - sRace->runners) || runner->stun || runner->late >= LATE_FRAMES)
+        return FALSE;
+    runner->late++;
+    return TRUE;
+}
+
 static void Crash(struct Runner *runner)
 {
     runner->airTotal = 0;
@@ -823,7 +837,8 @@ static u32 StepHurdler(struct Runner *runner)
 
     Accelerate(runner, GetHurdleSpeed(runner), 4 + runner->stats[PERFORMANCE_SKILL] * 2);
     if (runner->jump < sRace->jumps
-     && runner->pos >= (sRace->hurdleX[runner->jump] + (runner->second ? DOUBLE_GAP : 0)) * FP)
+     && runner->pos >= (sRace->hurdleX[runner->jump] + (runner->second ? DOUBLE_GAP : 0)) * FP
+     && (ClearsHurdle(runner) || !CanStillReact(runner)))
     {
         u32 bit = 1u << runner->jump;
         bool32 isDouble = IsDouble(runner->jump);
@@ -848,6 +863,7 @@ static u32 StepHurdler(struct Runner *runner)
             result = STEP_CLEAR;
         }
 
+        runner->late = 0;
         if (isDouble && !runner->second && result != STEP_CRASH)
         {
             runner->second = TRUE;
@@ -929,7 +945,10 @@ static bool32 TryRelayJump(u32 i)
     struct Team *team = &sRace->teams[i];
     u16 *energy = &team->energy[team->active];
 
-    if (runner->airTotal || runner->stun || runner->finishFrame || *energy == 0 || IsInMud(runner, team))
+    if (runner->airTotal || runner->stun || runner->finishFrame || *energy == 0)
+        return FALSE;
+    // The first steps in the mud are still in time.
+    if (IsInMud(runner, team) && (IsRival(i) || runner->pos >= sRace->obstacleX[runner->jump] * FP + LATE_FRAMES * runner->speed))
         return FALSE;
     runner->airTotal = RELAY_JUMP;
     runner->airAge = 0;
@@ -984,10 +1003,13 @@ static u32 StepRelayRunner(u32 i)
     {
         s32 past = runner->pos / FP - sRace->obstacleX[runner->jump];
 
-        if (past >= 0 && !runner->second)
+        bool32 rock = sRace->obstacles[runner->jump][GetRow(team)] == OBSTACLE_ROCK;
+
+        if (past >= 0 && !runner->second && !(rock && CanStillReact(runner)))
         {
             runner->second = TRUE;
-            if (sRace->obstacles[runner->jump][GetRow(team)] == OBSTACLE_ROCK)
+            runner->late = 0;
+            if (rock)
             {
                 sRace->broken[runner->jump] |= 1 << runner->lane;
                 team->boostTimer = 0;
@@ -1119,11 +1141,21 @@ static bool32 TryStrike(u32 i)
 {
     struct Runner *runner = &sRace->runners[i];
     struct Smasher *smasher = &sRace->smashers[i];
-    u32 off = abs(smasher->needle), tiring = 340 - runner->stats[PERFORMANCE_STAMINA] * 35;
+    s32 lag = NEEDLE_LAG * sSmashLevels[sRace->level].needle;
+    u32 off, tiring = 340 - runner->stats[PERFORMANCE_STAMINA] * 35;
     u32 power;
 
     if (smasher->strike || runner->stun || runner->finishFrame || !IsAtPile(i))
         return FALSE;
+    if (!IsRival(i))
+    {
+        // The spot closest to the middle among the last ones it went over.
+        if (smasher->leftwards)
+            smasher->needle = smasher->needle >= 0 ? smasher->needle : min(0, smasher->needle + lag);
+        else
+            smasher->needle = smasher->needle <= 0 ? smasher->needle : max(0, smasher->needle - lag);
+    }
+    off = abs(smasher->needle);
     // Skill makes the middle up to half again as wide.
     smasher->perfect = off <= NEEDLE_PERFECT * FP + runner->stats[PERFORMANCE_SKILL] * (NEEDLE_PERFECT * FP / 10);
     smasher->bad = off > NEEDLE_GOOD * FP;
@@ -1208,6 +1240,14 @@ static void ThinkSmashRival(u32 i)
 
 // Snow Descent
 
+// Whether the runner is over the mound or in the row of the gate that comes now.
+static bool32 PassesSnow(const struct Runner *runner, const struct Team *team)
+{
+    const u8 *rows = sRace->obstacles[runner->jump];
+
+    return rows[0] == OBSTACLE_MOUND ? ClearsHurdle(runner) : rows[GetRow(team)] == OBSTACLE_GATE;
+}
+
 static u32 StepSkier(u32 i)
 {
     struct Runner *runner = &sRace->runners[i];
@@ -1223,7 +1263,8 @@ static u32 StepSkier(u32 i)
         speed = speed * 6 / 10;
     Accelerate(runner, speed, 5 + runner->stats[PERFORMANCE_SKILL] * 2);
 
-    if (runner->jump < sRace->jumps && runner->pos / FP >= sRace->obstacleX[runner->jump])
+    if (runner->jump < sRace->jumps && runner->pos / FP >= sRace->obstacleX[runner->jump]
+     && (PassesSnow(runner, team) || !CanStillReact(runner)))
     {
         const u8 *rows = sRace->obstacles[runner->jump];
 
@@ -1255,6 +1296,7 @@ static u32 StepSkier(u32 i)
             team->handover = 48 - runner->stats[PERFORMANCE_SKILL] * 5;
             result = STEP_CRASH;
         }
+        runner->late = 0;
         runner->jump++;
     }
 
@@ -2704,10 +2746,18 @@ static void HandleRaceInput(void)
         sRace->buttonTimer = 8;
         StartSpriteAnim(&gSprites[sRace->buttonSprite], 1);
     }
+    // L also counts as A with the L=A option, but in the relay it only changes.
+    if (JOY_NEW(A_BUTTON) && !(sRace->event == POKEATHLON_RELAY_RUN && JOY_NEW(L_BUTTON)))
+        sRace->jumpBuffer = INPUT_BUFFER;
+    else if (sRace->jumpBuffer)
+        sRace->jumpBuffer--;
     if (sRace->event == POKEATHLON_HURDLE_DASH)
     {
-        if (JOY_NEW(A_BUTTON) && TryJump(runner))
+        if (sRace->jumpBuffer && TryJump(runner))
+        {
+            sRace->jumpBuffer = 0;
             PlaySE(SE_LEDGE);
+        }
         return;
     }
     if (sRace->event == POKEATHLON_BLOCK_SMASH)
@@ -2716,28 +2766,24 @@ static void HandleRaceInput(void)
             PlaySE(SE_LEDGE);
         return;
     }
-    // L and R do as well. L also counts as A with the L=A option, but here it only changes.
+    // L and R do as well.
     if (JOY_NEW(B_BUTTON | L_BUTTON | R_BUTTON))
-        sRace->relayBuffer = RELAY_BUFFER;
-    else if (sRace->relayBuffer && !runner->airTotal)
+        sRace->relayBuffer = INPUT_BUFFER;
+    else if (sRace->relayBuffer && !runner->airTotal && !runner->stun)
         sRace->relayBuffer--;
-    if (JOY_NEW(A_BUTTON) && !JOY_NEW(L_BUTTON))
-        sRace->jumpBuffer = RELAY_BUFFER;
-    else if (sRace->jumpBuffer)
-        sRace->jumpBuffer--;
     if (sRace->jumpBuffer && (sRace->event == POKEATHLON_SNOW_DESCENT ? TrySnowJump(runner) : TryRelayJump(PLAYER)))
     {
         sRace->jumpBuffer = 0;
         PlaySE(SE_LEDGE);
     }
-    // Held is enough. With both, the last one pressed wins.
+    // Held is enough, and also in the air. With both, the last one pressed wins.
     if (JOY_NEW(DPAD_UP | DPAD_DOWN))
         row = JOY_NEW(DPAD_UP) ? 0 : 1;
     else if (JOY_HELD(DPAD_UP | DPAD_DOWN) == DPAD_UP)
         row = 0;
     else if (JOY_HELD(DPAD_UP | DPAD_DOWN) == DPAD_DOWN)
         row = 1;
-    if (!runner->airTotal && MoveToRow(team, row))
+    if (MoveToRow(team, row))
         PlaySE(SE_LEDGE);
     if (sRace->event == POKEATHLON_RELAY_RUN && sRace->relayBuffer && CanRelay(PLAYER))
     {

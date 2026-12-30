@@ -62,6 +62,17 @@ Rivales, que siguen las mismas reglas:
 
 Las cuotas salen de 20.000 carreras simuladas por prueba y nivel con las reglas del juego. Apostar siempre a cualquiera devuelve entre el 87 y el 90 %.
 
+## Controles
+
+Franer pidió el 29 de diciembre de 2026 que respondieran mejor en las cuatro pruebas. El juego no perdía fotogramas; lo que hacía era ignorar pulsaciones hechas un poco antes o un poco después de tiempo. Ahora:
+
+- **Un poco antes:** A pulsada en el aire o aturdido espera hasta 12 fotogramas (0,2 segundos) y salta en cuanto puede. En las vallas y en los montículos se perdía. El cambio de relevo espera además a que pase el tropiezo.
+- **Un poco después:** hay 5 fotogramas de margen para saltar una valla, un montículo o el barro, y para apartarse de una roca o entrar por una puerta. El relevo vale hasta 14 píxeles fuera de la franja azul, en lugar de 6.
+- **En el aire:** arriba y abajo mueven también durante el salto.
+- **Rompelosas:** cuenta el mejor punto de la aguja en los 3 últimos fotogramas, y el golpe llega a la pila en 8 fotogramas en vez de 13. Entre golpe y golpe pasa el mismo tiempo que antes.
+
+Los márgenes para llegar tarde son solo del jugador. Los rivales no los necesitan, porque deciden por adelantado, así que las cuotas se mantienen.
+
 ## Datos técnicos
 
 - El Pokéathlon de Sinnoh usa los mapas `FightArea_Pokeathlon_Lobby` y `FightArea_Pokeathlon_Stands`, y `Pokeathlon_ScrStart` recibe en `VAR_0x8006` cuál de las cuatro pruebas se juega. Lo vigilan `SinnohPokeathlon.lua` y `test/pokeathlon.c`.
