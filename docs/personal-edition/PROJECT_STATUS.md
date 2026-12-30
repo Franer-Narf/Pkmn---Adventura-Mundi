@@ -1,3 +1,11 @@
+## Versión 2.5: Sinnoh
+
+Publicada en `main` el 30 de diciembre de 2026, con la aprobación de Franer. Reúne Sinnoh como cuarta región, con su historia, su Liga y su Zona de Batalla, y los demás cambios marcados con «2.5» en el [registro](CHANGELOG.md). Falta que Franer la juegue entera.
+
+- **Pruebas de la entrega:** ROM inglesa y española, anchos de texto, exclusión de especies, comprobaciones sin emulador, y en el emulador la historia, las batallas, el Pokéathlon y el mapa de Sinnoh, junto con una muestra de las otras tres regiones. Una partida de la 2.4 se abre, se guarda y se vuelve a abrir. Después ya no sirve en la 2.4.
+- **`RegionalTravel.lua` da 51 de 57.** Sus fallos ya estaban antes de los últimos arreglos. Espera que cada región recuerde su equipo, y ahora el equipo es el mismo en todas. Hay que poner la prueba al día.
+- **Cerradas:** las Ruinas Iceberg y Pico Roca, hasta que Franer decida.
+
 ## 2.5 · Ola 3B de Sinnoh
 
 Claude integró el mapa, Vuelo, la Copa y las primeras comprobaciones de CX-17B en `d7932697`. Las revanchas quedaron resueltas en `d35d8167`. La prueba de migración, el inventario de pruebas y los documentos están repasados y unidos. El recorrido continuo de la campaña (CL-10) está hecho y queda la revisión visual general (CL-11). Véanse [estado y pruebas](SINNOH.md#9-pruebas).

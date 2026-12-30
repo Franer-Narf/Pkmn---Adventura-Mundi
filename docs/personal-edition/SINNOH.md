@@ -1,6 +1,6 @@
 # Adventura Mundi 2.5: Sinnoh. Encargo para Codex
 
-Fecha: 29 de diciembre de 2026. Olas 1, 1B y 2 terminadas. Los 367 mapas de Sinnoh ya están en la rama. La **ola 3A** está abierta. Rama de Codex: `sinnoh-2.5-codex`.
+Fecha: 30 de diciembre de 2026. Todas las olas están terminadas y la 2.5 está publicada en `main`. Lo que sigue se conserva como registro del trabajo. Rama de Codex: `sinnoh-2.5-codex`.
 
 Franer ha pedido empezar la versión 2.5 y repartir el trabajo. Codex hace los bloques **CX** y Claude, los bloques **CL**, que son los más delicados. La parte 1 dice cómo trabajar y qué hacer. La parte 2 es la guía técnica completa.
 

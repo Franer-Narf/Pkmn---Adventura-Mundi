@@ -1,5 +1,6 @@
-> **Status: complete.** All three regions, their Leagues and their post-games are playable from a
-> new save, and the game is tested end to end. Automated playthroughs take one fresh save through
+> **Status: complete.** Version 2.5 adds Sinnoh as the fourth region, with its own story and League
+> ([report, in Spanish](../docs/personal-edition/SINNOH.md)). Before it, all three regions, their Leagues and their post-games were
+> already playable from a new save, and tested end to end. Automated playthroughs take one fresh save through
 > Kanto, Johto and Hoenn to all three Halls of Fame, in two different region orders, with the
 > post-game and the Sevii Islands included. The latest runs (master `ba5610eb82`) passed 438 of 438
 > and 406 of 406 checks with no retries.
@@ -9,7 +10,7 @@
 
 <img src="graphics/branding/logos/adventura-mundi.png" width="340" height="219" alt="Pokémon Adventura Mundi logo">
 
-**Three regions. One connected adventure. One cartridge.**
+**Four regions. One connected adventure. One cartridge.**
 
 A Game Boy Advance ROM hack based on
 [Pokémon World](https://github.com/evilchinesefood/PKMN-World) and built on
@@ -23,7 +24,7 @@ A Game Boy Advance ROM hack based on
 
 ## What it is
 
-Pokémon Adventura Mundi puts **Kanto**, **Johto** and **Hoenn** on one GBA cartridge. Each region has its
+Pokémon Adventura Mundi puts **Kanto**, **Johto**, **Hoenn** and **Sinnoh** on one GBA cartridge. Each region has its
 own story, eight gyms, Elite Four and Champion. You choose a region from the central **World
 Transit hub**.
 
@@ -40,8 +41,8 @@ Transit hub**.
 
 | | |
 |---|---|
-| Regions | 3 (Kanto, Johto, Hoenn), plus the World Transit hub and the Sevii Islands |
-| Badges | 24 (8 per region) |
+| Regions | 4 (Kanto, Johto, Hoenn, Sinnoh), plus the World Transit hub and the Sevii Islands |
+| Badges | 32 (8 per region) |
 | Pokémon | 479 obtainable: the 386 from Gen 1 to 3 and the 93 from Gen 4 that are not legendary or mythical |
 | Version | v2.4 (26 December 2026) |
 | Maps | 1,161 |
