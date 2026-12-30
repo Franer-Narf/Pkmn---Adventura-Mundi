@@ -1,3 +1,7 @@
+## 2.5 · Mapa de Sinnoh redibujado
+
+El mapa de la región usa ahora el estilo de los de Hoenn, Kanto y Johto en el PokéNav, los carteles, Vuelo y la Pokédex. Tiene costas naturales, nieve en el norte, el Monte Corona como una cordillera continua y las cuevas y otros sitios en marrón. Se han corregido los caminos que salían cortados o mal unidos. Las casillas, los nombres y los destinos no cambian. Lo dibuja `tools/sinnoh/mapa_region.py`.
+
 ## 2.5 · Los personajes de Sinnoh, con su propio retrato
 
 El Alto Mando, Cintia, los ocho líderes de gimnasio, Israel, Maya, León, Bulgur, Quinoa, Malta, Sémola y Maiza ya salen en combate con su figura de Pokémon Platino. Hasta ahora usaban dibujos de otros entrenadores.
